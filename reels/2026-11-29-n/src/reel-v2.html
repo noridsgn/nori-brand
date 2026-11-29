@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- «ن» reel «كلمة يتيمة» v2 · new style (NORI 29 Nov): glass/blur/noise background, one board under a moving camera, kinetic type,
+     mind-map 1→2, the third fix on a full-gold flip. HTML layer; the ن is composited on top by comp.py (same keys, same screen spot). -->
+<link rel="stylesheet" href="../../../tools/reel-base.css">
+<style>
+.poster{position:absolute;width:760px;height:600px;border-radius:10px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.12);
+ background:radial-gradient(ellipse 90% 70% at 50% 18%,#B6462C,#7E2416 70%,#5E180E)}
+.plate{position:absolute;left:250px;top:46px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#FFFDF8,#EDE4D3 62%,#CDBFA6 70%,#F6EFE2 71%,#D9CCB4 100%);box-shadow:0 30px 50px rgba(0,0,0,.4)}
+.plate i{position:absolute;border-radius:50%}
+.logo{position:absolute;right:36px;top:28px;font:700 38px Plex;color:#FFE7C2;direction:rtl}
+.logo small{display:block;font:600 15px Inter;letter-spacing:4px;color:rgba(255,231,194,.6);text-align:right}
+.frame{position:absolute;border:3px dashed rgba(255,255,255,0);border-radius:6px}
+.w{position:absolute;top:0;left:0;white-space:nowrap;font-weight:700;color:#FFF6E6;direction:rtl}
+.sub{position:absolute;left:0;width:760px;text-align:center;top:548px;font:600 24px Plex;color:rgba(255,231,194,.75);direction:rtl}
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#meas{position:absolute;left:-3000px;top:0;direction:rtl;text-align:center;font-weight:700;line-height:1.18;visibility:hidden}
+.ro{position:absolute;direction:ltr;font:700 36px Inter;color:#F2F0EB;background:rgba(18,18,22,.8);border:1.5px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 24px;white-space:nowrap;backdrop-filter:blur(12px)}
+.ro b{color:#45D483}
+.bar{position:absolute;height:8px;border-radius:4px;background:#45D483;box-shadow:0 0 14px rgba(69,212,131,.6)}
+#gold{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse 90% 70% at 50% 35%,#F0C75E,#E6B84C 55%,#C99A33);clip-path:circle(0px at 540px 300px)}
+#gold .gw{position:absolute;white-space:nowrap;direction:rtl;font-family:Plex;font-weight:700;color:#141416;text-align:center;width:1080px;left:0}
+#gold .gl2{position:absolute;font-family:Plex;font-weight:700;color:transparent;-webkit-text-stroke:3px rgba(20,20,22,.08);line-height:1;white-space:nowrap}
+.num{position:absolute;width:160px;height:116px;border-radius:26px;background:rgba(20,20,24,.78);border:1.5px solid rgba(255,255,255,.16);font:700 62px Inter;color:#F2F0EB;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+#btn{position:absolute;white-space:nowrap;direction:rtl;font-family:Plex;font-weight:700;font-size:46px;border-radius:999px;padding:22px 60px 28px;background:#F2F0EB;color:#141416;box-shadow:0 0 0 12px rgba(242,240,235,.1),0 30px 60px rgba(0,0,0,.6)}
+#capbox{top:1452px;z-index:60}.cap{font-size:50px;padding:18px 42px 22px;background:rgba(18,18,22,.72);backdrop-filter:blur(14px)}
+#fade{position:absolute;inset:0;background:#0C0C0E;z-index:90;opacity:0}
+</style></head><body>
+<div id="gbg"></div>
+<div id="cam"><div id="world">
+ <svg class="hd" style="left:0;top:0" width="2400" height="6000"><path id="ln0" d="M540,960 C540,1250 540,1400 540,1590" stroke="rgba(242,240,235,.28)" stroke-width="3"/>
+  <path id="ln1" d="M540,2330 C540,2650 1700,2600 1700,2900" stroke="rgba(242,240,235,.28)" stroke-width="3"/></svg>
+ <div class="wd" id="w0" style="font-size:100px">كلمة وحدة بس…</div>
+ <div class="wd" id="w0b" style="font-size:100px">وشكله <span style="color:#FF5A52">مو حلو</span></div>
+ <div class="poster" id="P0"></div>
+ <svg class="hd" id="el0" width="300" height="130"><path id="elp0" d="M30,70 C30,20 270,14 275,62 C280,112 40,124 22,76 C16,56 52,36 96,30" stroke="#FF5A52" stroke-width="7"/></svg>
+ <div class="pill" id="p1" style="font-size:52px"><span class="n">1</span>انقل كلمة لتحت</div>
+ <div class="poster" id="P1"></div>
+ <div class="bar" id="bar0"></div><div class="bar" id="bar1"></div>
+ <div class="pill" id="p2" style="font-size:52px"><span class="n">2</span>وسّع الصندوق… أو صغّر الخط</div>
+ <div class="poster" id="P2"></div>
+ <div class="ro" id="ro1">Box &nbsp;<span id="ro1a"></span> → <b id="ro1b"></b> px</div>
+ <div class="ro" id="ro2">Size &nbsp;64 → <b>58</b> pt</div>
+ <svg class="hd" id="ck1" width="120" height="100"><path id="ckp1" d="M10,55 L42,86 L110,12" stroke="#45D483" stroke-width="12"/></svg>
+ <svg class="hd" id="ck2" width="120" height="100"><path id="ckp2" d="M10,55 L42,86 L110,12" stroke="#45D483" stroke-width="12"/></svg>
+ <!-- end -->
+ <div class="wd" id="e0" style="font-size:88px">كم مرة نزّلت تصميم</div>
+ <div class="wd" id="e1" style="font-size:88px">وفيه كلمة <span style="color:#FF5A52">بروحها</span> تحت؟</div>
+ <div class="num" id="n0">0</div><div class="num" id="n1">3</div><div class="num" id="n2">+10</div>
+ <div id="btn">اكتب الرقم بالتعليقات 💬</div>
+</div></div>
+<div id="gold">
+ <div class="gl2" style="font-size:1100px;left:-380px;top:420px">ن</div><div class="gl2" style="font-size:900px;left:640px;top:-260px">خ</div>
+ <div class="gw" id="g0" style="font-size:88px;top:200px;color:rgba(20,20,22,.62)">والثالث، اللي محد يسويه:</div>
+ <div class="gw" id="g1" style="font-size:100px;top:296px">غيّر الكلمة نفسها</div>
+ <div class="poster" id="P3" style="left:160px;top:470px;box-shadow:0 60px 90px rgba(60,40,0,.45),0 0 0 6px #141416"></div>
+</div>
+<div id="meas"></div>
+<div id="capbox"></div>
+<div id="fade"></div>
+<script src="../../../tools/reel-engine.js"></script>
+<script src="../../../tools/reel-glass.js"></script>
+<script>
+FY=620;
+const WORDS=[{"start": 0.0, "end": 29.4, "text": " كلمة وحدة بس، وإعلانك صار شكله مو حلو. لما العنوان يخلص بكلمة بروحها تحت. العين، تعلق فيها وتنسى الباجي كله. الحل الأول، انك تنقل الكلمة من فوق ليتحت. وخلي السطرين نفس الطول تقريبا. الثاني، وسع الصندوق شوي، أو صغر الخط درجة واحدة. والثالث اللي محد يسويه، غير الكلمة نفسها. كم مرة نزلت تصميم، وفي كلمة بروحها تحت.", "words": [{"w": " كلمة", "s": 0.0, "e": 0.66, "p": 0.87}, {"w": " وحدة", "s": 0.66, "e": 1.1, "p": 0.59}, {"w": " بس،", "s": 1.1, "e": 1.54, "p": 0.49}, {"w": " وإعلانك", "s": 1.54, "e": 2.1, "p": 0.77}, {"w": " صار", "s": 2.1, "e": 2.34, "p": 0.96}, {"w": " شكله", "s": 2.34, "e": 2.74, "p": 0.73}, {"w": " مو", "s": 2.74, "e": 2.92, "p": 0.85}, {"w": " حلو.", "s": 2.92, "e": 3.22, "p": 0.95}, {"w": " لما", "s": 3.46, "e": 3.86, "p": 0.96}, {"w": " العنوان", "s": 3.86, "e": 4.46, "p": 0.91}, {"w": " يخلص", "s": 4.46, "e": 5.0, "p": 0.96}, {"w": " بكلمة", "s": 5.0, "e": 5.54, "p": 0.98}, {"w": " بروحها", "s": 5.54, "e": 6.08, "p": 0.86}, {"w": " تحت.", "s": 6.08, "e": 6.44, "p": 0.92}, {"w": " العين،", "s": 6.78, "e": 7.66, "p": 0.69}, {"w": " تعلق", "s": 7.66, "e": 8.58, "p": 0.84}, {"w": " فيها", "s": 8.58, "e": 8.94, "p": 0.97}, {"w": " وتنسى", "s": 8.94, "e": 9.54, "p": 0.94}, {"w": " الباجي", "s": 9.54, "e": 9.94, "p": 0.54}, {"w": " كله.", "s": 9.94, "e": 10.28, "p": 0.9}, {"w": " الحل", "s": 10.54, "e": 11.06, "p": 0.98}, {"w": " الأول،", "s": 11.06, "e": 11.78, "p": 0.67}, {"w": " انك", "s": 11.78, "e": 12.2, "p": 0.7}, {"w": " تنقل", "s": 12.2, "e": 12.62, "p": 0.99}, {"w": " الكلمة", "s": 12.62, "e": 13.12, "p": 0.98}, {"w": " من", "s": 13.12, "e": 13.24, "p": 0.99}, {"w": " فوق", "s": 13.24, "e": 13.72, "p": 0.99}, {"w": " ليتحت.", "s": 13.72, "e": 14.16, "p": 0.55}, {"w": " وخلي", "s": 14.6, "e": 15.26, "p": 0.85}, {"w": " السطرين", "s": 15.26, "e": 15.88, "p": 0.92}, {"w": " نفس", "s": 15.88, "e": 16.2, "p": 0.97}, {"w": " الطول", "s": 16.2, "e": 16.54, "p": 0.99}, {"w": " تقريبا.", "s": 16.54, "e": 17.06, "p": 0.99}, {"w": " الثاني،", "s": 17.44, "e": 18.18, "p": 0.98}, {"w": " وسع", "s": 18.18, "e": 18.8, "p": 0.93}, {"w": " الصندوق", "s": 18.8, "e": 19.38, "p": 0.99}, {"w": " شوي،", "s": 19.38, "e": 20.06, "p": 0.76}, {"w": " أو", "s": 20.06, "e": 20.42, "p": 0.74}, {"w": " صغر", "s": 20.42, "e": 21.02, "p": 0.86}, {"w": " الخط", "s": 21.02, "e": 21.34, "p": 0.99}, {"w": " درجة", "s": 21.34, "e": 21.68, "p": 0.95}, {"w": " واحدة.", "s": 21.68, "e": 22.04, "p": 0.96}, {"w": " والثالث", "s": 22.38, "e": 23.02, "p": 0.99}, {"w": " اللي", "s": 23.02, "e": 23.6, "p": 0.55}, {"w": " محد", "s": 23.6, "e": 23.84, "p": 0.78}, {"w": " يسويه،", "s": 23.84, "e": 24.66, "p": 0.93}, {"w": " غير", "s": 24.66, "e": 25.02, "p": 0.98}, {"w": " الكلمة", "s": 25.02, "e": 25.46, "p": 0.97}, {"w": " نفسها.", "s": 25.46, "e": 25.82, "p": 1.0}, {"w": " كم", "s": 26.12, "e": 26.42, "p": 0.54}, {"w": " مرة", "s": 26.42, "e": 26.56, "p": 0.32}, {"w": " نزلت", "s": 26.56, "e": 27.02, "p": 0.77}, {"w": " تصميم،", "s": 27.02, "e": 27.88, "p": 0.84}, {"w": " وفي", "s": 27.88, "e": 28.1, "p": 0.97}, {"w": " كلمة", "s": 28.1, "e": 28.64, "p": 0.86}, {"w": " بروحها", "s": 28.64, "e": 29.2, "p": 0.98}, {"w": " تحت.", "s": 29.2, "e": 29.4, "p": 0.98}]}, {"start": 29.4, "end": 31.28, "text": " ويكتب الرقم بالتعليقات.", "words": [{"w": " ويكتب", "s": 29.4, "e": 30.24, "p": 0.85}, {"w": " الرقم", "s": 30.24, "e": 30.54, "p": 0.91}, {"w": " بالتعليقات.", "s": 30.54, "e": 31.28, "p": 0.99}]}];const DUR=32.82;
+const T=WORDS.flatMap(s=>s.words.map(w=>w.s));const t_=i=>T[i];
+const CH=[["كلمة وحدة بس…",0],["وإعلانك صار شكله مو حلو",3],["لما العنوان يخلص",8],["بكلمة بروحها تحت،",11],["العين تعلق فيها",14],["وتنسى الباجي كله",17],
+ ["الحل الأول: إنك تنقل الكلمة",20],["من فوق لتحت،",25],["وخل السطرين نفس الطول تقريباً",28],["الثاني: وسّع الصندوق شوي،",33],["أو صغّر الخط درجة واحدة",37],
+ ["والثالث، اللي محد يسويه:",42],["غيّر الكلمة نفسها",46],["كم مرة نزّلت تصميم",49],["وفيه كلمة بروحها تحت؟",53],["اكتب الرقم بالتعليقات",57]];
+const CAP=CH.map(([s,i])=>{const ws=s.split(' ');return {a:T[i],w:ws.map((w,j)=>[w,T[i+j],0])};});
+const WD={a:'خصومات',b:'على',c:'كل',d:'المنيو',e:'خصم'};const PX=380,PY=360;
+let ST={},L64=0,W0=0,W1=0;
+function measure(width,size,html){const m=$('meas');m.style.width=width+'px';m.style.fontSize=size+'px';m.innerHTML=html;
+ const r0=m.getBoundingClientRect();const out={};m.querySelectorAll('span').forEach(s=>{const r=s.getBoundingClientRect();out[s.dataset.k]={x:r.left-r0.left-width/2,y:r.top-r0.top,w:r.width,h:r.height};});return out;}
+const sp=ks=>ks.map(k=>k==='|'?'<br>':`<span data-k="${k}">${WD[k]}</span>`).join(' ');
+function mkPoster(id){$(id).innerHTML=`<div class="plate"><i style="left:60px;top:70px;width:96px;height:78px;background:radial-gradient(circle at 40% 40%,#F3B04A,#C9741E)"></i><i style="left:130px;top:104px;width:78px;height:70px;background:radial-gradient(circle at 40% 40%,#8DBB5A,#4E7A2A)"></i><i style="left:82px;top:140px;width:88px;height:62px;background:radial-gradient(circle at 40% 40%,#F07A5A,#B23A22)"></i></div>
+ <div class="logo">سفرة<small>SUFRA</small></div><div class="frame" id="${id}f"></div>${Object.keys(WD).map(k=>`<div class="w" id="${id}_${k}">${WD[k]}</div>`).join('')}<div class="sub">لين آخر الشهر</div><div class="dim" id="${id}dim"></div>`;}
+function place(id,A,B,x0,s0,s1,b0,b1,stag,frameOn){const fs=lerp(s0,s1,x0);
+ for(const k in WD){const e=$(id+'_'+k);let x=x0;if(stag&&stag[k])x=eio(cl((x0-stag[k][0])/(stag[k][1]-stag[k][0])));
+  const a=A[k],b=B[k];if(!a&&!b){e.style.opacity=0;continue;}let X,Y,o;
+  if(a&&b){X=lerp(a.x,b.x,x);Y=lerp(a.y,b.y,x);o=1;}else if(a){X=a.x;Y=a.y;o=1-x;}else{X=b.x;Y=b.y;o=x;}
+  e.style.fontSize=fs+'px';e.style.opacity=o;e.style.transform=`translate(${PX+X}px,${PY+Y}px)`;}
+ const bw=lerp(b0,b1,x0);const f=$(id+'f');f.style.left=(PX-bw/2-18)+'px';f.style.width=(bw+36)+'px';f.style.top=(PY-14)+'px';f.style.height='176px';f.style.borderColor=`rgba(255,255,255,${.55*(frameOn||0)})`;}
+const C0={};function at(id,cx,cy){const e=$(id);const b=e.getBoundingClientRect();e.style.left=(cx-b.width/2)+'px';e.style.top=(cy-b.height/2)+'px';C0[id]=[cx,cy];}
+function init(){mkCaps(CAP);glassInit();['P0','P1','P2','P3'].forEach(mkPoster);
+ const m=$('meas');m.style.width='3000px';m.style.fontSize='64px';m.innerHTML='<span id="one">خصومات على كل المنيو</span>';L64=$('one').getBoundingClientRect().width;
+ W0=Math.round(L64-20);W1=Math.round(L64+34);
+ ST.bad=measure(W0,64,sp(['a','b','c','d']));ST.fix1=measure(W0,64,sp(['a','b','|','c','d']));ST.wide=measure(W1,64,sp(['a','b','c','d']));
+ ST.small=measure(W0,58,sp(['a','b','c','d']));ST.swap=measure(W0,64,sp(['e','b','c','d']));
+ $('ro1a').textContent=W0;$('ro1b').textContent=W1;
+ at('w0',540,240);at('w0b',540,240);at('P0',540,610);
+ const d=ST.bad.d;at('el0',540-380+PX+d.x+d.w/2,610-300+PY+d.y+d.h/2);
+ at('p1',540,1640);at('P1',540,2010);at('ck1',985,1650);
+ at('p2',1700,2950);at('P2',1700,3320);at('ro1',1700,3680);at('ro2',1700,3680);at('ck2',2145,2960);
+ at('e0',540,4850);at('e1',540,4980);[330,540,750].forEach((x,i)=>at('n'+i,x,5180));at('btn',540,5340);
+ ['ln0','ln1','elp0','ckp1','ckp2'].forEach(id=>draw(id,0));}
+function frame(t){
+ const CAM=[[0,540,620,1,0],[t_(12)-.3,540,640,1.04,0],[t_(14)-.1,540,640,1.04,0],[t_(15),540,820,1.55,0],[t_(20)-.45,540,820,1.6,0],
+  [t_(20)-.05,540,2020,1,0],[t_(33)-.45,540,2050,1.04,1],[t_(33)-.05,1700,3330,1,0],[t_(42)-.3,1700,3360,1.04,-1],[t_(42)+.3,540,5020,1.06,0],[DUR,540,5060,1,0]];
+ const c=camera2(t,CAM);glass(t,c.x,c.y);
+ // hook
+ S('w0',fly(t,-.18,t_(3)-.1,1));S('w0b',fly(t,t_(3),t_(20)-.5,-1));
+ const pin=eout(P(t,-.3,.6));S('P0',{o:1,y:lerp(140,0,pin),s:lerp(.92,1,pin),blur:(1-pin)*10});
+ place('P0',ST.bad,ST.bad,0,64,64,W0,W0,null,0);
+ // poster dims on «مو حلو»; from «وتنسى» the rest fades and only the lonely word stays lit
+ $('P0dim').style.opacity=.4*cl(P(t,t_(6)-.05,.3))*(1-cl(P(t,t_(8),.4)));
+ const lone=cl(P(t,t_(12)-.05,.25));const lw=$('P0_d');lw.style.color=mixc('#FFF6E6','#FF5A52',lone);lw.style.textShadow=lone>0?`0 0 ${30*lone}px rgba(255,90,82,${.9*lone})`:'';
+ const fade=cl(P(t,t_(17)-.05,.4));['a','b','c'].forEach(k=>$('P0_'+k).style.opacity=1-.75*fade);
+ draw('elp0',P(t,t_(15)-.1,.45));
+ // line to node 1
+ draw('ln0',P(t,t_(20)-.5,.5));draw('ln1',P(t,t_(33)-.5,.5));
+ // 1: «كل» drops to line 2, green length bars, check
+ S('p1',fly(t,t_(20)-.08,undefined,0,120));S('P1',fly(t,t_(20)+.02,undefined,0,160));
+ const x1=P(t,t_(23),.9);place('P1',ST.bad,ST.fix1,x1,64,64,W0,W0,{d:[0,.45],c:[.35,1],a:[0,.6],b:[0,.6]},1);
+ const f1=ST.fix1;const bo=cl(P(t,t_(29)-.05,.35));
+ [[[f1.a,f1.b],'bar0'],[[f1.c,f1.d],'bar1']].forEach(([ws,id],i)=>{const x0=Math.min(...ws.map(w=>w.x)),x1=Math.max(...ws.map(w=>w.x+w.w)),y=Math.max(...ws.map(w=>w.y+w.h));
+  const e=$(id);e.style.left=(540-380+PX+x0)+'px';e.style.top=(2010-300+PY+y-6)+'px';e.style.width=((x1-x0)*eo(P(t,t_(29)+i*.15,.45)))+'px';e.style.opacity=bo;});
+ draw('ckp1',P(t,t_(32)-.05,.35));
+ // 2: box widens (readout), then back, then one size smaller (readout)
+ S('p2',fly(t,t_(33)-.08,undefined,0,120));S('P2',fly(t,t_(33)+.02,undefined,0,160));
+ let A=ST.bad,B=ST.bad,x=0,s0=64,s1=64,b0=W0,b1=W0;
+ if(t<t_(37)-.1){B=ST.wide;b1=W1;x=eio(P(t,t_(34),.6));}
+ else{A=ST.wide;b0=W1;x=eio(P(t,t_(37)-.1,.35));if(t>t_(38)-.05){A=ST.bad;b0=W0;B=ST.small;s1=58;x=eio(P(t,t_(38),.6));}}
+ place('P2',A,B,x,s0,s1,b0,b1,null,1);
+ S('ro1',fly(t,t_(34)+.1,t_(37)-.15,0,60));S('ro2',fly(t,t_(38)+.1,undefined,0,60));
+ draw('ckp2',P(t,t_(35),.3)-P(t,t_(37)-.15,.12)+P(t,t_(39),.3));
+ // 3: the gold flip (the one gold element): the word itself changes, one balanced line
+ const gin=eout(P(t,t_(42)-.25,.4)),gout=ein(P(t,t_(49)-.25,.35));
+ $('gold').style.clipPath=gout>0?`circle(${lerp(2300,0,gout)}px at 540px 1500px)`:`circle(${lerp(0,2300,gin)}px at 540px 300px)`;
+ S('g0',fly(t,t_(42),undefined,1,700));S('g1',fly(t,t_(46)-.05,undefined,-1,700));
+ const pg=eout(P(t,t_(42)-.05,.55));S('P3',{o:cl(pg*3),y:lerp(600,0,pg),r:lerp(8,0,pg),blur:(1-pg)*16});
+ place('P3',ST.bad,ST.swap,eio(P(t,t_(46),.6)),64,64,W0,W0,null,0);
+ const sw=$('P3_e');sw.style.textShadow='';
+ // end
+ S('e0',fly(t,t_(49),DUR-.3,1));S('e1',fly(t,t_(53)-.05,DUR-.3,-1));
+ ['n0','n1','n2'].forEach((id,i)=>S(id,fly(t,t_(51)+i*.15,DUR-.3,0,90)));
+ const bp=fly(t,t_(57)-.1,DUR-.3,0,120);const ck=t_(58)+.1;const cs=(t>ck-.05&&t<ck+.2)?1-.06*Math.sin(P(t,ck-.05,.25)*Math.PI):1;
+ S('btn',{...bp,s:bp.s*cs});
+ caps(t,CAP);$('fade').style.opacity=P(t,DUR-.35,.35);
+}
+</script></body></html>

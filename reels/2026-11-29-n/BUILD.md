@@ -14,3 +14,9 @@ Changed from the plan: «صار شكله رخيص» → «صار شكله مو �
 `src/`: vo.wav (cleaned with voice-process.sh) → `cut.py` (pauses > 0.3 s → 0.24 s) → `tools/asr.py` → `build.py` → `tools/render.js` (HTML layer, 2 sub-frames) → `comp.py` (the ن on top, keyed to word starts, body driven by his voice) → `mix.py` + `sfx.json`.
 The title is real text: every word is placed from the browser's own line breaks (`measure()`), so each fix reflows for real.
 Scenes: poster of fictional «سفرة», «خصومات على كل / المنيو» → poster dims on «مو حلو» → «المنيو» goes red, the ن pokes it (red, alarm) → an eye sticks on it, the rest fades → fix 1: the ن pushes, «كل» drops to line 2, green length bars equal, ن تمام → fix 2: box widens (px readout), ن stretches its arms; then size 64 → 58 pt, ن shrinks → fix 3: «خصومات» → «خصم», one balanced line, gold underline (the one gold element), ن laughs → question + 0 / 3 / +10 + button, ن hops.
+
+## v3 (29 Nov, 21:00 · NORI: alignment, background, animation)
+- **Video:** `reel-lonely-word-v3.mp4` · **Cover:** `cover-v2.png` (older files kept).
+- Same new style as reels/2026-11-29-a v2: board + camera, flying words, the camera pushes in on the lonely word with a red hand-drawn ellipse, mind-map 1 → 2 with green length bars / readouts / ticks, fix 3 on a full-gold circle wipe («خصومات» → «خصم», one line), dark question with 0 / 3 / +10.
+- Background `tools/reel-glass.js` (NORI's refs). The ن composited by the same `comp.py` (same keys and spot).
+- Source: `src/reel-v2.src.html`.
