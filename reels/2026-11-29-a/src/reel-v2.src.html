@@ -1,0 +1,151 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Reel «القص يخرب الصورة» v2 · new style (NORI 29 Nov): glass/blur/noise background, one big board under a moving camera,
+     kinetic type that flies in with motion blur, mind-map nodes 1→2→3, a full-gold flip, hand-drawn strokes. Timed to NORI's words. -->
+<link rel="stylesheet" href="../../../tools/reel-base.css">
+<style>
+.pc{position:absolute;left:0;top:0;width:1120px;height:1400px;transform-origin:0 0;overflow:hidden}
+.pc img{position:absolute;left:0;top:0;width:2600px;height:1500px}
+.pt{position:absolute;direction:rtl;text-align:right;color:#24502F;width:520px}
+.pt h3{font:700 124px/1.05 Plex}.pt p{font:700 52px/1.3 Plex;color:#C2601A;margin-top:14px}
+.half{position:absolute;inset:0;overflow:hidden}
+.crn{position:absolute;inset:-2px;pointer-events:none}
+.crn b{position:absolute;width:44px;height:44px;border:6px solid #F2F0EB}
+.crn b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.crn b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.crn b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.crn b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.cimg{position:absolute}
+.lab{position:absolute;width:280px;text-align:center;font:700 40px Plex;direction:rtl}
+#gold{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse 90% 70% at 50% 35%,#F0C75E,#E6B84C 55%,#C99A33);clip-path:circle(0px at 540px 800px)}
+#gold .gw{position:absolute;white-space:nowrap;direction:rtl;font-family:Plex;font-weight:700;color:#141416;text-align:center;width:1080px;left:0}
+#gold .gl2{position:absolute;font-family:Plex;font-weight:700;color:transparent;-webkit-text-stroke:3px rgba(20,20,22,.08);line-height:1;white-space:nowrap}
+#gcard{position:absolute;left:310px;top:700px;width:460px;height:575px;overflow:hidden;border-radius:10px;box-shadow:0 60px 90px rgba(60,40,0,.45),0 0 0 6px #141416}
+#btn{position:absolute;white-space:nowrap;direction:rtl;font-family:Plex;font-weight:700;font-size:46px;border-radius:999px;padding:22px 60px 28px;background:#F2F0EB;color:#141416;box-shadow:0 0 0 12px rgba(242,240,235,.1),0 30px 60px rgba(0,0,0,.6)}
+#mark{position:absolute;width:72px}
+#capbox{top:1452px;z-index:60}.cap{font-size:50px;padding:18px 42px 22px;background:rgba(18,18,22,.72);backdrop-filter:blur(14px)}
+#fade{position:absolute;inset:0;background:#0C0C0E;z-index:90;opacity:0}
+</style></head><body>
+<div id="gbg"></div>
+<div id="cam"><div id="world">
+ <svg class="hd" style="left:0;top:0" width="2400" height="7600"><path id="ln0" d="M540,1430 C540,1700 540,1900 540,2120" stroke="rgba(242,240,235,.28)" stroke-width="3"/>
+  <path id="ln1" d="M540,3070 C540,3330 1700,3330 1700,3590" stroke="rgba(242,240,235,.28)" stroke-width="3"/>
+  <path id="ln2" d="M1700,4680 C1700,4900 540,4820 540,5030" stroke="rgba(242,240,235,.28)" stroke-width="3"/></svg>
+ <!-- hook -->
+ <div class="wd" id="w0" style="font-size:108px">الصورة حلوة…</div>
+ <div class="card" id="hc" style="width:560px;height:700px;box-shadow:none;overflow:visible">
+  <div class="half card" id="hL"><div class="pc" id="pcL"><img src="photo-bottle.png"><div class="pt" style="left:80px;top:330px"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div></div>
+  <div class="half card" id="hR"><div class="pc" id="pcR"><img src="photo-bottle.png"><div class="pt" style="left:80px;top:330px"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div></div>
+  <svg class="hd" style="left:0;top:0" width="560" height="700"><path id="cutl" d="M455,-40 L395,740" stroke="#FF5A52" stroke-width="9" style="filter:drop-shadow(0 0 12px #FF5A52)"/></svg>
+ </div>
+ <div class="wd" id="w1" style="font-size:120px">بس القص <span style="color:#FF5A52">يخرّبها</span></div>
+ <svg class="hd" id="sc0" width="420" height="60"><path id="scp0" d="M10,30 C90,10 170,46 250,24 C310,8 360,40 410,22" stroke="#FF5A52" stroke-width="8"/></svg>
+ <!-- 1 -->
+ <div class="pill" id="p1" style="font-size:54px"><span class="n">1</span>الفراغ قدّام المنتج</div>
+ <div class="card" id="c1" style="width:600px;height:750px"><div class="pc" id="pc1"><img src="photo-bottle.png"><div class="pt" id="pt1"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div><div class="crn"><b></b><b></b><b></b><b></b></div></div>
+ <svg class="hd" id="ar1" width="200" height="140"><path id="arp1" d="M10,120 C60,40 120,30 180,40" stroke="#45D483" stroke-width="9"/><path id="arh1" d="M150,14 L184,40 L152,70" stroke="#45D483" stroke-width="9"/></svg>
+ <svg class="hd" id="ck1" width="120" height="100"><path id="ckp1" d="M10,55 L42,86 L110,12" stroke="#45D483" stroke-width="12"/></svg>
+ <!-- 2 -->
+ <div class="pill" id="p2" style="font-size:54px"><span class="n">2</span>لا تقص الإيد من نصها</div>
+ <div class="card" id="c2" style="width:600px;height:750px"><img class="cimg" id="im2" src="photo-hand.png"><div class="crn"><b></b><b></b><b></b><b></b></div></div>
+ <svg class="hd" id="el2" width="640" height="200"><path id="elp2" d="M40,110 C40,40 600,30 610,100 C620,170 60,190 30,120 C20,90 80,60 140,52" stroke="#FF5A52" stroke-width="8"/></svg>
+ <svg class="hd" id="ck2" width="120" height="100"><path id="ckp2" d="M10,55 L42,86 L110,12" stroke="#45D483" stroke-width="12"/></svg>
+ <div class="wd" id="t2a" style="font-size:52px;color:#45D483">كلها</div>
+ <div class="wd" id="t2b" style="font-size:52px;color:#45D483">قص واضح</div>
+ <!-- 3 -->
+ <div class="pill" id="p3" style="font-size:54px"><span class="n">3</span>قرّب وايد… أو خل فراغ</div>
+ <div class="card" id="m0" style="width:280px;height:350px"><img class="cimg" src="photo-hand.png"></div>
+ <div class="card" id="m1" style="width:280px;height:350px"><img class="cimg" src="photo-hand.png"></div>
+ <div class="card" id="m2" style="width:280px;height:350px"><img class="cimg" src="photo-hand.png"></div>
+ <div class="lab" id="l0" style="color:#45D483">قريب</div><div class="lab" id="l1" style="color:#FF5A52">بالنص</div><div class="lab" id="l2" style="color:#45D483">فراغ</div>
+ <svg class="hd" id="x3" width="340" height="420"><path id="xp3" d="M30,210 C30,60 310,40 315,200 C320,370 40,400 25,230 C20,170 70,120 120,104" stroke="#FF5A52" stroke-width="8"/></svg>
+ <svg class="hd" id="ck3a" width="120" height="100"><path id="ckp3a" d="M10,55 L42,86 L110,12" stroke="#45D483" stroke-width="12"/></svg>
+ <svg class="hd" id="ck3b" width="120" height="100"><path id="ckp3b" d="M10,55 L42,86 L110,12" stroke="#45D483" stroke-width="12"/></svg>
+ <!-- end -->
+ <div class="wd" id="e0" style="font-size:112px">تقرّب وايد…</div>
+ <div class="wd" id="e1" style="font-size:112px">ولا تخلي فراغ؟</div>
+ <div class="card" id="ea" style="width:240px;height:300px"><img class="cimg" src="photo-hand.png"></div>
+ <div class="card" id="eb" style="width:240px;height:300px"><img class="cimg" src="photo-hand.png"></div>
+ <div class="wd" id="eor" style="font-size:52px;color:rgba(242,240,235,.5)">ولا</div>
+ <div id="btn">اكتب لي بالتعليقات 💬</div>
+ <img id="mark" src="mark.svg">
+</div></div>
+<div id="gold">
+ <div class="gl2" style="font-size:1100px;left:-380px;top:300px">ن</div><div class="gl2" style="font-size:900px;left:640px;top:-200px">ص</div>
+ <div class="gw" id="g0" style="font-size:118px;top:330px">نفس الصورة</div>
+ <div class="gw" id="g1" style="font-size:78px;top:480px;color:rgba(20,20,22,.7)">ونفس الكلام…</div>
+ <div class="gw" id="g2" style="font-size:132px;top:330px">القص صار صح</div>
+ <div id="gcard"><div class="pc" id="pcG"><img src="photo-bottle.png"><div class="pt" style="left:540px;top:70px"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div></div>
+</div>
+<div id="capbox"></div>
+<div id="fade"></div>
+<script src="../../../tools/reel-engine.js"></script>
+<script src="../../../tools/reel-glass.js"></script>
+<script>
+const WORDS=/*WORDS*/;const DUR=/*DUR*/;
+const T=WORDS.flatMap(s=>s.words.map(w=>w.s));const t_=i=>T[i];
+const CH=[["الصورة حلوة، بس القص يخربها",0],["أول شي: المنتج يطالع يمين؟",5],["خل الفراغ يمين، وحط الكلام فيه",10],
+ ["ثاني شي: لا تقص الإيد من نصها",16],["يا تبينها كلها، يا قصها واضح",23],["ثالث شي: يا تقرّب وايد،",29],["يا تخلي فراغ",34],
+ ["القص اللي بالنص يبين غلط",37],["نفس الصورة ونفس الكلام…",42],["بس القص صار الصح",46],["انت تقرّب ولا تخلي فراغ؟",50],["اكتب لي بالتعليقات",55]];
+const CAP=CH.map(([s,i])=>{const ws=s.split(' ');return {a:T[i],w:ws.map((w,j)=>[w,T[i+j],0])};});
+const PB={bad:[160,50,1120,1400],good:[800,50,1120,1400]};
+const PH={bad:[360,140,800,1000],whole:[0,0,1500,1875],clear:[250,170,1000,1250],tight:[590,560,340,425]};
+const lerpA=(a,b,x)=>a.map((v,i)=>lerp(v,b[i],x));
+function imgCrop(box,c,W,iw,ih){const s=W/c[2];const im=box.querySelector('img');im.style.width=iw*s+'px';im.style.height=ih*s+'px';im.style.left=-c[0]*s+'px';im.style.top=-c[1]*s+'px';}
+function postCrop(pc,c,W){pc.style.transform=`scale(${W/1120})`;const im=pc.querySelector('img');im.style.left=-c[0]+'px';im.style.top=-c[1]+'px';}
+// place an element so its CENTRE is on (cx,cy) of the board (exact alignment: everything is centred by measurement)
+const C0={};
+function at(id,cx,cy){const e=$(id);const b=e.getBoundingClientRect();const w=b.width,h=b.height;e.style.left=(cx-w/2)+'px';e.style.top=(cy-h/2)+'px';C0[id]=[cx,cy];}
+function init(){mkCaps(CAP);glassInit();
+ at('w0',540,400);at('hc',540,860);at('w1',540,1300);at('sc0',380,1396);
+ at('p1',540,2150);at('c1',540,2680);at('ar1',930,2480);at('ck1',905,2262);
+ at('p2',1700,3630);at('c2',1700,4160);at('el2',1700,4525);at('ck2',2065,3748);at('t2a',1700,4620);at('t2b',1700,4620);
+ at('p3',540,5070);[860,540,220].forEach((x,i)=>{at('m'+i,x,5470);at('l'+i,x,5700);});at('x3',540,5470);at('ck3a',860,5250);at('ck3b',220,5250);
+ at('e0',540,6620);at('e1',540,6770);at('ea',780,7060);at('eb',300,7060);at('eor',540,7060);at('btn',540,7330);at('mark',540,7460);
+ imgCrop($('m0'),PH.tight,280,1500,1900);imgCrop($('m1'),PH.bad,280,1500,1900);imgCrop($('m2'),PH.whole,280,1500,1900);
+ imgCrop($('ea'),PH.tight,240,1500,1900);imgCrop($('eb'),PH.whole,240,1500,1900);
+ postCrop($('pcL'),PB.bad,560);postCrop($('pcR'),PB.bad,560);postCrop($('pcG'),PB.good,460);
+ $('hL').style.clipPath='polygon(0 0,455px 0,395px 700px,0 700px)';$('hR').style.clipPath='polygon(455px 0,560px 0,560px 700px,395px 700px)';
+ ['ln0','ln1','ln2','scp0','arp1','arh1','ckp1','elp2','ckp2','xp3','ckp3a','ckp3b'].forEach(id=>draw(id,0));}
+// S(): keep the measured centre, add the animation offset
+function A(id,o){const e=$(id);S(id,o);}
+function frame(t){
+ const CAM=[[0,540,800,1.0,0],[t_(5)-.42,540,860,1.05,-1],[t_(5)-.02,540,2620,1,0],[t_(16)-.42,540,2700,1.05,1],[t_(16)-.02,1700,4110,1,0],
+  [t_(29)-.42,1700,4170,1.05,-1],[t_(29)-.02,540,5400,1,0],[t_(42)-.3,540,5460,1.04,0],[t_(42)+.3,540,6900,1.08,0],[DUR,540,6960,1.0,0]];
+ const c=camera2(t,CAM);glass(t,c.x,c.y);
+ // hook: card is there from frame 0 (moving in), words fly in on their word
+ S('w0',fly(t,-.18,t_(5)-.5,1));
+ const hc=eout(P(t,-.3,.6));S('hc',{o:1,y:lerp(140,0,hc),s:lerp(.92,1,hc),r:lerp(-7,-3,hc),blur:(1-hc)*10});
+ const cut=P(t,t_(3)-.05,.22);draw('cutl',cut);$('cutl').style.opacity=1-P(t,t_(4)+.6,.3);
+ const fall=eout(P(t,t_(4)-.05,.6));$('hR').style.transform=`translate(${fall*60}px,${fall*110}px) rotate(${fall*9}deg)`;
+ S('w1',fly(t,t_(2)-.05,t_(5)-.5,-1));draw('scp0',P(t,t_(4),.4));S('sc0',{o:1-P(t,t_(5)-.5,.2)});
+ // lines grow while the camera travels
+ draw('ln0',P(t,t_(5)-.5,.5));draw('ln1',P(t,t_(16)-.5,.5));draw('ln2',P(t,t_(29)-.5,.5));
+ // 1
+ S('p1',fly(t,t_(5)-.08,undefined,0,120));S('c1',fly(t,t_(7)-.15,undefined,0,160));
+ const k1=eio(P(t,t_(10),.75));postCrop($('pc1'),lerpA(PB.bad,PB.good,k1),600);
+ const pt=$('pt1');const tp=P(t,t_(13)-.05,.5);pt.style.left=(k1<.02?80:540)+'px';pt.style.top=(k1<.02?330:70+lerp(-140,0,back(tp))*(k1>.02?1:0))+'px';
+ pt.style.opacity=k1<.02?1:(k1<.98?0:cl(tp*2.2));
+ draw('arp1',P(t,t_(8),.4));draw('arh1',P(t,t_(8)+.35,.2));S('ar1',{o:1-P(t,t_(10)+.2,.3)});
+ draw('ckp1',P(t,t_(14),.35));
+ // 2
+ S('p2',fly(t,t_(16)-.08,undefined,0,120));S('c2',fly(t,t_(17)-.15,undefined,0,160));
+ const k2a=eio(P(t,t_(24),.7)),k2b=eio(P(t,t_(27),.6));imgCrop($('c2'),lerpA(lerpA(PH.bad,PH.whole,k2a),PH.clear,k2b),600,1500,1900);
+ draw('elp2',P(t,t_(22)-.1,.45));S('el2',{o:1-P(t,t_(24),.2),x:(t>t_(22)&&t<t_(22)+.35)?Math.sin(t*70)*6:0});
+ draw('ckp2',P(t,t_(25),.3)-P(t,t_(27)-.1,.15)+P(t,t_(28),.3));
+ S('t2a',fly(t,t_(25),t_(27)-.05,1,200));S('t2b',fly(t,t_(28)-.05,undefined,-1,200));
+ // 3
+ S('p3',fly(t,t_(29)-.08,undefined,0,120));
+ [[t_(32)-.08,0,1],[t_(39)-.12,1,0],[t_(35)-.08,2,-1]].forEach(([a,i,d])=>{const sh=(i===1&&t>t_(41)&&t<t_(41)+.4)?Math.sin(t*70)*8:0;
+  const f=fly(t,a,undefined,0,180);S('m'+i,{...f,x:f.x+sh});S('l'+i,{...fly(t,a+.15,undefined,0,60),x:sh});});
+ draw('xp3',P(t,t_(40)-.05,.45));draw('ckp3a',P(t,t_(32)+.2,.3));draw('ckp3b',P(t,t_(35)+.2,.3));
+ // gold flip: a circle wipes the whole screen to gold (the one gold element), then wipes away to the end
+ const gin=eout(P(t,t_(42)-.25,.4)),gout=ein(P(t,t_(50)-.25,.35));
+ $('gold').style.clipPath=gout>0?`circle(${lerp(2300,0,gout)}px at 540px 1500px)`:`circle(${lerp(0,2300,gin)}px at 540px 300px)`;
+ S('g0',fly(t,t_(42),t_(46)-.1,1,700));S('g1',fly(t,t_(44)-.1,t_(46)-.1,1,700));S('g2',fly(t,t_(46)+.05,undefined,-1,700));
+ const gc=eout(P(t,t_(46)-.1,.55));S('gcard',{o:cl(gc*3),y:lerp(700,0,gc),r:lerp(10,3,gc),blur:(1-gc)*18});
+ // end
+ S('e0',fly(t,t_(50),DUR-.3,1));S('e1',fly(t,t_(52)-.05,DUR-.3,-1));
+ S('ea',fly(t,t_(51),DUR-.3,0,140));S('eb',fly(t,t_(53),DUR-.3,0,140));S('eor',fly(t,t_(52),DUR-.3,0,60));
+ const bp=fly(t,t_(55)-.1,DUR-.3,0,120);const ck=t_(56)+.05;const cs=(t>ck-.05&&t<ck+.2)?1-.06*Math.sin(P(t,ck-.05,.25)*Math.PI):1;
+ S('btn',{...bp,s:bp.s*cs});S('mark',fly(t,t_(56),DUR-.3,0,40));
+ caps(t,CAP);$('fade').style.opacity=P(t,DUR-.35,.35);
+}
+</script></body></html>

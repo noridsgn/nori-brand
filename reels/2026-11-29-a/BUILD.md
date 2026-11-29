@@ -17,3 +17,10 @@ ASR unsure: «غلط» (heard «خلط» twice), shown as «غلط».
 ## Build
 `src/`: vo.wav (cleaned with reels/2026-11-02/src/voice-process.sh) → `cut.py` (pauses > 0.3 s → 0.24 s) → `tools/asr.py` on voice-tight.wav → `build.py` (word times into reel.src.html) → `tools/render.js reel.html <dir> 28.78 30 2 2` → tmix 60→30 fps + `mix.py` (sfx.json: snip on each crop move, error on the wrong crops, check on the right ones, swipe, chime on «صح», click on the button).
 Scenes: phone feed lands on the bad post (bottle cut by the edge, text behind it) → red cut line «القص» + «قص غلط» → crop window: arrow from the neck, crop slides so the space is in front, text drops in (green) → hand photo: edge cuts the fingers (red ✕) → whole hand ✓ → clear cut at the forearm ✓ → 3 crops: close ✓ / airy ✓ / half-way ✕ → phone again, before/after swipe, «صح» in gold (the one gold element) → question + two choices + button, NORI mark.
+
+## v2 (29 Nov, 21:00 · NORI: alignment, background, animation)
+- **Video:** `reel-crop-v2.mp4` · **Cover:** `cover-v2.png` (v1 files kept).
+- New style from NORI's references (reels/references/2026-11-29-animation.md): one big board under a moving camera (never cuts), words fly in from the side with motion blur, mind-map 1 → 2 → 3 joined by lines, hand-drawn strokes (red scribble, red ellipse, green ticks, green arrow), a full-gold circle wipe for «القص صار صح» (the one gold element), back to dark for the question.
+- New background `tools/reel-glass.js` from NORI's 5 background refs: defocused warm/cool light, a prism light leak, halftone dot screen, grain, brushed-metal sheen. All generated; his images are not used.
+- Alignment: every element is placed by its measured centre (`at()`), pairs symmetric around x=540, ticks on a fixed spot outside the card corner.
+- Source: `src/reel-v2.src.html` → `build.py reel-v2.src.html reel-v2.html` → `tools/render.js` → same mix.wav.

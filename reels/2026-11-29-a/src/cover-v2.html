@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../tools/reel-base.css">
+<!-- cover «القص يخرب الصورة»: big photo, gold crop frame, title centred inside the 3:4 safe area (y 240–1680) -->
+<style>
+#bgimg{position:absolute;inset:0;background:url(bg.jpg) center/cover;filter:brightness(.45)}
+#ph{position:absolute;left:90px;top:640px;width:900px;height:519px;background:url(photo-bottle.png) 0 0/900px 519px;filter:brightness(.55) saturate(.8);box-shadow:0 50px 100px rgba(0,0,0,.7)}
+#cr{position:absolute;left:367px;top:657px;width:388px;height:485px;background:url(photo-bottle.png) -277px -17px/900px 519px;box-shadow:0 0 0 4px #E6B84C,0 0 50px rgba(230,184,76,.45)}
+#cr b{position:absolute;width:44px;height:44px;border:10px solid #E6B84C}
+#cr b:nth-child(1){left:-12px;top:-12px;border-right:0;border-bottom:0}#cr b:nth-child(2){right:-12px;top:-12px;border-left:0;border-bottom:0}
+#cr b:nth-child(3){left:-12px;bottom:-12px;border-right:0;border-top:0}#cr b:nth-child(4){right:-12px;bottom:-12px;border-left:0;border-top:0}
+#k{position:absolute;left:0;top:330px;width:1080px;text-align:center;font:600 24px Inter;letter-spacing:10px;color:rgba(242,240,235,.55)}
+#t{position:absolute;left:0;top:380px;width:1080px;text-align:center;direction:rtl;font-weight:700;font-size:128px;line-height:1.1;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+#s{position:absolute;left:0;top:1240px;width:1080px;text-align:center;direction:rtl;font-weight:700;font-size:52px;color:#C9C6BE}
+</style></head><body>
+<div id="gbg"></div><div id="k">D E S I G N &nbsp; N O T E S</div>
+<div id="t">القص يخرب الصورة</div>
+<div id="ph"></div><div id="cr"><b></b><b></b><b></b><b></b></div>
+<div id="s"><span style="font-family:Inter">3</span> قواعد قبل لا تقص</div>
+<img src="mark.svg" style="position:absolute;left:512px;top:1400px;width:56px;opacity:.6">
+<script src="../../../tools/reel-engine.js"></script><script src="../../../tools/reel-glass.js"></script><script>glassInit();glass(3.2,0,700);</script></body></html>
