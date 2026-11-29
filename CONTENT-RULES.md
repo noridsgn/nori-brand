@@ -2,6 +2,42 @@
 
 Read this, `README.md` and `BRAND.md` before designing anything.
 
+## NORI's rule (30 Nov 2026): seamless carousels with NORI Carousel — the designer prepares, NORI finishes
+
+**NORI Carousel** (`tools/nori-carousel/`) is our Windows app for seamless carousels: one design that runs across all slides, so the swipe feels like one panorama. It runs only on NORI's PC. **The designer cannot open it**: the designer prepares a ready package, NORI opens it in the app, checks it and exports. Full user guide: `docs/nori-carousel-workflow.md`.
+
+**When to use it**
+- Only when the swipe itself carries the idea: a path or timeline that continues, a before → after that flows, one big object or scene that is revealed slide by slide, a concept presentation shown as one long board.
+- Not by default. A normal carousel stays a normal carousel. Don't make two seamless carousels in a row (Creativity rules below).
+- Fits the Saturday educational carousel and Tuesday concept posts. All other rules still apply: max 5 slides (concepts exempt), educational, one idea, no repeated points.
+
+**What the designer delivers** (in `posts/<date>/<id>/seamless/`)
+1. `panorama.png`: the full design at exactly **(slides × 1080) × 1440** px, sRGB. 3 slides = 3240×1440, 4 = 4320×1440, 5 = 5400×1440. Built in HTML like our other posts and rendered at exact pixels.
+2. `panorama-notext.png`: the same panorama without the text, so NORI can retype or move text in the app.
+3. `text.md`: every text block: slide number, position (x, y in panorama pixels), the exact Kuwaiti text, font (IBM Plex Sans Arabic / Inter + weight), size, colour, direction RTL.
+4. Video, if any: the `.mp4` clips plus, in `text.md`, which slides each clip covers, its position and trim (start–end seconds), loop yes/no, sound yes/no. Max 60 s.
+5. `01.png … 0N.png`: the designer's own exact cut of the panorama (slide i = x from (i−1)×1080 to i×1080). These are for NORI's approval page (ordered gallery with in-page download buttons) and as a fallback, not the final export.
+6. `HANDOFF.md`: the short steps for NORI (below), filled in with this post's numbers.
+
+**Design rules for a seamless panorama**
+- Every slide follows the fixed identity on its own: watermark top-left of **each** slide (30px high, 80px from that slide's edges), safe margin **80px inside each slide**, one gold element per slide.
+- **Slide 01 works alone**: the hook must be readable before anyone swipes. Each slide must make sense alone, because people see one slide at a time.
+- Nothing important sits on a seam: no word, face, logo or key number within **60px** of a slide edge (x = 1080, 2160, …). Shapes, light, lines and backgrounds should cross the seams; that is the effect.
+- Text that crosses a seam on purpose must be a design element (e.g. a huge word as background), never a sentence people need to read.
+- No background change at a seam (no hard colour jump), unless the jump is the idea.
+
+**Steps for NORI** (copy into `HANDOFF.md` and the dashboard work page)
+1. Open **NORI Carousel** → **⫼ Auto-slice a wide image…** → choose `panorama.png` (or `panorama-notext.png` if he wants to retype the text).
+2. Size **3:4**, slides = the number in `HANDOFF.md`, mode **Fill**.
+3. If he used `panorama-notext.png`: add the text from `text.md` with **T** (direction RTL; load the font from `fonts/` if it is not installed). Add the video clips with **Ctrl+I** if there are any.
+4. **P** to preview the swipe: seams continuous, slide 01 readable alone, text inside the safe area.
+5. **Ctrl+E** → JPG (or MP4 for video slides). The files land in `Pictures\NORI Carousel\<project>_<date>\` as 01, 02, …; upload them to Instagram **in that order**.
+
+**After NORI approves and exports**
+- Archive the final exported files in `posts/<date>/<id>/` next to the package, and add the content-log row.
+- Never schedule on Metricool before NORI approves the final files. Never say a carousel was "exported with NORI Carousel" unless NORI did it.
+- Don't change the tool's code as part of content work. Never commit `node_modules`, `out` or `release`.
+
 ## NORI's rules (29 Nov 2026, after the Sun reels) — override everything below
 
 - **Alignment is the lesson, so it must be perfect in our own reels.** Every element sits on a clear grid: centred things exactly on x=540, pairs symmetric, labels and badges attached to their object on a fixed spot (never "somewhere near the corner"), equal gaps. No chip or badge floating at a random offset, no empty band under a window. Check every line's frame for alignment before showing NORI.
