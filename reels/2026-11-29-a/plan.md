@@ -9,14 +9,14 @@
 **New idea:** cropping photos inside a design. Not in content-log/posts/reels («صورة الستوك» was stock vs real photo; «صورة منتجك» was light/background/height when shooting).
 
 ## Hook (0–1 s)
-First frame (busy): a juice-shop post where the bottle is cut in half by the frame edge and the glass "looks" out of the post, away from the text; a red crop line flashes across it. First word «الصورة» at ~0.2 s.
+First frame (busy): a juice-shop post where the bottle is cut in half by the frame edge and the glass "looks" out of the post, away from the text; a red crop line flashes across it. First word «دفعت» at ~0.2 s.
 
 ## Voice-over (Kuwaiti)
 NORI 29 Nov: the first text was heavy on the tongue («رسغ»، «مفصل»، «النص نص»); rewritten in plain spoken Kuwaiti.
 
 | # | Target | Line |
 |---|---|---|
-| 1 | 0.0–2.5 s | الصورة حلوة… بس القص خرّبها. |
+| 1 | 0.0–2.5 s | دفعت على التصوير، وقصّة غلط خرّبت كل شي. |
 | 2 | 2.5–6.5 s | أول شي: المنتج يطالع يمين؟ خل الفراغ يمين، وحط الكلام فيه. |
 | 3 | 6.5–10.5 s | ثاني شي: لا تقص الإيد من نصها. يا تبينها كلها، يا قصها واضح. |
 | 4 | 10.5–15.0 s | ثالث شي: يا تقرّب وايد، يا تخلي فراغ. القص اللي بالنص يبين غلط. |
@@ -40,7 +40,7 @@ Light minimal beat, −22 dB; soft "snip" SFX on each crop move, click on the bu
 Big photo with a gold crop frame, text centred inside the 3:4 safe area: «القص يخرب الصورة».
 
 ## Caption (one CTA: comment)
-الصورة حلوة… بس القص خرّبها ✂️
+دفعت على التصوير، وقصّة غلط خرّبت كل شي ✂️
 
 1. المنتج يطالع يمين؟ خل الفراغ يمين، وحط الكلام فيه
 2. لا تقص الإيد من نصها

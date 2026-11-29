@@ -7,17 +7,19 @@
 Replaces the Figma reel of this day (reels/2026-11-29-b/plan.md, paused by NORI 28 Nov).
 
 ## Hook (0–1 s)
-First frame: a poster title «خصومات على كل المنيو» breaking so «المنيو» sits alone on the last line; the ن looks down at the lonely word. First word «شوف» at ~0.2 s.
+First frame: a poster title «خصومات على كل المنيو» breaking so «المنيو» sits alone on the last line; the ad looks cheap; the ن looks down at the lonely word and the whole poster dims. First word «كلمة» at ~0.2 s.
 
 ## Voice-over (Kuwaiti, ~22 s)
+NORI 29 Nov: the first script was weak and its hook («شوف هالكلمة…») repeated the same «شوف…» opener again. New hook: what it costs him (the ad looks cheap). Same 3 points.
+
 | # | Target | Line |
 |---|---|---|
-| 1 | 0.0–2.5 s | شوف هالكلمة… قاعدة بروحها تحت. |
-| 2 | 2.5–6.5 s | العنوان اللي آخره كلمة وحدة يبين مقطوع، والعين توقف عندها. |
-| 3 | 6.5–10.5 s | أول حل: كسّر السطر بمكان ثاني، خل السطرين قريبين بالطول. |
-| 4 | 10.5–14.5 s | ثاني حل: صغّر الخط شوي، أو كبّر الصندوق. |
-| 5 | 14.5–18.5 s | ثالث حل: غيّر كلمة بالعنوان. أحياناً الكلام نفسه هو الحل. |
-| 6 | 18.5–22.5 s | شفت كلمة يتيمة بتصميم؟ اكتبها بالتعليقات. |
+| 1 | 0.0–2.5 s | كلمة وحدة بس… وإعلانك صار شكله رخيص. |
+| 2 | 2.5–6.5 s | لما العنوان يخلص بكلمة لحالها تحت، العين تعلق فيها وتنسى الباقي. |
+| 3 | 6.5–10.5 s | الحل الأول: انقل كلمة من فوق لتحت، وخل السطرين نفس الطول تقريباً. |
+| 4 | 10.5–14.5 s | الثاني: وسّع الصندوق شوي، أو صغّر الخط درجة وحدة. |
+| 5 | 14.5–18.5 s | والثالث، اللي محد يسويه: غيّر الكلمة نفسها. |
+| 6 | 18.5–22.5 s | كم مرة نزلت تصميم وفيه كلمة لحالها تحت؟ اكتب الرقم بالتعليقات. |
 
 ## Storyboard
 | Shot | Time | On screen | ن (body only, touches the design) | Gold |
@@ -36,14 +38,14 @@ Soft beat −22 dB (or no music like 23 Nov); pop / whoosh / chime from sfx/ onl
 the ن sitting next to one lonely word on an empty line; text centred «كلمة يتيمة».
 
 ## Caption (one CTA: comment)
-شوف هالكلمة… قاعدة بروحها تحت 😅
+كلمة وحدة بس… وإعلانك صار شكله رخيص 😬
 
 العنوان اللي آخره كلمة وحدة يبين مقطوع. الحل:
 1. كسّر السطر بمكان ثاني، وخل السطرين قريبين بالطول
 2. صغّر الخط شوي أو كبّر الصندوق
-3. غيّر كلمة بالعنوان
+3. غيّر الكلمة نفسها، الحل اللي محد يسويه
 
-شفت كلمة يتيمة بتصميم؟ اكتبها بالتعليقات 👇🏻
+كم مرة نزلت تصميم وفيه كلمة لحالها تحت؟ اكتب الرقم بالتعليقات 👇🏻
 
 «سفرة» براند وهمي سويته للتوضيح.
 

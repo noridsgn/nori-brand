@@ -2,6 +2,13 @@
 
 Read this, `README.md` and `BRAND.md` before designing anything.
 
+## NORI's rule (29 Nov 2026): reel scripts must be strong and easy to say — overrides everything below
+
+- **No more «شوف…» / «شفت…» hooks.** NORI: the same «شوف هذا» opener has repeated since the account started. Never open a reel with شوف/شفت/هالبوست, and don't reuse the «X… بس Y» shape every time.
+- **The hook is a reason to stay**, said in the first 2 seconds: what it costs him (his ad looks cheap, the client picks the wrong logo), a surprising claim, a number, or a question about his own work. Change the hook type every reel; check the last 2 weeks of hooks in reels/*/plan.md before writing.
+- **Plain spoken Kuwaiti that a designer says out loud.** No technical or medical words that are heavy on the tongue («رسغ»، «مفصل»), no phrases that tangle («النص نص»). Read every line out loud before saving it; if you stumble, rewrite it.
+- **Each line earns the next:** a small open loop (e.g. «والثالث، اللي محد يسويه…») keeps people watching. The CTA asks for something easy to comment (a number, a yes/no).
+
 ## NORI's rule (23 Nov 2026): our work supports the DESIGNER, not the marketer or the merchant — overrides everything below
 
 - The TOPIC must be design: type, colour, layout, identity/logo, photos, print, tools, the designer's work with a client.
