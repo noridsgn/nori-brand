@@ -4,6 +4,8 @@
 > nori-dash (scoring/rubric.md) not reachable from this run: categories as in earlier plans. Re-check with the real rubric.
 
 **Style:** the living «ن» mascot (characters/nun): big in the centre, the content sits above it; it talks with its body only (no mouth): eyes and pose react to each line. Premium smoked-glass look, gold filament. Phone footage of NORI's screen (no face) only at the start and the end.
+
+> **NORI 29 Nov: no phone filming this week.** Wherever this plan says footage of NORI's screen/desk, Claude designs that screen itself (the post of the fictional brand inside a clean phone or design-app frame) and animates it (scroll, zoom, blur). NORI only sends his voice. Never ask him to film.
 **New idea:** letter-spacing (tracking) on Arabic. Different from «الكشيدة مو حل» (stretching words) and «خطين بس» (number of fonts).
 
 ## Hook (0–1 s)
