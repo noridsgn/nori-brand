@@ -2,6 +2,12 @@
 
 Read this, `README.md` and `BRAND.md` before designing anything.
 
+## NORI's rules (29 Nov 2026, after the Sun reels) — override everything below
+
+- **Alignment is the lesson, so it must be perfect in our own reels.** Every element sits on a clear grid: centred things exactly on x=540, pairs symmetric, labels and badges attached to their object on a fixed spot (never "somewhere near the corner"), equal gaps. No chip or badge floating at a random offset, no empty band under a window. Check every line's frame for alignment before showing NORI.
+- **New background from now on (the concrete wall + light pools of 26 Nov is retired).** Modern, with a glass effect, blur and light noise. NORI is sending exact examples: follow them.
+- **Animation must level up, not repeat.** NORI is sending Instagram reels whose animation he likes; study them and merge what fits our dark theme and identity before the next build. Don't reuse the same pop/whip/fade set reel after reel.
+
 ## NORI's rule (29 Nov 2026): reel scripts must be strong and easy to say — overrides everything below
 
 - **No more «شوف…» / «شفت…» hooks.** NORI: the same «شوف هذا» opener has repeated since the account started. Never open a reel with شوف/شفت/هالبوست, and don't reuse the «X… بس Y» shape every time.
