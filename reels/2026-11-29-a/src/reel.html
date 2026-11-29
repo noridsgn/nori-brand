@@ -1,0 +1,227 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Reel «القص يخرب الصورة» · Sun 29 Nov 2026 (slot sun_a). Timed to NORI's words (voice-tight.wav.words.json via build.py). -->
+<link rel="stylesheet" href="../../../tools/reel-base.css">
+<style>
+#bgimg{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;background:url(bg.jpg) center/cover;filter:brightness(.42) saturate(.85)}
+#bgdim{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 38%,rgba(12,12,14,.1),rgba(12,12,14,.7) 100%)}
+#lab{top:132px}
+#ttl{position:absolute;left:0;top:176px;width:1080px;height:120px;z-index:20}
+.h{position:absolute;left:0;top:0;width:1080px;text-align:center;direction:rtl;font-weight:700;font-size:74px;line-height:1.2;white-space:nowrap;opacity:0;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+.h .n{font-family:Inter;display:inline-block;width:84px;height:84px;line-height:84px;border-radius:50%;border:3px solid rgba(242,240,235,.55);font-size:46px;vertical-align:6px;margin-left:18px}
+/* phone ("footage" we design ourselves) */
+#phone{position:absolute;left:255px;top:330px;width:570px;height:1080px;border-radius:72px;background:#050506;padding:16px;box-shadow:0 60px 120px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.12),inset 0 0 0 2px rgba(255,255,255,.06);z-index:8;transform-origin:540px 870px}
+#scr{position:relative;width:538px;height:1048px;border-radius:58px;overflow:hidden;background:#0F0F11}
+#isl{position:absolute;left:204px;top:16px;width:130px;height:36px;border-radius:20px;background:#000;z-index:5}
+#sb{position:absolute;left:0;top:14px;width:538px;height:40px;display:flex;justify-content:space-between;padding:0 44px;font:600 22px Plex;color:#EDEDED;direction:ltr;z-index:4}
+#feed{position:absolute;left:0;top:70px;width:538px}
+.ph{height:76px;display:flex;align-items:center;gap:14px;padding:0 20px;direction:rtl}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#F7A64A,#2F5D3A);box-shadow:0 0 0 3px #0F0F11,0 0 0 5px #C98A3A}
+.un{font:600 24px Inter;color:#EDEDED;direction:ltr}
+.un small{display:block;font:400 18px Inter;color:#8D8D93}
+.post{position:relative;width:538px;height:672px;overflow:hidden;background:#222}
+.acts{height:70px;display:flex;align-items:center;gap:26px;padding:0 24px;direction:ltr}
+.acts i{width:34px;height:34px;border:3.5px solid #EDEDED;border-radius:50%}
+.acts i:nth-child(2){border-radius:50% 50% 50% 8px}.acts i:nth-child(3){border-radius:6px;transform:rotate(45deg) scale(.85)}.acts i:last-child{margin-left:auto;border-radius:4px 4px 0 0;width:28px}
+.ptx{padding:0 24px;direction:rtl;font:500 22px Plex;color:#CFCFD4;line-height:1.5}
+.ptx b{color:#EDEDED}
+/* the post content: logical 1120x1400, scaled */
+.pc{position:absolute;left:0;top:0;width:1120px;height:1400px;transform-origin:0 0;overflow:hidden}
+.pc img{position:absolute;left:0;top:0;width:2600px;height:1500px}
+.pt{position:absolute;direction:rtl;text-align:right;color:#24502F}
+.pt h3{font:700 124px/1.05 Plex}.pt p{font:700 52px/1.3 Plex;color:#C2601A;margin-top:14px}
+/* design-app window */
+.win{position:absolute;left:90px;width:900px;z-index:10;opacity:0}
+.board{position:relative;width:900px;overflow:hidden;background:#101013}
+.board>img{position:absolute;left:0;top:0}
+.crop{position:absolute;left:0;top:0;box-shadow:0 0 0 3000px rgba(9,9,11,.66);outline:3px solid #F2F0EB;outline-offset:0;z-index:2}
+.crop .gl{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.35) 33.3%,rgba(255,255,255,.35) 33.6%,transparent 33.7%,transparent 66.4%,rgba(255,255,255,.35) 66.5%,rgba(255,255,255,.35) 66.8%,transparent 66.9%),linear-gradient(0deg,transparent 33.2%,rgba(255,255,255,.35) 33.3%,rgba(255,255,255,.35) 33.6%,transparent 33.7%,transparent 66.4%,rgba(255,255,255,.35) 66.5%,rgba(255,255,255,.35) 66.8%,transparent 66.9%)}
+.crop b{position:absolute;width:30px;height:30px;border:7px solid #F2F0EB}
+.crop b:nth-of-type(1){left:-7px;top:-7px;border-right:0;border-bottom:0}.crop b:nth-of-type(2){right:-7px;top:-7px;border-left:0;border-bottom:0}
+.crop b:nth-of-type(3){left:-7px;bottom:-7px;border-right:0;border-top:0}.crop b:nth-of-type(4){right:-7px;bottom:-7px;border-left:0;border-top:0}
+.crop .ct{position:absolute;left:0;top:0;width:1120px;height:1400px;transform-origin:0 0}
+.edge{position:absolute;z-index:4;opacity:0;background:var(--bad);box-shadow:0 0 24px rgba(255,90,82,.9)}
+.badge{position:absolute;z-index:6;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 54px Inter;opacity:0;box-shadow:0 16px 34px rgba(0,0,0,.6)}
+.badge.bad{background:#2A100E;border:4px solid var(--bad);color:var(--bad)}
+.badge.ok{background:#0C2216;border:4px solid var(--ok);color:var(--ok)}
+.tg{position:absolute;z-index:22;direction:rtl;font-weight:700;font-size:40px;padding:8px 30px;border-radius:999px;white-space:nowrap;opacity:0}
+.tg.bad{background:rgba(42,16,14,.94);border:2.5px solid var(--bad);color:var(--bad)}
+.tg.ok{background:rgba(12,34,22,.94);border:2.5px solid var(--ok);color:var(--ok)}
+#arrow{position:absolute;z-index:5;opacity:0}
+#cutline{position:absolute;z-index:9;left:0;top:0;height:6px;width:0;background:var(--bad);box-shadow:0 0 26px rgba(255,90,82,1);opacity:0}
+/* three crops */
+.mini{position:absolute;top:520px;width:300px;height:375px;overflow:hidden;border-radius:6px;z-index:12;opacity:0;box-shadow:0 34px 70px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.14)}
+.mini img{position:absolute}
+.ml{position:absolute;top:930px;width:300px;text-align:center;z-index:12;opacity:0;font-weight:700;font-size:44px;direction:rtl}
+.mx{position:absolute;inset:0;border:6px solid transparent;border-radius:6px;z-index:3}
+/* before/after */
+#ba{position:absolute;left:0;top:0;width:538px;height:672px}
+#baA{position:absolute;inset:0;overflow:hidden}
+#swl{position:absolute;top:0;width:6px;height:672px;background:#F2F0EB;box-shadow:0 0 18px rgba(0,0,0,.6);z-index:3;opacity:0}
+.bal{position:absolute;top:18px;z-index:4;font:700 26px Plex;padding:4px 18px;border-radius:999px;background:rgba(12,12,14,.8);color:#F2F0EB;direction:rtl;opacity:0}
+/* end */
+#endq{position:absolute;left:0;top:400px;width:1080px;text-align:center;direction:rtl;font-weight:700;font-size:92px;opacity:0;z-index:20;line-height:1.25;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+.eo{position:absolute;top:690px;width:300px;height:375px;overflow:hidden;border-radius:6px;z-index:20;opacity:0;box-shadow:0 34px 70px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.18)}
+.eo img{position:absolute}
+.el{position:absolute;top:1080px;width:300px;text-align:center;z-index:20;opacity:0;font-weight:700;font-size:42px;color:#C9C6BE;direction:rtl}
+#eor{position:absolute;left:490px;top:830px;width:100px;text-align:center;font-weight:700;font-size:56px;color:#8D8D93;z-index:20;opacity:0}
+#cbtn{position:absolute;left:240px;top:1180px;width:600px;height:106px;border-radius:999px;background:#F2F0EB;display:flex;align-items:center;justify-content:center;direction:rtl;opacity:0;z-index:21;color:#141416;font-weight:700;font-size:44px;box-shadow:0 0 0 10px rgba(242,240,235,.12),0 24px 50px rgba(0,0,0,.6)}
+#mark{left:504px;top:1318px;width:72px;opacity:0;z-index:30}
+#capbox{top:1452px}.cap{font-size:50px;padding:18px 42px 22px}
+#grain{position:absolute;inset:0;opacity:.05;z-index:70;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+#fade{position:absolute;inset:0;background:#0C0C0E;z-index:90;opacity:0}
+</style></head><body>
+<div id="bgimg"></div><div id="bgfx"></div><div id="bgdim"></div>
+<div id="stage">
+ <div id="lab">D E S I G N &nbsp; N O T E S</div>
+ <div id="ttl">
+  <div class="h" id="h0">بس القص <span class="badc">يخرّبها</span></div>
+  <div class="h" id="h1"><span class="n">1</span>الفراغ <span class="okc">قدّام</span> المنتج</div>
+  <div class="h" id="h2"><span class="n">2</span>لا تقص الإيد <span class="badc">من نصها</span></div>
+  <div class="h" id="h3"><span class="n">3</span>قرّب وايد… أو خل فراغ</div>
+  <div class="h" id="h4">نفس الصورة… <span id="h4b">والقص <span class="gold">صح</span></span></div>
+ </div>
+
+ <div id="phone"><div id="scr"><div style="position:absolute;left:0;top:0;width:538px;height:70px;background:#0F0F11;z-index:3"></div><div id="isl"></div><div id="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><i style="width:30px;height:14px;border-radius:4px;background:#EDEDED;display:block"></i></span></div>
+  <div id="feed">
+   <div class="post" style="background:linear-gradient(160deg,#1F3B2A,#0F1F16)"></div>
+   <div class="acts"><i></i><i></i><i></i><i></i></div>
+   <div class="ph"><div class="av"></div><div class="un">qishra<small>Sponsored</small></div></div>
+   <div class="post" id="fpost"><div class="pc" id="pcF"><img src="photo-bottle.png"><div class="pt" id="ptF"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div>
+    <div id="ba"><div id="baA"><div class="pc" id="pcG"><img src="photo-bottle.png"><div class="pt" id="ptG"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div></div><div id="swl"></div>
+     <div class="bal" id="balB" style="left:18px">قبل</div><div class="bal" id="balA" style="right:18px">بعد</div></div>
+    <div id="cutline"></div></div>
+   <div class="acts"><i></i><i></i><i></i><i></i></div>
+   <div class="ptx"><b>qishra</b> برتقال طازج كل يوم 🍊</div>
+  </div>
+ </div></div>
+ <div class="tg bad" id="tgH" style="left:590px;top:1020px">قص غلط</div>
+
+ <div class="win" id="winA" style="top:430px"><div class="tb"><i></i><i></i><i></i><span>qishra_post.psd — Crop 4:5</span></div>
+  <div class="board" id="bA" style="height:519px"><img src="photo-bottle.png" style="width:900px;height:519px">
+   <div class="crop" id="cA"><div class="ct" id="ctA"><div class="pt" id="ptA"><h3>عصير<br>برتقال</h3><p>طازج كل يوم</p></div></div><div class="gl"></div><b></b><b></b><b></b><b></b></div>
+   <svg id="arrow" width="300" height="160" viewBox="0 0 300 160"><path d="M10,140 Q120,40 270,40" stroke="#45D483" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="400" id="arP"/><path d="M240,14 L284,40 L244,70" stroke="#45D483" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" id="arH"/></svg>
+  </div></div>
+ <div class="badge ok" id="okA" style="left:850px;top:430px">✓</div>
+ <div class="tg ok" id="tgA" style="left:0;top:1046px">الفراغ قدّامه</div>
+
+ <div class="win" id="winB" style="top:380px"><div class="tb"><i></i><i></i><i></i><span>qishra_cup.psd — Crop 4:5</span></div>
+  <div class="board" id="bB" style="height:836px"><img src="photo-hand.png" style="left:120px;width:660px;height:836px">
+   <div class="crop" id="cB"><div class="gl"></div><b></b><b></b><b></b><b></b></div>
+   <div class="edge" id="eB"></div>
+  </div></div>
+ <div class="badge bad" id="xB" style="left:830px;top:1000px">✕</div>
+ <div class="badge ok" id="okB" style="left:830px;top:1000px">✓</div>
+ <div class="tg ok" id="tgB1" style="left:0;top:1306px">كلها</div>
+ <div class="tg ok" id="tgB2" style="left:0;top:1306px">قص واضح</div>
+
+ <div class="mini" id="m0" style="left:720px"><img src="photo-hand.png"><div class="mx"></div></div>
+ <div class="mini" id="m1" style="left:390px"><img src="photo-hand.png"><div class="mx"></div></div>
+ <div class="mini" id="m2" style="left:60px"><img src="photo-hand.png"><div class="mx"></div></div>
+ <div class="ml okc" id="l0" style="left:720px">قريب ✓</div>
+ <div class="ml badc" id="l1" style="left:390px">بالنص ✕</div>
+ <div class="ml okc" id="l2" style="left:60px">فراغ ✓</div>
+
+ <div id="endq">تقرّب وايد…<br>ولا تخلي فراغ؟</div>
+ <div class="eo" id="e0" style="left:690px"><img src="photo-hand.png"></div>
+ <div class="eo" id="e1" style="left:90px"><img src="photo-hand.png"></div>
+ <div id="eor">ولا</div>
+ <div class="el" id="el0" style="left:690px">قريب</div>
+ <div class="el" id="el1" style="left:90px">فراغ</div>
+ <div id="cbtn">اكتب لي بالتعليقات 💬</div>
+ <img id="mark" class="abs" src="mark.svg">
+</div>
+<div id="capbox"></div>
+<div id="grain"></div><div id="fade"></div>
+<script src="../../../tools/reel-engine.js"></script>
+<script src="../../../tools/reel-bgfx.js"></script>
+<script>
+const WORDS=[{"start": 0.0, "end": 27.26, "text": " الصورة حلوة، بس القص يخربها. أول شي، المنتج يطالع يمين، خل الفراغ يمين، وحط الكلام فيه. ثاني شي، لا تقص الإيد من نصها. يا تبينها كلها، يا قصها واضح. ثالث شي، يا تقرب وايد، يا تخلي فراغ. القص اللي بالنص يبين خلط. نفس الصورة ونفس الكلام، بس القص صار الصح. انت، اتقرب ولا تخلي فراغ. اكتب لي بالتعليقات.", "words": [{"w": " الصورة", "s": 0.0, "e": 0.74, "p": 0.96}, {"w": " حلوة،", "s": 0.74, "e": 1.32, "p": 0.74}, {"w": " بس", "s": 1.32, "e": 1.46, "p": 0.82}, {"w": " القص", "s": 1.46, "e": 1.86, "p": 0.78}, {"w": " يخربها.", "s": 1.86, "e": 2.54, "p": 0.85}, {"w": " أول", "s": 2.84, "e": 3.68, "p": 0.85}, {"w": " شي،", "s": 3.68, "e": 4.1, "p": 0.47}, {"w": " المنتج", "s": 4.1, "e": 4.66, "p": 0.97}, {"w": " يطالع", "s": 4.66, "e": 5.06, "p": 0.78}, {"w": " يمين،", "s": 5.06, "e": 5.56, "p": 0.8}, {"w": " خل", "s": 5.56, "e": 5.98, "p": 0.51}, {"w": " الفراغ", "s": 5.98, "e": 6.52, "p": 0.92}, {"w": " يمين،", "s": 6.52, "e": 7.16, "p": 0.86}, {"w": " وحط", "s": 7.16, "e": 7.68, "p": 0.91}, {"w": " الكلام", "s": 7.68, "e": 8.14, "p": 0.98}, {"w": " فيه.", "s": 8.14, "e": 8.5, "p": 0.98}, {"w": " ثاني", "s": 8.66, "e": 9.18, "p": 0.95}, {"w": " شي،", "s": 9.18, "e": 9.52, "p": 0.83}, {"w": " لا", "s": 9.52, "e": 9.7, "p": 0.98}, {"w": " تقص", "s": 9.7, "e": 10.08, "p": 0.92}, {"w": " الإيد", "s": 10.08, "e": 10.52, "p": 0.7}, {"w": " من", "s": 10.52, "e": 10.66, "p": 0.87}, {"w": " نصها.", "s": 10.66, "e": 11.08, "p": 0.98}, {"w": " يا", "s": 11.42, "e": 11.58, "p": 0.67}, {"w": " تبينها", "s": 11.58, "e": 12.4, "p": 0.95}, {"w": " كلها،", "s": 12.4, "e": 13.02, "p": 0.95}, {"w": " يا", "s": 13.02, "e": 13.38, "p": 0.97}, {"w": " قصها", "s": 13.38, "e": 13.8, "p": 0.98}, {"w": " واضح.", "s": 13.8, "e": 14.22, "p": 1.0}, {"w": " ثالث", "s": 14.46, "e": 14.86, "p": 0.99}, {"w": " شي،", "s": 14.86, "e": 15.32, "p": 0.95}, {"w": " يا", "s": 15.32, "e": 15.7, "p": 0.96}, {"w": " تقرب", "s": 15.7, "e": 16.2, "p": 0.99}, {"w": " وايد،", "s": 16.2, "e": 16.86, "p": 0.78}, {"w": " يا", "s": 16.86, "e": 17.2, "p": 0.99}, {"w": " تخلي", "s": 17.2, "e": 17.58, "p": 0.98}, {"w": " فراغ.", "s": 17.58, "e": 18.04, "p": 0.99}, {"w": " القص", "s": 18.26, "e": 18.76, "p": 1.0}, {"w": " اللي", "s": 18.76, "e": 18.98, "p": 0.88}, {"w": " بالنص", "s": 18.98, "e": 19.38, "p": 0.98}, {"w": " يبين", "s": 19.38, "e": 19.7, "p": 0.99}, {"w": " خلط.", "s": 19.7, "e": 20.14, "p": 0.99}, {"w": " نفس", "s": 20.32, "e": 20.76, "p": 0.98}, {"w": " الصورة", "s": 20.76, "e": 21.3, "p": 1.0}, {"w": " ونفس", "s": 21.3, "e": 21.62, "p": 0.84}, {"w": " الكلام،", "s": 21.62, "e": 22.18, "p": 0.93}, {"w": " بس", "s": 22.18, "e": 22.34, "p": 1.0}, {"w": " القص", "s": 22.34, "e": 22.76, "p": 1.0}, {"w": " صار", "s": 22.76, "e": 23.12, "p": 0.99}, {"w": " الصح.", "s": 23.12, "e": 23.5, "p": 0.96}, {"w": " انت،", "s": 23.78, "e": 24.32, "p": 0.54}, {"w": " اتقرب", "s": 24.32, "e": 24.9, "p": 0.93}, {"w": " ولا", "s": 24.9, "e": 25.04, "p": 0.96}, {"w": " تخلي", "s": 25.04, "e": 25.38, "p": 0.98}, {"w": " فراغ.", "s": 25.38, "e": 25.8, "p": 0.99}, {"w": " اكتب", "s": 25.96, "e": 26.48, "p": 0.84}, {"w": " لي", "s": 26.48, "e": 26.54, "p": 0.03}, {"w": " بالتعليقات.", "s": 26.54, "e": 27.26, "p": 0.99}]}];const DUR=28.78;
+const T=WORDS.flatMap(s=>s.words.map(w=>w.s+0.0));   // start time of every spoken word (tight audio = video time)
+// on-screen text = what NORI said (29 Nov recording), one display word per spoken word
+const CH=[["الصورة حلوة، بس القص يخربها",0],["أول شي: المنتج يطالع يمين؟",5],["خل الفراغ يمين، وحط الكلام فيه",10],
+ ["ثاني شي: لا تقص الإيد من نصها",16],["يا تبينها كلها، يا قصها واضح",23],["ثالث شي: يا تقرّب وايد،",29],["يا تخلي فراغ",34],
+ ["القص اللي بالنص يبين غلط",37],["نفس الصورة ونفس الكلام…",42],["بس القص صار الصح",46],["انت تقرّب ولا تخلي فراغ؟",50],["اكتب لي بالتعليقات",55]];
+const CAP=CH.map(([s,i])=>{const ws=s.split(' ');return {a:T[i],w:ws.map((w,j)=>[w,T[i+j],0])};});
+const t_=i=>T[i];
+// crops in photo px
+const PB={bad:[160,50,1120,1400],good:[800,50,1120,1400]};
+const PH={bad:[360,140,800,1000],whole:[0,0,1500,1875],clear:[250,170,1000,1250],tight:[590,560,340,425]};
+function lerpA(a,b,x){return a.map((v,i)=>lerp(v,b[i],x));}
+function postCrop(pc,c,W){ // pc = .pc (1120x1400 logical) shown at width W; c = crop [x,y,w,h] in photo px, w==1120
+ pc.style.transform=`scale(${W/1120})`;const im=pc.querySelector('img');im.style.left=-c[0]+'px';im.style.top=-c[1]+'px';}
+function imgCrop(box,c,W,H,iw,ih){const s=W/c[2];const im=box.querySelector('img');im.style.width=iw*s+'px';im.style.height=ih*s+'px';im.style.left=-c[0]*s+'px';im.style.top=-c[1]*s+'px';}
+function setRect(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px';}
+function init(){mkCaps(CAP);bgfxInit([t_(3),t_(11),t_(49)]);
+ // text positions inside the 1120x1400 post
+ const pos=(e,x,y)=>{e.style.left=x+'px';e.style.top=y+'px';e.style.width='520px';};
+ pos($('ptF'),80,330);       // bad: text in the empty space BEHIND the bottle
+ pos($('ptG'),540,70);       // good: text in the space IN FRONT of it
+ imgCrop($('m0'),PH.tight,300,375,1500,1900);imgCrop($('m1'),PH.bad,300,375,1500,1900);imgCrop($('m2'),PH.whole,300,375,1500,1900);
+ imgCrop($('e0'),PH.tight,300,375,1500,1900);imgCrop($('e1'),PH.whole,300,375,1500,1900);
+ [...document.querySelectorAll('.mini img,.eo img')].forEach(i=>i.style.position='absolute');}
+function frame(t){bgfx(t);
+ // ---------- titles ----------
+ const HT=[[0.05,2.7],[t_(5)-.05,8.6],[t_(16)-.05,14.35],[t_(29)-.05,20.2],[t_(42)-.05,23.7]];
+ HT.forEach(([a,b],i)=>S('h'+i,pop(t,a,b,{dy:30})));
+ $('h0').innerHTML=t<t_(2)-.06?'الصورة <span class="okc">حلوة</span>…':'بس القص <span class="badc">يخرّبها</span>';
+ // ---------- phone (S1, S5, S6 background) ----------
+ const scroll=lerp(-760,-748+0,eo(P(t,0,.55)));             // feed lands on the bad post (frame 0 already moving)
+ let fy=lerp(-560,-748,eo(P(t,0,.5)));$('feed').style.transform=`translateY(${fy}px)`;
+ // footage blurs & darkens between 2.6 and 20.2, comes back for the before/after, blurs again for the end
+ const away=cl(P(t,2.55,.35)-P(t,20.05,.3))+cl(P(t,t_(50)-.1,.4))*.8;
+ S('phone',{o:1-away*.72,s:1-away*.1,y:away*40,blur:away*16,f:`brightness(${1-away*.45})`});
+ const goodNow=t>=t_(46);                                    // after «بس» the post is swiped to the good crop
+ postCrop($('pcF'),PB.bad,538);postCrop($('pcG'),PB.good,538);
+ // before/after swipe (S5)
+ const sw=eio(P(t,t_(46),.75));const sx=538*(1-sw);
+ $('baA').style.clipPath=`inset(0 0 0 ${sx}px)`;S('swl',{o:(t>t_(46)-.05&&t<t_(46)+1.4)?1:0,x:sx-3});
+ S('balB',{o:(t>t_(42)&&t<t_(50))?cl(P(t,t_(42),.3))*(1-cl(P(t,t_(46)+.5,.3))):0});S('balA',{o:(t>t_(46)+.3&&t<t_(50))?cl(P(t,t_(46)+.3,.3)):0});
+ // red cut line across the bad post at «القص», chip at «يخربها»
+ const cp=P(t,t_(3)-.05,.32);$('cutline').style.top='0px';$('cutline').style.left='530px';
+ $('cutline').style.width='6px';$('cutline').style.height=(672*eo(cp))+'px';$('cutline').style.opacity=t<2.7?cl(cp*3):0;
+ const sh=(t>t_(4)&&t<t_(4)+.35)?Math.sin(t*70)*7:0;
+ S('tgH',{...pop(t,t_(4)-.04,2.7),x:sh});
+ // ---------- S2: window A ----------
+ G('winA',t,t_(5)-.1,8.6,'zoom','whipL');
+ const sA=900/2600;const k=eio(P(t,t_(10),.75));const c=lerpA(PB.bad,PB.good,k);
+ setRect($('cA'),c[0]*sA,c[1]*sA,c[2]*sA,c[3]*sA);$('ctA').style.transform=`scale(${c[2]*sA/1120})`;
+ const ta=$('ptA');ta.style.width='520px';
+ // text: behind the bottle before the move, then fades and drops into the space in front at «وحط»
+ const td=P(t,t_(13)-.05,.5);const tx=k<.02?80:540,ty=k<.02?330:70;
+ ta.style.left=tx+'px';ta.style.top=(ty+lerp(-140,0,back(td))*(k>.02?1:0))+'px';
+ ta.style.opacity=k<.02?1:(k<.98?0:cl(td*2.2));
+ $('cA').style.outlineColor=t>t_(12)?mixc('#F2F0EB','#45D483',P(t,t_(12),.3)):'#F2F0EB';
+ const ar=P(t,t_(8),.5);const ae=t>t_(10)+.1?1-P(t,t_(10)+.1,.3):1;
+ S('arrow',{o:cl(ar*3)*ae*(t<8.6?1:0),x:0,y:0});$('arrow').style.left='560px';$('arrow').style.top='60px';
+ $('arP').style.strokeDashoffset=400*(1-eo(ar));$('arH').style.opacity=cl((ar-.6)*3);
+ S('okA',pop(t,t_(14)-.05,8.6,{s0:.4}));S('tgA',{...pop(t,t_(14),8.6),x:350});
+ // ---------- S3: window B ----------
+ G('winB',t,t_(16)-.08,14.3,'whipL','whipL');
+ const sB=660/1500;let cb=PH.bad;
+ const k1=eio(P(t,t_(24),.7)),k2=eio(P(t,t_(27),.6));
+ cb=lerpA(lerpA(PH.bad,PH.whole,k1),PH.clear,k2);
+ setRect($('cB'),120+cb[0]*sB,cb[1]*sB,cb[2]*sB,cb[3]*sB);
+ // the bad edge glows red across the fingers at «نصها»
+ const eg=P(t,t_(22)-.05,.3)*(1-P(t,t_(24),.2));
+ setRect($('eB'),120+PH.bad[0]*sB-10,(PH.bad[1]+PH.bad[3])*sB-4,PH.bad[2]*sB*eo(P(t,t_(22)-.05,.35))+20,8);$('eB').style.opacity=eg;
+ $('cB').style.outlineColor=t>t_(25)?mixc('#F2F0EB','#45D483',P(t,t_(25),.3)):(t>t_(22)-.05&&t<t_(24)?'#FF5A52':'#F2F0EB');
+ const shB=(t>t_(22)&&t<t_(22)+.35)?Math.sin(t*70)*7:0;
+ S('xB',{...pop(t,t_(22)-.04,t_(24),{s0:.4}),x:shB});S('okB',pop(t,t_(25),14.3,{s0:.4}));
+ S('tgB1',{...pop(t,t_(25),t_(27)),x:420});S('tgB2',{...pop(t,t_(28)-.05,14.3),x:390});
+ // ---------- S4: three crops ----------
+ const M=[[t_(32)-.05,'ok'],[t_(39)-.1,'bad'],[t_(35)-.05,'ok']];
+ M.forEach(([a,kind],i)=>{const sh=(kind==='bad'&&t>t_(41)&&t<t_(41)+.4)?Math.sin(t*70)*8:0;
+  S('m'+i,{...pop(t,a,20.15,{dy:60}),x:sh});
+  $('m'+i).querySelector('.mx').style.borderColor=kind==='ok'?`rgba(69,212,131,${cl(P(t,a+.25,.3))})`:`rgba(255,90,82,${cl(P(t,t_(40),.25))})`;
+  S('l'+i,{...pop(t,a+.15,20.15),x:sh});});
+ // ---------- S6: end ----------
+ S('endq',pop(t,t_(50)-.05,DUR-.3,{dy:40}));
+ S('e0',pop(t,t_(51)-.05,DUR-.3,{dy:50}));S('el0',pop(t,t_(51)+.1,DUR-.3));
+ S('e1',pop(t,t_(53)-.05,DUR-.3,{dy:50}));S('el1',pop(t,t_(53)+.1,DUR-.3));S('eor',pop(t,t_(52)-.05,DUR-.3));
+ const cbp=pop(t,t_(55)-.1,DUR-.3,{dy:40});const click=t_(56);const cs=(t>click-.05&&t<click+.2)?1-.06*Math.sin(P(t,click-.05,.25)*Math.PI):1;
+ S('cbtn',{...cbp,s:cbp.s*cs});S('mark',pop(t,t_(55)+.2,DUR-.3,{dy:20}));
+ $('h4b').style.opacity=cl(P(t,t_(48),.3));
+ caps(t,CAP);
+ $('fade').style.opacity=P(t,DUR-.35,.35);
+}
+</script></body></html>

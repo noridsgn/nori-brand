@@ -1,0 +1,16 @@
+# «ن» reel «كلمة يتيمة بآخر العنوان» · built Sun 29 Nov 2026 (slot sun_b; plan.md kept)
+
+- **Video:** `reel-lonely-word-v2.mp4` (v1 had the title touching the poster sub-line; fixed before showing) · 1080×1920 · 30 fps · 32.82 s · −14 LUFS
+- **Cover:** `cover.png` (the ن sitting on an empty line next to the lonely red «المنيو», «كلمة يتيمة» centred in the 3:4 safe area)
+- **Caption:** `caption.md` (the plan's caption, as asked)
+- **Status:** Metricool draft for Sun 29 Nov 22:00 (draft: true), waiting for NORI's approval.
+
+## What he said (on-screen text follows this, not the plan)
+كلمة وحدة بس… وإعلانك صار شكله مو حلو · لما العنوان يخلص بكلمة بروحها تحت، العين تعلق فيها وتنسى الباجي كله · الحل الأول: إنك تنقل الكلمة من فوق لتحت، وخل السطرين نفس الطول تقريباً · الثاني: وسّع الصندوق شوي، أو صغّر الخط درجة واحدة · والثالث، اللي محد يسويه: غيّر الكلمة نفسها · كم مرة نزّلت تصميم وفيه كلمة بروحها تحت؟ اكتب الرقم بالتعليقات
+
+Changed from the plan: «صار شكله رخيص» → «صار شكله مو حلو» (weaker hook); «لحالها» → «بروحها» (×2); «الباقي» → «الباجي كله»; «انقل كلمة» → «إنك تنقل الكلمة»; «درجة وحدة» → «درجة واحدة».
+
+## Build
+`src/`: vo.wav (cleaned with voice-process.sh) → `cut.py` (pauses > 0.3 s → 0.24 s) → `tools/asr.py` → `build.py` → `tools/render.js` (HTML layer, 2 sub-frames) → `comp.py` (the ن on top, keyed to word starts, body driven by his voice) → `mix.py` + `sfx.json`.
+The title is real text: every word is placed from the browser's own line breaks (`measure()`), so each fix reflows for real.
+Scenes: poster of fictional «سفرة», «خصومات على كل / المنيو» → poster dims on «مو حلو» → «المنيو» goes red, the ن pokes it (red, alarm) → an eye sticks on it, the rest fades → fix 1: the ن pushes, «كل» drops to line 2, green length bars equal, ن تمام → fix 2: box widens (px readout), ن stretches its arms; then size 64 → 58 pt, ن shrinks → fix 3: «خصومات» → «خصم», one balanced line, gold underline (the one gold element), ن laughs → question + 0 / 3 / +10 + button, ن hops.
