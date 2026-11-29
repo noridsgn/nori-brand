@@ -5,7 +5,7 @@
 
 **Style:** Adobe-reel method: NORI's phone footage (his screen / desk, no face) → footage blurs and darkens, motion graphics on #0C0C0E with gold #E6B84C, timed to each spoken word (tools/asr.py), green = right, red = wrong, IBM Plex Sans Arabic bold → back to footage at the end. Rounded caption box above the Instagram buttons, light SFX from sfx/, app names as text only (no company logos). Last shot: the question + «اكتبها بالتعليقات» button.
 
-> **NORI 29 Nov: no phone filming this week.** Wherever this plan says footage of NORI's screen/desk, Claude designs that screen itself (the post of the fictional brand inside a clean phone or design-app frame) and animates it (scroll, zoom, blur). NORI only sends his voice. Never ask him to film.
+> **NORI 29 Nov: no phone filming for today's reels.** Wherever this plan says footage of NORI's screen/desk, Claude designs that screen itself (the post of the fictional brand inside a clean phone or design-app frame) and animates it (scroll, zoom, blur). NORI only sends his voice. Never ask him to film.
 **New idea:** cropping photos inside a design. Not in content-log/posts/reels («صورة الستوك» was stock vs real photo; «صورة منتجك» was light/background/height when shooting).
 
 ## Hook (0–1 s)
