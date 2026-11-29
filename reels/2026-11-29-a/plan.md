@@ -9,24 +9,26 @@
 **New idea:** cropping photos inside a design. Not in content-log/posts/reels («صورة الستوك» was stock vs real photo; «صورة منتجك» was light/background/height when shooting).
 
 ## Hook (0–1 s)
-First frame (busy): a juice-shop post where the bottle is cut in half by the frame edge and the glass "looks" out of the post, away from the text; a red crop line flashes across it. First word «شوف» at ~0.2 s.
+First frame (busy): a juice-shop post where the bottle is cut in half by the frame edge and the glass "looks" out of the post, away from the text; a red crop line flashes across it. First word «الصورة» at ~0.2 s.
 
 ## Voice-over (Kuwaiti)
+NORI 29 Nov: the first text was heavy on the tongue («رسغ»، «مفصل»، «النص نص»); rewritten in plain spoken Kuwaiti.
+
 | # | Target | Line |
 |---|---|---|
-| 1 | 0.0–2.5 s | شوف هالبوست… الصورة حلوة، بس القص خربها. |
-| 2 | 2.5–6.5 s | أول شي: خل مساحة بالجهة اللي يطالع لها المنتج… وحط الكلام هناك. |
-| 3 | 6.5–10.5 s | ثاني شي: لا تقص عند المفصل. لا عند الرسغ، ولا عند الرقبة. |
-| 4 | 10.5–15.0 s | ثالث شي: يا قص قريب ومقصود، يا خل الصورة تتنفس. النص نص يبين غلط. |
-| 5 | 15.0–19.0 s | نفس الصورة، نفس الكلام… بس قص صح. |
-| 6 | 19.0–23.0 s | انت تقص قريب ولا تخلي فراغ؟ اكتبها بالتعليقات. |
+| 1 | 0.0–2.5 s | الصورة حلوة… بس القص خرّبها. |
+| 2 | 2.5–6.5 s | أول شي: المنتج يطالع يمين؟ خل الفراغ يمين، وحط الكلام فيه. |
+| 3 | 6.5–10.5 s | ثاني شي: لا تقص الإيد من نصها. يا تبينها كلها، يا قصها واضح. |
+| 4 | 10.5–15.0 s | ثالث شي: يا تقرّب وايد، يا تخلي فراغ. القص اللي بالنص يبين غلط. |
+| 5 | 15.0–19.0 s | نفس الصورة ونفس الكلام… بس القص صار صح. |
+| 6 | 19.0–23.0 s | انت تقرّب ولا تخلي فراغ؟ اكتبها بالتعليقات. |
 
 ## Storyboard
 | Shot | Time | On screen | Gold |
 |---|---|---|---|
 | 1 | 0–2.5 | footage: NORI scrolls to the bad post (fictional juice shop «قشرة»), blur in, red crop line | — |
 | 2 | 2.5–6.5 | arrow from the bottle's direction; the crop slides so space opens on the side it faces; text drops into that space (green) | — |
-| 3 | 6.5–10.5 | a hand holding the cup, crop line at the wrist (red ✕), then moved to mid-forearm (green ✓) | — |
+| 3 | 6.5–10.5 | a hand holding the cup, the frame edge cuts the hand in half (red ✕), then the crop opens to show the whole hand (green ✓) | — |
 | 4 | 10.5–15 | 3 frames side by side: tight (✓), half-way (✕ red), airy (✓) | — |
 | 5 | 15–19 | before/after swipe of the full post | the word «صح» in gold |
 | 6 | 19–23 | question + «اكتبها بالتعليقات» button, back to footage | — |
@@ -38,13 +40,13 @@ Light minimal beat, −22 dB; soft "snip" SFX on each crop move, click on the bu
 Big photo with a gold crop frame, text centred inside the 3:4 safe area: «القص يخرب الصورة».
 
 ## Caption (one CTA: comment)
-الصورة حلوة… بس القص خربها ✂️
+الصورة حلوة… بس القص خرّبها ✂️
 
-1. خل مساحة بالجهة اللي يطالع لها المنتج، وحط الكلام هناك
-2. لا تقص عند المفصل (الرسغ، الرقبة)
-3. يا قص قريب ومقصود، يا خل الصورة تتنفس
+1. المنتج يطالع يمين؟ خل الفراغ يمين، وحط الكلام فيه
+2. لا تقص الإيد من نصها
+3. يا تقرّب وايد، يا تخلي فراغ
 
-انت تقص قريب ولا تخلي فراغ؟ اكتبها بالتعليقات 👇🏻
+انت تقرّب ولا تخلي فراغ؟ اكتبها بالتعليقات 👇🏻
 
 «قشرة» براند وهمي سويته للتوضيح.
 
