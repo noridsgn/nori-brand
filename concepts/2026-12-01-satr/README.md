@@ -1,5 +1,7 @@
 # Concept proposal · Tue 1 Dec 2026 · «سطر»  — ينتظر موافقتك
 
+> **POSTPONED (NORI 29 Nov): no concept post this week, every day is two reels.** Kept for a later week.
+
 Fictional brand built as a lesson (problem → idea → result). Not a real brand, no pitch, no DM/price. NOT in Metricool until NORI approves.
 
 **Brand:** «سطر» — a fictional bookshop café (books + coffee, quiet place to read).
