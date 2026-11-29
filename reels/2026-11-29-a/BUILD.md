@@ -24,3 +24,10 @@ Scenes: phone feed lands on the bad post (bottle cut by the edge, text behind it
 - New background `tools/reel-glass.js` from NORI's 5 background refs: defocused warm/cool light, a prism light leak, halftone dot screen, grain, brushed-metal sheen. All generated; his images are not used.
 - Alignment: every element is placed by its measured centre (`at()`), pairs symmetric around x=540, ticks on a fixed spot outside the card corner.
 - Source: `src/reel-v2.src.html` → `build.py reel-v2.src.html reel-v2.html` → `tools/render.js` → same mix.wav.
+
+## v3 (29 Nov, 23:50 · NORI's brief: his photos, his backgrounds, calm, ن thumb-sized)
+- **Video:** `reel-crop-v3.mp4` · **Cover:** `cover-v3.png`. Source `src/v3/` (reel.src.html, comp.py, cover.html).
+- NORI's real photos (sent in chat): hand holding the cup (point 1 mirrored so it faces right; point 2 as is), the cup on a ledge (hook, point 3, final).
+- NORI's backgrounds `tools/bg/` one at a time, soft 1.1 s dissolve + slow drift, never a cut: rays-warm → rays-black → gradient-warm → grain-gold (his orange one recoloured to our gold) → halftone.
+- Calm and straight: no tilts, no camera flights; thin base line, small label, the 3 points as a list top-right (active one gold), crop-tool view (photo dimmed, crop frame), ✓ / ✕ as thin strokes. Plex only. No music (NORI adds it).
+- «ن» thumb-sized (scale .26), lives on the base line and walks / hops: looks at the cut, shakes red on «يخربها», points right and walks with the crop, hops onto the cut line on «نصها», visits each of the 3 crops, laughs on «صح», hops at the button.

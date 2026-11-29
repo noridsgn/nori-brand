@@ -20,3 +20,9 @@ Scenes: poster of fictional «سفرة», «خصومات على كل / المن�
 - Same new style as reels/2026-11-29-a v2: board + camera, flying words, the camera pushes in on the lonely word with a red hand-drawn ellipse, mind-map 1 → 2 with green length bars / readouts / ticks, fix 3 on a full-gold circle wipe («خصومات» → «خصم», one line), dark question with 0 / 3 / +10.
 - Background `tools/reel-glass.js` (NORI's refs). The ن composited by the same `comp.py` (same keys and spot).
 - Source: `src/reel-v2.src.html`.
+
+## v4 (29 Nov, 23:40 · NORI's brief: his photos, his backgrounds, calm, ن thumb-sized)
+- **Video:** `reel-lonely-word-v4.mp4` · **Cover:** `cover-v3.png`. Source `src/v3/`.
+- The «سفرة» poster uses NORI's real wrap photo; the title is real text re-broken by the browser for each fix.
+- Backgrounds `tools/bg/`: prism → blur-warm → rays-black → grain-gold → rays-warm, one at a time with soft dissolves.
+- «ن» thumb-sized on the base line: hops up and pokes the lonely word (red), pushes «كل» down, stretches for the wider box, shrinks for the smaller size, laughs at the fix, hops at the button.

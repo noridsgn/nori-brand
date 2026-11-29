@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- «ن» reel «كلمة يتيمة» v3 (NORI 29 Nov brief): NORI's real food photo as the poster of the fictional «سفرة», his backgrounds one at a
+     time with soft dissolves, calm straight layout, thin lines, one accent per screen, Plex, the «ن» thumb-sized and interactive (comp.py). -->
+<link rel="stylesheet" href="../../../../tools/reel-base.css">
+<style>
+#poster{position:absolute;left:0;top:0;width:1080px;height:1350px;transform:scale(.5556);transform-origin:0 0;overflow:hidden;box-shadow:0 60px 140px rgba(0,0,0,.6)}
+#pwrap{position:absolute;left:240px;top:440px;width:600px;height:750px}
+#poster>img{position:absolute;left:0;top:-260px;width:1080px;height:1920px}
+.w{position:absolute;top:0;left:0;white-space:nowrap;font-family:Plex;font-weight:700;color:#3A2A18;direction:rtl}
+#frame{position:absolute;border:4px dashed rgba(58,42,24,0);border-radius:8px}
+#plogo{position:absolute;right:60px;top:1230px;font:700 46px Plex;color:#3A2A18;direction:rtl}
+#psub{position:absolute;left:60px;top:1238px;font:600 38px Plex;color:#6B5A44;direction:rtl}
+#meas{position:absolute;left:-4000px;top:0;direction:rtl;text-align:center;font-family:Plex;font-weight:700;line-height:1.18;visibility:hidden}
+.bar{position:absolute;height:12px;border-radius:6px;background:#2E9E5E}
+#ul{position:absolute;height:12px;border-radius:6px;background:#141416;transform-origin:100% 50%}
+#ring{position:absolute;border:8px solid #FF5A52;border-radius:50%}
+.chip{position:absolute;direction:ltr;font:600 30px Inter;color:#F2F0EB;white-space:nowrap}
+.chip b{color:#45D483;font-weight:600}
+.num{position:absolute;width:150px;height:110px;border-radius:24px;border:2px solid rgba(242,240,235,.3);font:600 56px Inter;color:#F2F0EB;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div id="bgs"></div>
+<div id="stage">
+ <div class="ln" id="base" style="left:120px;top:1336px;width:840px"></div>
+ <div class="lb" id="tag" style="left:120px;top:206px">TYPE NOTES · LINE BREAK</div>
+ <div class="hd2" id="h0" style="top:262px;font-size:96px">كلمة وحدة بس…</div>
+ <div class="hd2" id="h1" style="top:262px;font-size:96px">وشكله <span style="color:#FF5A52">مو حلو</span></div>
+ <div id="pwrap"><div id="poster"><img src="photo-wrap-real.jpg"><div id="frame"></div><div id="ring"></div>
+  <div class="bar" id="bar0"></div><div class="bar" id="bar1"></div><div id="ul"></div>
+  <div id="plogo">سفرة</div><div id="psub">لين آخر الشهر</div></div></div>
+ <div class="list" id="L" style="right:120px;top:250px">
+  <div id="L0" style="font-size:44px"><span style="font-family:Inter">1</span> · انقل كلمة لتحت</div>
+  <div id="L1" style="font-size:44px;margin-top:22px"><span style="font-family:Inter">2</span> · وسّع الصندوق أو صغّر الخط</div>
+  <div id="L2" style="font-size:44px;margin-top:22px"><span style="font-family:Inter">3</span> · غيّر الكلمة نفسها</div>
+ </div>
+ <div class="chip" id="c1" style="left:120px;top:256px">BOX &nbsp;<span id="c1a"></span> → <b id="c1b"></b> px</div>
+ <div class="chip" id="c2" style="left:120px;top:256px">SIZE &nbsp;104 → <b>94</b> pt</div>
+ <div class="hd2" id="g0" style="top:262px;font-size:72px;color:rgba(242,240,235,.6)">والثالث، اللي محد يسويه:</div>
+ <div class="hd2" id="g1" style="top:262px;font-size:92px">غيّر الكلمة نفسها</div>
+ <div class="hd2" id="e0" style="top:300px;font-size:84px">كم مرة نزّلت تصميم</div>
+ <div class="hd2" id="e1" style="top:410px;font-size:84px">وفيه كلمة <span style="color:#FF5A52">بروحها</span> تحت؟</div>
+ <div class="num" id="n0" style="left:250px;top:620px">0</div><div class="num" id="n1" style="left:465px;top:620px">3</div><div class="num" id="n2" style="left:680px;top:620px">+10</div>
+ <div class="hd2" id="btn" style="left:220px;width:640px;top:820px;font-size:44px;padding:20px 0 26px;border-radius:999px;background:#F2F0EB;color:#141416">اكتب الرقم بالتعليقات</div>
+ <img id="mark" class="abs" src="mark.svg" style="left:508px;top:980px;width:64px">
+</div>
+<div id="meas"></div>
+<div id="capbox"></div>
+<div id="fade"></div>
+<script src="../../../../tools/reel-engine.js"></script>
+<script src="../../../../tools/reel-v3.js"></script>
+<script>
+const WORDS=[{"start": 0.0, "end": 29.4, "text": " كلمة وحدة بس، وإعلانك صار شكله مو حلو. لما العنوان يخلص بكلمة بروحها تحت. العين، تعلق فيها وتنسى الباجي كله. الحل الأول، انك تنقل الكلمة من فوق ليتحت. وخلي السطرين نفس الطول تقريبا. الثاني، وسع الصندوق شوي، أو صغر الخط درجة واحدة. والثالث اللي محد يسويه، غير الكلمة نفسها. كم مرة نزلت تصميم، وفي كلمة بروحها تحت.", "words": [{"w": " كلمة", "s": 0.0, "e": 0.66, "p": 0.87}, {"w": " وحدة", "s": 0.66, "e": 1.1, "p": 0.59}, {"w": " بس،", "s": 1.1, "e": 1.54, "p": 0.49}, {"w": " وإعلانك", "s": 1.54, "e": 2.1, "p": 0.77}, {"w": " صار", "s": 2.1, "e": 2.34, "p": 0.96}, {"w": " شكله", "s": 2.34, "e": 2.74, "p": 0.73}, {"w": " مو", "s": 2.74, "e": 2.92, "p": 0.85}, {"w": " حلو.", "s": 2.92, "e": 3.22, "p": 0.95}, {"w": " لما", "s": 3.46, "e": 3.86, "p": 0.96}, {"w": " العنوان", "s": 3.86, "e": 4.46, "p": 0.91}, {"w": " يخلص", "s": 4.46, "e": 5.0, "p": 0.96}, {"w": " بكلمة", "s": 5.0, "e": 5.54, "p": 0.98}, {"w": " بروحها", "s": 5.54, "e": 6.08, "p": 0.86}, {"w": " تحت.", "s": 6.08, "e": 6.44, "p": 0.92}, {"w": " العين،", "s": 6.78, "e": 7.66, "p": 0.69}, {"w": " تعلق", "s": 7.66, "e": 8.58, "p": 0.84}, {"w": " فيها", "s": 8.58, "e": 8.94, "p": 0.97}, {"w": " وتنسى", "s": 8.94, "e": 9.54, "p": 0.94}, {"w": " الباجي", "s": 9.54, "e": 9.94, "p": 0.54}, {"w": " كله.", "s": 9.94, "e": 10.28, "p": 0.9}, {"w": " الحل", "s": 10.54, "e": 11.06, "p": 0.98}, {"w": " الأول،", "s": 11.06, "e": 11.78, "p": 0.67}, {"w": " انك", "s": 11.78, "e": 12.2, "p": 0.7}, {"w": " تنقل", "s": 12.2, "e": 12.62, "p": 0.99}, {"w": " الكلمة", "s": 12.62, "e": 13.12, "p": 0.98}, {"w": " من", "s": 13.12, "e": 13.24, "p": 0.99}, {"w": " فوق", "s": 13.24, "e": 13.72, "p": 0.99}, {"w": " ليتحت.", "s": 13.72, "e": 14.16, "p": 0.55}, {"w": " وخلي", "s": 14.6, "e": 15.26, "p": 0.85}, {"w": " السطرين", "s": 15.26, "e": 15.88, "p": 0.92}, {"w": " نفس", "s": 15.88, "e": 16.2, "p": 0.97}, {"w": " الطول", "s": 16.2, "e": 16.54, "p": 0.99}, {"w": " تقريبا.", "s": 16.54, "e": 17.06, "p": 0.99}, {"w": " الثاني،", "s": 17.44, "e": 18.18, "p": 0.98}, {"w": " وسع", "s": 18.18, "e": 18.8, "p": 0.93}, {"w": " الصندوق", "s": 18.8, "e": 19.38, "p": 0.99}, {"w": " شوي،", "s": 19.38, "e": 20.06, "p": 0.76}, {"w": " أو", "s": 20.06, "e": 20.42, "p": 0.74}, {"w": " صغر", "s": 20.42, "e": 21.02, "p": 0.86}, {"w": " الخط", "s": 21.02, "e": 21.34, "p": 0.99}, {"w": " درجة", "s": 21.34, "e": 21.68, "p": 0.95}, {"w": " واحدة.", "s": 21.68, "e": 22.04, "p": 0.96}, {"w": " والثالث", "s": 22.38, "e": 23.02, "p": 0.99}, {"w": " اللي", "s": 23.02, "e": 23.6, "p": 0.55}, {"w": " محد", "s": 23.6, "e": 23.84, "p": 0.78}, {"w": " يسويه،", "s": 23.84, "e": 24.66, "p": 0.93}, {"w": " غير", "s": 24.66, "e": 25.02, "p": 0.98}, {"w": " الكلمة", "s": 25.02, "e": 25.46, "p": 0.97}, {"w": " نفسها.", "s": 25.46, "e": 25.82, "p": 1.0}, {"w": " كم", "s": 26.12, "e": 26.42, "p": 0.54}, {"w": " مرة", "s": 26.42, "e": 26.56, "p": 0.32}, {"w": " نزلت", "s": 26.56, "e": 27.02, "p": 0.77}, {"w": " تصميم،", "s": 27.02, "e": 27.88, "p": 0.84}, {"w": " وفي", "s": 27.88, "e": 28.1, "p": 0.97}, {"w": " كلمة", "s": 28.1, "e": 28.64, "p": 0.86}, {"w": " بروحها", "s": 28.64, "e": 29.2, "p": 0.98}, {"w": " تحت.", "s": 29.2, "e": 29.4, "p": 0.98}]}, {"start": 29.4, "end": 31.28, "text": " ويكتب الرقم بالتعليقات.", "words": [{"w": " ويكتب", "s": 29.4, "e": 30.24, "p": 0.85}, {"w": " الرقم", "s": 30.24, "e": 30.54, "p": 0.91}, {"w": " بالتعليقات.", "s": 30.54, "e": 31.28, "p": 0.99}]}];const DUR=32.82;
+const T=WORDS.flatMap(s=>s.words.map(w=>w.s));const t_=i=>T[i];
+const CH=[["كلمة وحدة بس…",0],["وإعلانك صار شكله مو حلو",3],["لما العنوان يخلص",8],["بكلمة بروحها تحت،",11],["العين تعلق فيها",14],["وتنسى الباجي كله",17],
+ ["الحل الأول: إنك تنقل الكلمة",20],["من فوق لتحت،",25],["وخل السطرين نفس الطول تقريباً",28],["الثاني: وسّع الصندوق شوي،",33],["أو صغّر الخط درجة واحدة",37],
+ ["والثالث، اللي محد يسويه:",42],["غيّر الكلمة نفسها",46],["كم مرة نزّلت تصميم",49],["وفيه كلمة بروحها تحت؟",53],["اكتب الرقم بالتعليقات",57]];
+const CAP=CH.map(([s,i])=>{const ws=s.split(' ');return {a:T[i],w:ws.map((w,j)=>[w,T[i+j],0])};});
+// the title is real text, laid out by the browser for each state (logical poster px: 1080 wide)
+const WD={a:'خصومات',b:'على',c:'كل',d:'المنيو',e:'خصم'};const PX=540,PY=90,FS=104,FS2=94;
+let ST={},L=0,W0=0,W1=0;
+function measure(width,size,ks){const m=$('meas');m.style.width=width+'px';m.style.fontSize=size+'px';
+ m.innerHTML=ks.map(k=>k==='|'?'<br>':`<span data-k="${k}">${WD[k]}</span>`).join(' ');
+ const r0=m.getBoundingClientRect();const o={};m.querySelectorAll('span').forEach(s=>{const r=s.getBoundingClientRect();o[s.dataset.k]={x:r.left-r0.left-width/2,y:r.top-r0.top,w:r.width,h:r.height};});return o;}
+function place(A,B,x0,s0,s1,b0,b1,stag,fr){const fs=lerp(s0,s1,x0);
+ for(const k in WD){const e=$('w'+k);let x=x0;if(stag&&stag[k])x=eio(cl((x0-stag[k][0])/(stag[k][1]-stag[k][0])));const a=A[k],b=B[k];
+  if(!a&&!b){e.style.opacity=0;continue;}let X,Y,o;if(a&&b){X=lerp(a.x,b.x,x);Y=lerp(a.y,b.y,x);o=1;}else if(a){X=a.x;Y=a.y;o=1-x;}else{X=b.x;Y=b.y;o=x;}
+  e.style.fontSize=fs+'px';e.style.opacity=o;e.style.transform=`translate(${PX+X}px,${PY+Y}px)`;}
+ const bw=lerp(b0,b1,x0);const f=$('frame');f.style.left=(PX-bw/2-24)+'px';f.style.width=(bw+48)+'px';f.style.top=(PY-18)+'px';f.style.height='290px';f.style.borderColor=`rgba(58,42,24,${.7*(fr||0)})`;}
+function init(){mkCaps(CAP);
+ bgInit([['bg-prism',0,t_(8)-.3],['bg-blur-warm',t_(8)-.3,t_(33)-.3],['bg-rays-black',t_(33)-.3,t_(42)-.3],['bg-grain-gold',t_(42)-.3,t_(49)-.3],['bg-rays-warm',t_(49)-.3,DUR+2]]);
+ const p=$('poster');for(const k in WD){const d=document.createElement('div');d.className='w';d.id='w'+k;d.textContent=WD[k];p.appendChild(d);}
+ const m=$('meas');m.style.width='5000px';m.style.fontSize=FS+'px';m.innerHTML='<span id="one">خصومات على كل المنيو</span>';L=$('one').getBoundingClientRect().width;
+ W0=Math.round(L-30);W1=Math.round(L+50);
+ ST.bad=measure(W0,FS,['a','b','c','d']);ST.fix1=measure(W0,FS,['a','b','|','c','d']);ST.wide=measure(W1,FS,['a','b','c','d']);
+ ST.small=measure(W0,FS2,['a','b','c','d']);ST.swap=measure(W0,FS,['e','b','c','d']);
+ $('c1a').textContent=W0;$('c1b').textContent=W1;}
+function frame(t){bgFrame(t);const END=DUR-.3;
+ S('tag',{o:cl(P(t,0,.4))*(1-cl(P(t,END,.3)))});S('base',{o:.9*(1-cl(P(t,END,.3)))});
+ S('h0',rise(t,-.2,t_(3)-.15,40));S('h1',rise(t,t_(3)-.05,t_(20)-.4,40));
+ S('pwrap',rise(t,-.35,t_(49)-.35,80));
+ // title states
+ let A=ST.bad,B=ST.bad,x=0,s0=FS,s1=FS,b0=W0,b1=W0,stag=null;
+ if(t<t_(33)-.1){B=ST.fix1;x=P(t,t_(23),.9);stag={d:[0,.45],c:[.35,1],a:[0,.6],b:[0,.6]};}
+ else if(t<t_(37)-.1){A=ST.fix1;x=eio(P(t,t_(33)-.1,.35));if(t>t_(34)-.05){A=ST.bad;B=ST.wide;b1=W1;x=eio(P(t,t_(34),.6));}}
+ else if(t<t_(42)-.1){A=ST.wide;b0=W1;x=eio(P(t,t_(37)-.1,.35));if(t>t_(38)-.05){A=ST.bad;b0=W0;B=ST.small;s1=FS2;x=eio(P(t,t_(38),.6));}}
+ else{A=ST.small;s0=FS2;x=eio(P(t,t_(42)-.1,.35));if(t>t_(46)-.05){A=ST.bad;s0=FS;B=ST.swap;x=eio(P(t,t_(46),.6));}}
+ place(A,B,x,s0,s1,b0,b1,stag,cl(P(t,t_(20),.3))*(1-cl(P(t,t_(42),.3))));
+ // the lonely word: red, ringed (hand-drawn feel), the rest fades on «وتنسى»
+ const d=ST.bad.d;const lone=cl(P(t,t_(12)-.05,.25))*(1-cl(P(t,t_(20),.3)));$('wd').style.color=mixc('#3A2A18','#D8443C',lone);
+ const rg=$('ring');rg.style.left=(PX+d.x-34)+'px';rg.style.top=(PY+d.y-14)+'px';rg.style.width=(d.w+68)+'px';rg.style.height=(d.h+28)+'px';
+ const rp=P(t,t_(15)-.05,.35);rg.style.opacity=cl(rp*3)*(1-cl(P(t,t_(20)-.2,.3)));rg.style.transform=`scale(${lerp(1.4,1,eout(rp))})`;
+ const fd=cl(P(t,t_(17)-.05,.4))*(1-cl(P(t,t_(20)-.1,.3)));['wa','wb','wc'].forEach(k=>{$(k).style.opacity=(+$(k).style.opacity)*(1-.7*fd);});
+ // fix 1 bars (line lengths), fix 3 underline
+ const f1=ST.fix1;const bo=cl(P(t,t_(29)-.05,.35))*(1-cl(P(t,t_(33)-.2,.25)));
+ [[[f1.a,f1.b],'bar0'],[[f1.c,f1.d],'bar1']].forEach(([ws,id],i)=>{const x0=Math.min(...ws.map(w=>w.x)),x1=Math.max(...ws.map(w=>w.x+w.w)),y=Math.max(...ws.map(w=>w.y+w.h));
+  const e=$(id);e.style.left=(PX+x0)+'px';e.style.top=(PY+y-2)+'px';e.style.width=((x1-x0)*eo(P(t,t_(29)+i*.15,.45)))+'px';e.style.opacity=bo;});
+ const sw=ST.swap;const ux0=Math.min(...['e','b','c','d'].map(k=>sw[k].x)),ux1=Math.max(...['e','b','c','d'].map(k=>sw[k].x+sw[k].w));
+ const u=$('ul');u.style.left=(PX+ux0)+'px';u.style.top=(PY+sw.d.y+sw.d.h+4)+'px';u.style.width=(ux1-ux0)+'px';
+ u.style.opacity=cl(P(t,t_(48)-.05,.2))*(1-cl(P(t,t_(49)-.4,.3)));u.style.transform=`scaleX(${eo(P(t,t_(48)-.05,.5))})`;
+ // list + chips
+ S('L',{o:cl(P(t,t_(20)-.2,.4))*(1-cl(P(t,t_(42)-.4,.3)))});const act=t<t_(33)-.1?0:1;
+ [0,1,2].forEach(i=>{const e=$('L'+i);const on=i===act;e.style.color=on?'#E6B84C':'rgba(242,240,235,.28)';e.style.fontSize=on?'48px':'40px';});
+ S('c1',rise(t,t_(34)+.1,t_(37)-.15,16));S('c2',rise(t,t_(38)+.1,t_(42)-.35,16));
+ // gold moment
+ S('g0',rise(t,t_(42)-.05,t_(46)-.15,40));S('g1',rise(t,t_(46)-.05,t_(49)-.35,40));
+ // end
+ S('e0',rise(t,t_(49)-.05,END,40));S('e1',rise(t,t_(53)-.05,END,40));
+ ['n0','n1','n2'].forEach((id,i)=>S(id,rise(t,t_(51)+i*.15,END,40)));
+ const bp=rise(t,t_(57)-.1,END,40);const ck=t_(58)+.1;const cs=(t>ck-.05&&t<ck+.2)?1-.05*Math.sin(P(t,ck-.05,.25)*Math.PI):1;S('btn',{...bp,s:cs});
+ S('mark',rise(t,t_(58)+.2,END,20));
+ caps(t,CAP);$('fade').style.opacity=P(t,DUR-.35,.35);
+}
+</script></body></html>
