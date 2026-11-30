@@ -26,3 +26,8 @@ Scenes: poster of fictional «سفرة», «خصومات على كل / المن�
 - The «سفرة» poster uses NORI's real wrap photo; the title is real text re-broken by the browser for each fix.
 - Backgrounds `tools/bg/`: prism → blur-warm → rays-black → grain-gold → rays-warm, one at a time with soft dissolves.
 - «ن» thumb-sized on the base line: hops up and pokes the lonely word (red), pushes «كل» down, stretches for the wider box, shrinks for the smaller size, laughs at the fix, hops at the button.
+
+## R2 (30 Nov · NORI's final, published)
+- **Video:** `SUFRA_R2_phone.mp4` (NORI's export, 720×1280, 30 s, black + noise style) · **Cover:** `cover-r2.png` (new, designed separately: his poster photo with the text redrawn crisp, red ellipse on «المنيو», «كلمة وحدة / خرّبت شكل الإعلان كله / 3 حلول بسيطة»; script `src/cover-r2.py`).
+- **Caption:** `caption.md` rewritten to follow his recording («مو حلو», «بروحها», «الباجي»).
+- **Metricool:** Instagram Reel, Mon 30 Nov 19:00 Kuwait, on NORI's request in chat.
