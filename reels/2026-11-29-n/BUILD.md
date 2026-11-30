@@ -28,6 +28,6 @@ Scenes: poster of fictional «سفرة», «خصومات على كل / المن�
 - «ن» thumb-sized on the base line: hops up and pokes the lonely word (red), pushes «كل» down, stretches for the wider box, shrinks for the smaller size, laughs at the fix, hops at the button.
 
 ## R2 (30 Nov · NORI's final, published)
-- **Video:** `SUFRA_R2_1080.mp4` (NORI's final, 1080×1920, 30 s; replaced the 720p `SUFRA_R2_phone.mp4` in Metricool, both kept) · **Cover:** `cover-r2.png` (new, designed separately: his poster photo with the text redrawn crisp, red ellipse on «المنيو», «كلمة وحدة / خرّبت شكل الإعلان كله / 3 حلول بسيطة»; script `src/cover-r2.py`).
+- **Video:** `SUFRA_R2_1080.mp4` (NORI's final, 1080×1920, 30 s; the 720p phone export was removed on NORI's request 30 Nov, still in git history at 371643e) · **Cover:** `cover-r2.png` (new, designed separately: his poster photo with the text redrawn crisp, red ellipse on «المنيو», «كلمة وحدة / خرّبت شكل الإعلان كله / 3 حلول بسيطة»; script `src/cover-r2.py`).
 - **Caption:** `caption.md` rewritten to follow his recording («مو حلو», «بروحها», «الباجي»).
 - **Metricool:** Instagram Reel, Mon 30 Nov 19:00 Kuwait, on NORI's request in chat.
