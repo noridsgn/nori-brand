@@ -15,7 +15,7 @@ def font(w, s): return ImageFont.truetype(F + w + '.ttf', s)
 def ruq(s): return ImageFont.truetype(RUQ, s)
 
 
-def background(seed, glow_y=720):
+def background(seed, glow_y=330):
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:H, 0:W]
     base = np.full((H, W, 3), BG, np.float32)
@@ -24,7 +24,9 @@ def background(seed, glow_y=720):
     # light texture: soft low-frequency mottling + fine noise
     tex = Image.fromarray((rng.random((H // 24, W // 24)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
     base += (np.array(tex, np.float32)[..., None] / 255 - 0.5) * 7
-    base += rng.normal(0, 5, (H, W, 1))
+    base += rng.normal(0, 4, (H, W, 1))
+    dots = ((xx % 48 == 24) & (yy % 48 == 24))
+    base[dots] += 9
     return Image.fromarray(base.clip(0, 255).astype(np.uint8)).convert('RGBA')
 
 
@@ -36,14 +38,12 @@ def drop(img, layer, xy, blur=30, off=(12, 30), a=190):
 
 
 def nun(img, cx, cy, size):
-    """paste the approved glass «ن» still, thumb-sized, blended with lighten"""
-    n = Image.open(NUN).convert('RGB').crop((40, 40, 460, 340))
+    """approved glass «ن» still, whole glyph, alpha from its own light"""
+    n = Image.open(NUN).convert('RGB').crop((30, 105, 470, 445))
     n = n.resize((size, int(size * n.height / n.width)), Image.LANCZOS)
-    lum = n.convert('L').point(lambda v: max(0, v - 18) * 3)
-    m = Image.new('L', n.size, 0); md = ImageDraw.Draw(m)
-    md.ellipse((size * .02, n.height * .02, size * .98, n.height * .98), fill=255)
-    m = ImageChops.multiply(m.filter(ImageFilter.GaussianBlur(size * .06)), lum)
-    l = n.convert('RGBA'); l.putalpha(m)
+    lum = np.array(n.convert('L'), np.float32)
+    al = np.clip((lum - 14) * 4.0, 0, 255).astype(np.uint8)
+    l = n.convert('RGBA'); l.putalpha(Image.fromarray(al))
     img.alpha_composite(l, (int(cx - size / 2), int(cy - n.height / 2)))
 
 
@@ -55,18 +55,39 @@ def mark(d, x, y, ok, s=26, w=7):
         d.line((x - s * .8, y + s * .8, x + s * .8, y - s * .8), fill=RED, width=w)
 
 
-def title(img, y0, parts, sub, pill, size=140):
+def spaced(d, cx, y, parts, f, gap=14):
+    seq = []
+    for i, (t, c) in enumerate(parts):
+        if i: seq.append(('→', (120, 116, 110), 60))
+        seq.append((t, c, 0))
+    def wlen(t): return sum(d.textlength(ch, font=f) for ch in t) + gap * (len(t) - 1)
+    total = sum(wlen(t) for t, _, _ in seq) + 60 * (len(seq) - 1)
+    x = cx - total / 2
+    for t, c, _ in seq:
+        for ch in t:
+            d.text((x, y), ch, font=f, fill=c, anchor='lm'); x += d.textlength(ch, font=f) + gap
+        x += 60 - gap
+
+
+def title(img, label, parts, sub, size=150):
     d = ImageDraw.Draw(img)
-    fb = font('Bold', size); sp = size * .22
+    spaced(d, 540, 332, label, ImageFont.truetype('/home/claude/nori-brand/fonts/Inter-SemiBold.otf', 26))
+    fb = font('Bold', size); sp = size * .2
     ws = [d.textlength(t, font=fb, **AR) for t, _ in parts]
+    while sum(ws) + sp * (len(parts) - 1) > 900:
+        size -= 6; fb = font('Bold', size); sp = size * .2; ws = [d.textlength(t, font=fb, **AR) for t, _ in parts]
     x = 540 + (sum(ws) + sp * (len(parts) - 1)) / 2
     for (t, c), w in zip(parts, ws):
-        d.text((x, y0), t, font=fb, fill=c, anchor='rm', **AR); x -= w + sp
-    d.text((540, y0 + size * .9), sub, font=font('SemiBold', 56), fill=CREAM, anchor='mm', **AR)
-    if pill:
-        pf = font('Bold', 38); tw = d.textlength(pill, font=pf, **AR); py = y0 + size * .9 + 95
-        d.rounded_rectangle((540 - tw / 2 - 34, py - 34, 540 + tw / 2 + 34, py + 34), radius=34, outline=GOLD, width=3)
-        d.text((540, py), pill, font=pf, fill=GOLD, anchor='mm', **AR)
+        d.text((x, 432), t, font=fb, fill=c, anchor='rm', **AR); x -= w + sp
+    d.text((540, 552), sub, font=font('Regular', 50), fill=(150, 146, 140), anchor='mm', **AR)
+
+
+def place(img, v, top=640, bottom=1250):
+    """fit the visual layer into the middle band, centred"""
+    bb = v.getbbox(); c = v.crop(bb)
+    k = min(1.3, (bottom - top) / c.height, 940 / c.width)
+    if k != 1: c = c.resize((int(c.width * k), int(c.height * k)), Image.LANCZOS)
+    img.alpha_composite(c, ((W - c.width) // 2, top + (bottom - top - c.height) // 2))
 
 
 def rr_layer(w, h, r, fill, outline=None, ow=0):
@@ -77,7 +98,7 @@ def rr_layer(w, h, r, fill, outline=None, ow=0):
 
 # ---------------------------------------------------------------- 1. WAZN
 def wazn():
-    img = background(21)
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); seed = 21
     d = ImageDraw.Draw(img)
     def player(cx, cy, nudge, ok):
         R = 175
@@ -102,14 +123,16 @@ def wazn():
         mark(d, cx, cy - 330, ok)
     player(780, 760, 0, False)
     player(300, 760, 22, True)
-    nun(img, 540, 1105, 240)
-    title(img, 1290, [('بالنص…', CREAM), ('مو بالنص', GOLD)], 'البرنامج يحسب بالأرقام، والعين بالوزن', 'عينك أصدق من الأرقام', 125)
-    return img
+    out = background(seed)
+    place(out, img)
+    nun(out, 540, 1460, 350)
+    title(out, [('OPTICAL', (150, 146, 140)), ('CENTER', GOLD)], [('بالنص…', CREAM), ('مو بالنص', GOLD)], 'عينك أصدق من الأرقام')
+    return out
 
 
 # ---------------------------------------------------------------- 2. HUROOF
 def huroof():
-    img = background(33)
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); seed = 33
     d = ImageDraw.Draw(img)
     f = font('Bold', 170)
     # wrong: letters pulled apart, red cuts where the joins break
@@ -126,14 +149,16 @@ def huroof():
     d.text((540, 860), 'نسمة', font=font('Bold', 230), fill=GOLD, anchor='mm', **AR)
     mark(d, 860, 860, True)
     d.line((300, 705, 780, 705), fill=(60, 58, 56), width=2)
-    nun(img, 540, 1105, 240)
-    title(img, 1290, [('لا', GOLD), ('تفرّق', GOLD), ('حروف العربي', CREAM)], 'التباعد يقطع الوصلات', 'وشلون تخلي العربي يتنفس؟', 112)
-    return img
+    out = background(seed)
+    place(out, img)
+    nun(out, 540, 1460, 350)
+    title(out, [('ARABIC', (150, 146, 140)), ('TYPE', GOLD)], [('لا تفرّق', CREAM), ('العربي', GOLD)], 'التباعد يقطع الوصلات')
+    return out
 
 
 # ---------------------------------------------------------------- 3. ZAWAYA
 def zawaya():
-    img = background(45)
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); seed = 45
     d = ImageDraw.Draw(img)
     # round brand card (toy shop) and sharp brand card (law office)
     rc = rr_layer(330, 330, 110, (238, 230, 214, 255))
@@ -151,14 +176,16 @@ def zawaya():
     d.text((295, 945), 'مرح وراحة', font=fs, fill=GREY, anchor='mm', **AR)
     d.text((785, 945), 'جدية وثقة', font=fs, fill=GREY, anchor='mm', **AR)
     d.text((540, 725), 'ولا', font=font('Bold', 48), fill=GOLD, anchor='mm', **AR)
-    nun(img, 540, 1105, 240)
-    title(img, 1290, [('دائرية', CREAM), ('ولا حادة؟', GOLD)], 'الزاوية تتكلم عن شخصية براندك', 'اختار وحدة وطبّقها', 140)
-    return img
+    out = background(seed)
+    place(out, img)
+    nun(out, 540, 1460, 350)
+    title(out, [('CORNER', (150, 146, 140)), ('RADIUS', GOLD)], [('دائرية', CREAM), ('ولا حادة؟', GOLD)], 'الزاوية تتكلم عن شخصية براندك')
+    return out
 
 
 # ---------------------------------------------------------------- 4. MENU
 def menu():
-    img = background(57)
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); seed = 57
     S = 2
     def board(lines_fancy, ok):
         w, h = 330 * S, 470 * S
@@ -196,9 +223,11 @@ def menu():
     drop(img, a, (585, 470)); drop(img, b, (150, 470))
     d = ImageDraw.Draw(img)
     mark(d, 900, 430, False); mark(d, 180, 430, True)
-    nun(img, 540, 1105, 240)
-    title(img, 1290, [('المزخرف', GOLD), ('للعنوان بس', CREAM)], 'الكلام والأسعار؟ خط واضح', '3 قواعد للمنيو', 112)
-    return img
+    out = background(seed)
+    place(out, img)
+    nun(out, 540, 1460, 350)
+    title(out, [('MENU', (150, 146, 140)), ('TYPE', GOLD)], [('المزخرف', CREAM), ('للعنوان بس', GOLD)], 'الكلام والأسعار؟ خط واضح')
+    return out
 
 
 for name, fn in [('WAZN', wazn), ('HUROOF', huroof), ('ZAWAYA', zawaya), ('MENU', menu)]:
