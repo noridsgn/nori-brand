@@ -12,9 +12,19 @@ sys.path.insert(0,'/home/claude/nori-brand/characters/nun/src'); sv=sys.argv; sy
 import nun, layer
 from nun import K
 sys.argv=sv
-e=dict(cres=1,tipL=40,tipR=40,ly=-0.6,lx=0.1,dy=-40,ds=1.15)
-nun.keys=[K(0,**e),K(5,**e)]
+POSE={
+ # thinking: bottom-left, tilted, eyes up-right at the play tiles, right tip on the chin
+ '2026-12-01-n': (dict(lx=0.6, ly=-0.9, eh=0.75, tipR=40, rot=-10, orbit=1), 290, 1440, 0.40),
+ # shocked: bottom-right, tall, big eyes up-left at the split letters, dot jumped
+ '2026-11-30-a': (dict(a=0.9, b=1.12, tipL=40, tipR=40, ew=1.45, eh=1.45, lx=-0.5, ly=-0.8, dy=-120, ds=1.15, oy=-30, rot=8), 800, 1440, 0.42),
+ # happy: centre, bigger, leaning toward the round card, crescent eyes
+ '2026-11-30-n': (dict(a=1.08, b=0.92, cres=1, tipL=30, tipR=30, rot=12, lx=-0.4, dy=-50), 560, 1470, 0.54),
+ # squinting: peeking right under the menus, narrow eyes looking up at the fancy one
+ '2026-12-01-a': (dict(eh=0.38, ew=1.1, lx=0.5, ly=-0.9, tipL=6, tipR=34, rot=-6, dy=-20), 620, 1380, 0.36),
+}
 for d in D:
+    e, cx, cy, sc = POSE[d]
+    nun.keys=[K(0,**e),K(5,**e)]
     fr=np.asarray(Image.open(R+d+"/src/cover_bg.png").convert("RGB"),float)
-    layer.composite(fr,nun.params(1.0),1.0,1.0,540,1452,0.46,glow_k=0.9)
+    layer.composite(fr,nun.params(1.0),1.0,1.0,cx,cy,sc,glow_k=0.9)
     Image.fromarray(np.clip(fr,0,255).astype(np.uint8)).save(R+d+"/cover.png"); print(d)
