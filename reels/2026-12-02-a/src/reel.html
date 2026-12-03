@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+#canvas{left:80px;top:560px;width:920px;height:760px;border-radius:26px;background:#ECE8E0;box-shadow:0 60px 120px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.1);overflow:hidden}
+#canvas .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.09) 1.6px,transparent 2px);background-size:40px 40px}
+#ctag{position:absolute;left:24px;top:18px;font:600 20px Inter;letter-spacing:4px;color:rgba(0,0,0,.35);direction:ltr}
+.mc{position:absolute;width:230px;height:300px;border-radius:22px;background:#fff;overflow:hidden}
+.mc .im{position:absolute;left:0;top:0;width:100%;height:58%}
+.mc .im i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.mc .t{position:absolute;right:20px;top:190px;font-weight:700;font-size:32px;color:#1B1B1B;direction:rtl}
+.mc .s{position:absolute;right:20px;top:238px;font-weight:500;font-size:20px;color:#8A8A8A;direction:rtl}
+#sun{left:118px;top:590px;width:96px;height:96px}
+#sun .c{position:absolute;left:24px;top:24px;width:48px;height:48px;border-radius:50%;background:#E6B84C;box-shadow:0 0 30px rgba(230,184,76,.8)}
+#sun .r{position:absolute;left:46px;top:0;width:4px;height:96px;margin-left:0;border-radius:2px;background:linear-gradient(#E6B84C 0 18%,transparent 18% 82%,#E6B84C 82%)}
+#panel{left:240px;top:1350px;width:600px;height:150px;border-radius:24px;background:rgba(22,22,26,.94);border:1.5px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.6);direction:ltr}
+.row{position:absolute;left:34px;width:532px;height:56px;font:600 28px Inter;color:#C9C9CE}
+.row .v{position:absolute;right:0;top:0;color:#F2F0EB;font-weight:700}
+.row .tr{position:absolute;left:150px;top:18px;width:250px;height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.row .kn{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#F2F0EB}
+.x{position:absolute;font:700 60px Inter;color:#FF5A52}
+.okk{position:absolute;font:700 54px Inter;color:#2FB36A}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="a" id="canvas"><div class="grid"></div><div id="ctag">MENU · فحم</div></div>
+ <div class="mc" id="m0"><div class="im" style="background:#C8452C"><i style="width:120px;height:120px;background:#F2B04A;box-shadow:inset 0 -26px 0 #6B3A1E"></i></div><div class="t">برجر فحم</div><div class="s">مشوي على الفحم</div></div>
+ <div class="mc" id="m1"><div class="im" style="background:#E7A93B"><i style="width:110px;height:110px;border-radius:18px;background:#FFD36B;box-shadow:inset 0 -30px 0 #D8452E"></i></div><div class="t">بطاطس</div><div class="s">مقرمشة</div></div>
+ <div class="mc" id="m2"><div class="im" style="background:#3B7DD8"><i style="width:80px;height:126px;border-radius:14px;background:#D9ECFF;box-shadow:inset 0 -40px 0 #E5483C"></i></div><div class="t">مشروب</div><div class="s">بارد</div></div>
+ <div class="mc" id="m3"><div class="im" style="background:#4E9A5B"><i style="width:120px;height:80px;border-radius:40px;background:#CFE8A8;box-shadow:inset 0 -20px 0 #8A5A2E"></i></div><div class="t">سلطة</div><div class="s">طازجة</div></div>
+ <svg class="hd" id="arr" style="left:0;top:0" width="1080" height="1920">
+  <path class="drw" pathLength="1" id="a0" d="M 420 640 L 350 720" stroke="#FF5A52" stroke-width="8"/><path class="drw" pathLength="1" id="a0h" d="M 350 720 l 8 -30 M 350 720 l 30 -8" stroke="#FF5A52" stroke-width="8"/>
+  <path class="drw" pathLength="1" id="a1" d="M 400 640 L 470 720" stroke="#FF5A52" stroke-width="8"/><path class="drw" pathLength="1" id="a1h" d="M 470 720 l -30 -8 M 470 720 l -8 -30" stroke="#FF5A52" stroke-width="8"/>
+  <path class="drw" pathLength="1" id="a2" d="M 760 1160 L 830 1080" stroke="#FF5A52" stroke-width="8"/><path class="drw" pathLength="1" id="a2h" d="M 830 1080 l -30 8 M 830 1080 l -8 30" stroke="#FF5A52" stroke-width="8"/>
+ </svg>
+ <div class="a" id="sun"><div class="r"></div><div class="r" style="transform:rotate(45deg)"></div><div class="r" style="transform:rotate(90deg)"></div><div class="r" style="transform:rotate(135deg)"></div><div class="c"></div></div>
+ <div class="chip" id="cHeavy" style="left:620px;top:1130px;color:#FF5A52">ثقيل</div>
+ <div class="chip" id="cOld" style="left:300px;top:1350px;color:#FF5A52">قديم</div>
+ <div class="chip" id="cCheap" style="left:640px;top:1350px;color:#FF5A52">رخيص</div>
+ <div class="x" id="x0" style="left:233px;top:1080px">✕</div><div class="x" id="x1" style="left:518px;top:1080px">✕</div><div class="x" id="x2" style="left:803px;top:1080px">✕</div>
+ <div class="a" id="panel">
+  <div class="row" style="top:26px">Opacity<div class="tr"></div><div class="kn" id="k0"></div><div class="v" id="v0">80%</div></div>
+  <div class="row" style="top:86px">Blur<div class="tr"></div><div class="kn" id="k1"></div><div class="v" id="v1">4</div></div>
+ </div>
+ <div class="okk" id="ok0">✓</div><div class="okk" id="ok1">✓</div><div class="okk" id="ok2">✓</div><div class="okk" id="ok3">✓</div>
+</div>
+<div id="lab">ONE <b>LIGHT</b> · SOFT SHADOWS</div>
+<div id="hl"></div>
+<div id="endq">انت تستخدم ظل<br>ولا لا؟</div>
+<div id="endbtn">اكتب لي بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+function init(){bgInit('../../nori-brand/tools/bg/bg-rays-warm.jpg');
+ hlInit([
+  {a:w(0),b:w(5)-.05,lines:[[['ثلاث',w(0),'r'],['ظلال…',w(1)]],[['ولا',w(2)],['واحد',w(3)],['صح',w(4),'r']]]},
+  {a:w(5),b:w(12)-.05,lines:[[['الظل',w(5)],['الأسود',w(6)],['الثقيل',w(7),'r']],[['يخلي',w(8)],['التصميم',w(9)],['قديم',w(10)],['ورخيص',w(11),'r']]]},
+  {a:w(12),b:w(22)-.05,lines:[[['أول شي:',w(12),'m'],['النور',w(14)],['من',w(15)],['جهة',w(16)],['وحدة',w(17),'gr']],[['وكل',w(18)],['الظلال',w(19)],['تروح',w(20)],['عكسها',w(21),'gr']]]},
+  {a:w(22),b:w(30)-.05,lines:[[['ثاني شي:',w(22),'m'],['الظل',w(24)],['ناعم',w(25),'gr'],['وخفيف',w(26),'gr']],[['تحسه،',w(27)],['ما',w(28)],['تشوفه',w(29)]]]},
+  {a:w(30),b:w(38)-.1,lines:[[['ثالث شي:',w(30),'m'],['نفس',w(32),'gr'],['الظل',w(33)],['على',w(34)],['الكروت',w(35)]],[['ولا',w(36)],['تغيّره',w(37)]]]},
+ ]);}
+const shadow=(dx,dy,b,a)=>`${dx.toFixed(1)}px ${dy.toFixed(1)}px ${b.toFixed(1)}px rgba(0,0,0,${a.toFixed(3)})`;
+function frame(t){bgFrame(t,DUR);hlFrame(t);
+ const A=w(5)-.05,B=w(12)-.05,C=w(22)-.05,D=w(30)-.05,E=w(38)-.1;
+ // camera: push into the middle card for scene 2
+ const cam=K(t,[[0,1,0],[A-.1,1,0],[A+.35,1.25,90],[B-.25,1.28,90],[B+.15,1,0]]);
+ $('stage').style.transformOrigin='540px 910px';$('stage').style.transform=`translateY(${cam[1]}px) scale(${cam[0]})`;
+ const cv=inout(t,-.3,E,{dy:100,s0:.92,oy:0});S('canvas',cv);
+ // card layout per scene: [x,y,scale,opacity]
+ let L;
+ if(t<C) L=[[140,760,1,1],[425,760,1,1],[710,760,1,1],[425,760,1,0]];
+ else if(t<D){const k=eio(P(t,C-.1,.5));L=[[lerp(140,373,k),760,1,1-k],[lerp(425,373,k),lerp(760,700,k),lerp(1,1.45,k),1],[lerp(710,373,k),760,1,1-k],[373,760,1,0]];}
+ else{const k=eio(P(t,D-.1,.6));const X=[108,333,558,783];L=[[X[0],820,lerp(1,.826,k),k],[lerp(373,X[1],k),lerp(700,820,k),lerp(1.45,.826,k),1],[X[2],820,lerp(1,.826,k),k],[X[3],820,lerp(1,.826,k),k]];}
+ // shadows: 3 directions -> one light -> soft -> same everywhere
+ const hard=[[-26,26],[26,26],[26,-24]];const sw=eio(P(t,w(18)-.05,1.1));const sf=eio(P(t,w(25)-.1,1.2));
+ for(let i=0;i<4;i++){const e=$('m'+i),l=L[i];
+  const ap=i<3?inout(t,w(0)-.1+i*.12,E,{dy:60,s0:.7,oy:0}):(t>=D?{o:1}:{o:0});
+  const appear=i<3?(t<w(1)?0:eio(P(t,w(1)+i*.12,.35))):1;
+  let dx=lerp(hard[i%3][0],24,sw),dy=lerp(hard[i%3][1],28,sw),bl=0,a=.92*appear;
+  if(t>=C||t>=w(18)){dx=lerp(dx,14,sf);dy=lerp(dy,22,sf);bl=lerp(0,40,sf);a=lerp(.92,.16,sf);}
+  if(i==3){const q=eio(P(t,w(32)+.3,.4));dx=lerp(0,14,q);dy=lerp(0,22,q);bl=lerp(0,40,q);a=lerp(0,.16,q);}
+  e.style.left=l[0]+'px';e.style.top=l[1]+'px';e.style.transformOrigin='0 0';e.style.boxShadow=shadow(dx,dy,bl,a);
+  S(e,{o:Math.min(ap.o,l[3])*(1-eo(P(t,E,.3))),y:ap.y,s:l[2]*(ap.s||1),blur:ap.blur});e.style.transform=e.style.transform.replace('translate(','translate(').replace(/scale\(([^)]+)\)/,`scale(${(l[2]*(ap.s||1)).toFixed(4)})`);}
+ // red light arrows (scene 1) and crosses
+ ['a0','a1','a2'].forEach((id,i)=>{const p=eo(P(t,w(1)+.2+i*.15,.35));const o=t<A?1-eo(P(t,A-.3,.25)):0;
+  $(id).style.strokeDashoffset=1-p;$(id).style.opacity=p>0?o:0;$(id+'h').style.strokeDashoffset=1-eo(P(t,w(1)+.5+i*.15,.25));$(id+'h').style.opacity=p>.9?o:0;});
+ for(let i=0;i<3;i++)S('x'+i,t<A?inout(t,w(4)-.12+i*.08,A-.12,{dy:0,s0:2.2,d:.3}):{o:0});
+ S('cHeavy',t<B?inout(t,w(7)-.05,B-.2,{dy:20,s0:.6}):{o:0});
+ S('cOld',t<B?inout(t,w(10)-.05,B-.2,{dy:20,s0:.6}):{o:0});S('cCheap',t<B?inout(t,w(11)-.05,B-.2,{dy:20,s0:.6}):{o:0});
+ // the one light (gold)
+ const su=inout(t,w(14)-.1,C-.1,{dy:0,s0:.2});su.r=t*25;S('sun',su);
+ // panel: opacity 80 -> 12, blur 4 -> 40
+ S('panel',inout(t,w(24)-.1,D-.15,{dy:40}));
+ const op=lerp(80,12,sf),bv=lerp(4,40,sf);$('v0').textContent=Math.round(op)+'%';$('v1').textContent=Math.round(bv);
+ $('k0').style.left=(150+250*(op/100))+'px';$('k1').style.left=(150+250*(bv/50))+'px';
+ // green ticks over the 4 cards
+ const X=[108,333,558,783];for(let i=0;i<4;i++){const e=$('ok'+i);e.style.left=(X[i]+78)+'px';e.style.top='700px';
+  S(e,t>=D?inout(t,w(35)-.15+i*.12,E,{dy:30,s0:.4}):{o:0});}
+ endFrame(t,E,w(43)-.05);$('endq').style.top='640px';$('endbtn').style.top='1050px';
+ S('lab',{o:t<E?1:1-eo(P(t,E,.3))});
+}
+</script></body></html>

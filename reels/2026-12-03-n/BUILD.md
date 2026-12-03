@@ -1,0 +1,5 @@
+# «ن» reel «الأسود مو أسود واحد» · built Thu 3 Dec 2026 (slot Thu 3 Dec, plan.md kept)
+- **Video:** `reel-black.mp4` · 32.06 s · **Cover:** `cover.png` (ن shocked bottom-left) · **Caption:** `caption.md`
+- **What he said:** الناس كلها عبالها إن الأسود هو لون واحد · بس هذا الأسود، مو أي أسود · الأسود الصافي مع الأبيض الصافي يتعب العين · بالشاشة خذ الأسود الدافي والأبيض المكسور شوي · وبالطباعة المساحة السودة الكبيرة اطبعها أسود عدل، مو حبر أسود بس، لا تطلع رمادي · بس الكلام الصغير خله أسود حبر بس عشان يطلع حاد · تستخدم أسود صافي ولا دافي؟ اكتبها بالتعليقات
+- New hook (not the plan's «أسود… بس مو أي أسود»). «أسود غني» → «أسود عدل»: the screen shows C60 M40 Y40 K100 and the caption adds (Rich Black). Two noise fragments in the raw voice (ASR heard «اشتركوا في القناة»/«شكرا») removed.
+- Scenes: one #000 swatch → 4 blacks → phone poster «دخون» harsh #000/#FFF (glow) → warm #14110F / #F2F0EB → printed boxes K100 (grey) vs rich black (gold frame), red ✕ → small text: 4 colours blurry vs K only sharp ✓ → question.

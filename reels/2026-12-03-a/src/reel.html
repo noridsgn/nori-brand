@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+#chat{left:140px;top:560px;width:800px;height:780px;border-radius:40px;background:linear-gradient(180deg,#1C1C22,#141418);border:1.5px solid rgba(255,255,255,.1);box-shadow:0 60px 120px rgba(0,0,0,.75);overflow:hidden}
+#chat .hd{height:96px;border-bottom:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:flex-end;padding:0 36px;direction:rtl;gap:18px}
+#chat .av{width:56px;height:56px;border-radius:50%;background:#3A3A44}
+#chat .nm{font-weight:700;font-size:34px}
+#chat .st{font-weight:500;font-size:22px;color:#8D8D93}
+#me{position:absolute;left:50px;top:130px;width:700px;height:330px;border-radius:30px 30px 30px 8px;background:#2A2A33}
+#me .cnt{position:absolute;right:24px;bottom:14px;font:600 22px Inter;color:#9A9AA2}
+#cl{position:absolute;right:50px;top:500px;padding:20px 34px 26px;border-radius:30px 30px 8px 30px;background:#F2F0EB;color:#141414;font-weight:700;font-size:40px;direction:rtl;white-space:nowrap}
+.lg{position:absolute;width:120px;height:120px;border-radius:18px;background:#F4F1EA;overflow:hidden}
+.lg svg{position:absolute;inset:0}
+.ring{position:absolute;border:7px solid #FF5A52;border-radius:26px;box-shadow:0 0 30px rgba(255,90,82,.5)}
+.oc{position:absolute;width:260px;height:260px;border-radius:30px;background:#F4F1EA;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.oc svg{position:absolute;inset:0}
+.num{position:absolute;width:56px;height:56px;border-radius:50%;background:#2A2A33;border:1.5px solid rgba(255,255,255,.14);font:700 28px Inter;display:flex;align-items:center;justify-content:center}
+.rs{position:absolute;white-space:nowrap;direction:rtl;font-weight:600;font-size:28px;color:#D8D6D0}
+.rs::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#45D483;margin-left:12px;vertical-align:middle}
+#base{left:115px;top:1050px;width:850px;height:3px;background:rgba(69,212,131,.8);transform-origin:50% 50%}
+#mock{position:absolute;left:675px;top:730px;width:320px;height:320px;border-radius:40px;background:linear-gradient(135deg,#3A2A10,#7A5A20 40%,#2A1E0A);box-shadow:0 0 60px rgba(230,184,76,.45)}
+#cnt3{left:440px;top:1120px;width:200px;height:92px;border-radius:999px;border:4px solid #E6B84C;font:700 48px Inter;color:#E6B84C;display:flex;align-items:center;justify-content:center;direction:ltr}
+.q{position:absolute;font:700 90px Plex;color:#FF5A52}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="a" id="chat"><div class="hd"><div class="av"></div><div><div class="nm">العميل</div><div class="st">متصل الحين</div></div></div>
+  <div id="me"><div class="cnt" id="cnt">0 / 10</div></div><div id="cl">أبي رقم 7</div></div>
+ <div id="thumbs"></div>
+ <div class="ring a" id="ring7"></div>
+ <div class="q" id="q0" style="left:200px;top:640px">؟</div><div class="q" id="q1" style="left:820px;top:760px">؟</div><div class="q" id="q2" style="left:300px;top:1180px">؟</div>
+ <div class="chip" id="cBad" style="color:#FF5A52">اللي ما تبيه</div>
+ <div id="mock"></div>
+ <div id="opts"></div>
+ <div class="a" id="base"></div>
+ <div class="a" id="cnt3">2 – 3</div>
+</div>
+<div id="lab">FEWER <b>OPTIONS</b></div>
+<div id="hl"></div>
+<div id="endq">انت كم خيار<br>ترسل للعميل؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+// 10 logo ideas for a fictional brand «رمل» (sand). #7 (index 6) is the loud bad one.
+const SV=(b)=>`<svg viewBox="0 0 120 120">${b}</svg>`;const TX=(y,c,s=26)=>`<text x="60" y="${y}" text-anchor="middle" font-family="Plex" font-weight="700" font-size="${s}" fill="${c}">رمل</text>`;
+const LOGOS=[
+ SV(`<path d="M20 64 Q40 44 60 64 T100 64" stroke="#C08A3E" stroke-width="7" fill="none"/>`+TX(98,'#3A2A18')),
+ SV(`<circle cx="60" cy="50" r="24" fill="#D9A25A"/>`+TX(100,'#3A2A18')),
+ SV(`<path d="M18 74 L48 38 L70 64 L84 48 L104 74Z" fill="#B97A3A"/>`+TX(104,'#3A2A18',22)),
+ SV(`<rect x="34" y="26" width="52" height="52" rx="14" fill="#2B2B2B"/><path d="M42 60 Q60 44 78 60" stroke="#E2B46A" stroke-width="6" fill="none"/>`+TX(104,'#2B2B2B',22)),
+ SV(TX(72,'#9C6A2E',44)),
+ SV(`<g fill="#C59255"><circle cx="40" cy="48" r="6"/><circle cx="60" cy="40" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="50" cy="62" r="6"/><circle cx="70" cy="62" r="6"/></g>`+TX(100,'#3A2A18')),
+ SV(`<defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#ff00aa"/><stop offset=".5" stop-color="#00e0ff"/><stop offset="1" stop-color="#ffee00"/></linearGradient></defs><rect width="120" height="120" fill="url(#rb)"/><text x="60" y="76" text-anchor="middle" font-family="Plex" font-weight="700" font-size="46" fill="#ffee00" stroke="#d40000" stroke-width="3" style="filter:drop-shadow(4px 4px 0 #000)">رمل</text>`),
+ SV(`<path d="M24 80 Q60 20 96 80" stroke="#3A2A18" stroke-width="6" fill="none"/>`+TX(104,'#3A2A18',22)),
+ SV(`<rect x="22" y="36" width="76" height="34" rx="17" fill="#E3C08C"/>`+TX(62,'#3A2A18',22)+`<path d="M30 88 H90" stroke="#C08A3E" stroke-width="4"/>`),
+ SV(`<path d="M60 22 L64 50 L92 54 L64 58 L60 86 L56 58 L28 54 L56 50Z" fill="#C08A3E"/>`+TX(108,'#3A2A18',20)),
+];
+const BEST=[0,3,8],REASON=['جريء بالسوشال','قوي بالحجم الصغير','يناسب اللوحة'];
+function init(){bgInit('../../nori-brand/tools/bg/bg-halftone.jpg');
+ $('thumbs').innerHTML=LOGOS.map((l,i)=>`<div class="lg" id="t${i}">${l}</div>`).join('');
+ $('opts').innerHTML=BEST.map((b,i)=>`<div class="oc" id="o${i}">${LOGOS[b]}</div><div class="num" id="n${i}">${i+1}</div><div class="rs" id="r${i}">${REASON[i]}</div>`).join('');
+ [0,1,2].forEach(i=>{const r=$('r'+i);r.style.left=(OC[i]-r.offsetWidth/2)+'px';r.style.top='1080px';const n=$('n'+i);n.style.left=(OC[i]-28)+'px';n.style.top='680px';});
+ const c=$('cBad');c.style.left=(540-c.offsetWidth/2)+'px';c.style.top='1250px';
+ hlInit([
+  {a:w(0),b:w(7)-.05,lines:[[['أرسلت',w(0)],['للعميل',w(1)],['10',w(2),'r'],['لوقوات',w(3)]],[['اختار',w(4)],['أسوأ',w(5),'r'],['واحد',w(6)]]]},
+  {a:w(7),b:w(15)-.05,lines:[[['10',w(7),'r'],['خيارات',w(8)],['تلخبط',w(9)],['العميل',w(10)]],[['اختار',w(11)],['اللي',w(12)],['ما',w(13),'r'],['تبيه',w(14),'r']]]},
+  {a:w(15),b:w(20)-.05,lines:[[['دز له',w(15)],['بس',w(16)]],[['2',w(17),'gr'],['أو',w(18)],['3',w(19),'gr']]]},
+  {a:w(20),b:w(25)-.05,lines:[[['وكل',w(20)],['واحد',w(21)],['معاه',w(22)]],[['سببه',w(23),'gr'],['بسطر',w(24)]]]},
+  {a:w(25),b:w(30)-.05,lines:[[['اعرضهم',w(25)]],[['نفس',w(26)],['الحجم',w(27),'gr'],['ونفس',w(28)],['الترتيب',w(29),'gr']]]},
+  {a:w(30),b:DUR0-.1,lines:[[['عشان',w(30)],['يقارن',w(31)]],[['الفكرة،',w(32),'gr'],['مو',w(33)],['العرض',w(34)]]]},
+ ]);}
+const OC=[835,540,245],DUR0=DUR-2.2;
+function frame(t){bgFrame(t,DUR);hlFrame(t);
+ const A=w(7)-.05,B=w(15)-.05,C=w(20)-.05,D=w(25)-.05,F=w(30)-.05,E=DUR0-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[E,1.03]]);$('stage').style.transform=`scale(${cs[0]})`;
+ S('chat',inout(t,-.3,A+.2,{dy:100,s0:.92,oy:40,s1:.85}));
+ // 10 thumbs: sent one by one in the bubble -> scatter -> 3 survive
+ const n=Math.min(10,Math.floor(P(t,w(1)-.1,w(3)+.4-(w(1)-.1))*10.99));$('cnt').textContent=n+' / 10';
+ const scat=eio(P(t,A-.05,.7)),gone=eio(P(t,B-.1,.5));
+ const SC=[[160,620],[820,600],[120,960],[880,930],[330,1180],[700,1220],[480,800],[860,1240],[150,1300],[620,640]];
+ for(let i=0;i<10;i++){const e=$('t'+i);const gx=190+(i%5)*136,gy=710+Math.floor(i/5)*140;
+  const x=lerp(gx,SC[i][0],scat),y=lerp(gy,SC[i][1],scat);e.style.left=x+'px';e.style.top=y+'px';
+  const ap=inout(t,w(1)-.1+i*(w(3)+.4-w(1))/10,undefined,{dy:30,s0:.3,d:.3});
+  const big=i==6?eio(P(t,w(11)-.05,.5))*(1-gone):0;
+  const fly=gone*(BEST.includes(i)?0:1);
+  S(e,{o:ap.o*(BEST.includes(i)?1-eio(P(t,B+.1,.25)):1-fly),x:Math.sin(t*3+i)*10*scat+(i==6?(540-60-x)*big:0),y:ap.y+Math.cos(t*2.6+i)*10*scat+(i==6?(1000-60-y)*big:0),
+   s:ap.s*(1+.15*scat)*(1+big*1.4),r:scat*((i*37)%21-10)*(1-big),blur:ap.blur+fly*14});
+  if(t>=w(9)&&t<w(9)+.5)e.style.transform+=` translateX(${Math.sin(t*80)*6}px)`;}
+ S('cl',inout(t,w(4)-.1,A,{dy:30,s0:.7}));
+ // red ring on #7 inside the bubble, then on the big one
+ const r=$('ring7');if(t<A){const gx=190+1*136,gy=850;r.style.left=(gx-12)+'px';r.style.top=(gy-12)+'px';r.style.width='144px';r.style.height='144px';}
+ S(r,t<A?inout(t,w(5)-.05,A-.1,{dy:0,s0:1.4,d:.3}):{o:0});
+ for(let i=0;i<3;i++)S('q'+i,t>=A&&t<B?inout(t,w(9)-.1+i*.1,w(11)-.1,{dy:20,s0:.3}):{o:0});
+ S('cBad',t>=A&&t<B?inout(t,w(13)-.05,B-.1,{dy:30,s0:.6}):{o:0});
+ // options: 2 then 3; same size + order; mock-up frame removed
+ const jumb=t<D?1:1-eio(P(t,w(26)-.1,.6));const ord=eio(P(t,w(28)-.1,.6));
+ const J=[[0,-40,.78,-8],[0,50,1.2,6],[0,-10,.92,-4]];
+ for(let i=0;i<3;i++){const e=$('o'+i);e.style.left=(OC[i]-130)+'px';e.style.top='760px';
+  const at=i<2?w(17)-.1+i*.15:w(19)-.1;const ap=t>=B?inout(t,at,undefined,{dy:60,s0:.4}):{o:0};
+  const jj=J[i],k=t>=D?jumb:1;const ox=(i==0?1:i==2?-1:0)*0;
+  S(e,{o:ap.o*(1-eo(P(t,E,.3))),y:ap.y+jj[1]*k,s:ap.s*lerp(1,jj[2],k),r:jj[3]*k,blur:ap.blur});
+  S('n'+i,t>=D?inout(t,w(28)+i*.12,E,{dy:20,s0:.3}):{o:0});
+  S('r'+i,t>=C?inout(t,w(22)-.1+i*.35,E,{dy:20}):{o:0});}
+ S('base',t>=D?{o:eio(P(t,w(29)-.1,.4))*(1-eo(P(t,E,.3))),s:eio(P(t,w(29)-.1,.5))}:{o:0});$('base').style.transform=$('base').style.transform.replace(/scale\(([^)]+)\)/,'scaleX($1)');
+ S('cnt3',t>=B&&t<C+.3?inout(t,w(19)+.1,C,{dy:20,s0:.6}):{o:0});
+ // fancy mock-up behind option 3 (the "presentation"), stripped on «مو العرض»
+ S('mock',t>=B?{o:eio(P(t,w(19),.4))*(1-eio(P(t,w(33)-.05,.5))),s:1+.06*Math.sin(t*2)+.4*eio(P(t,w(33)-.05,.5)),blur:eio(P(t,w(33)-.05,.5))*20}:{o:0});
+ endFrame(t,E,E+.35);$('endq').style.top='640px';$('endbtn').style.top='1050px';
+ S('lab',{o:t<E?1:1-eo(P(t,E,.3))});
+}
+</script></body></html>

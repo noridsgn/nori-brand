@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+#card{left:130px;top:610px;width:820px;height:500px}
+.gl{position:absolute;inset:0}
+#gBad{background:linear-gradient(90deg,#1F6BFF,#FF8A1A)}
+#gFix{background:linear-gradient(90deg,#1F6BFF,#D93FA0 50%,#FF8A1A)}
+#gNb{background:linear-gradient(90deg,#1F6BFF,#8B5CF6)}
+#gSoft{background:#141218}
+#gSoftG{background:linear-gradient(90deg,#1F6BFF,#D93FA0 50%,#FF8A1A)}
+#bname{position:absolute;right:64px;top:92px;font-weight:700;font-size:120px;color:#fff;direction:rtl;text-shadow:0 8px 30px rgba(0,0,0,.25)}
+#bsub{position:absolute;right:68px;top:262px;font-weight:600;font-size:38px;color:rgba(255,255,255,.92);direction:rtl}
+#bprice{position:absolute;left:60px;bottom:56px;font:700 34px Inter;color:#fff;background:rgba(0,0,0,.22);padding:10px 24px;border-radius:999px;direction:ltr}
+#bottle{position:absolute;left:96px;top:66px;width:150px;height:370px;opacity:0}
+#bottle .cap{position:absolute;left:45px;top:0;width:60px;height:46px;border-radius:12px 12px 6px 6px;background:#E9E4DA}
+#bottle .bd{position:absolute;left:0;top:40px;width:150px;height:330px;border-radius:44px 44px 30px 30px;background:linear-gradient(90deg,#F59A2B,#FFB347 40%,#E0761A);box-shadow:inset -14px 0 30px rgba(0,0,0,.2),0 30px 60px rgba(0,0,0,.5)}
+#bottle .lb{position:absolute;left:14px;top:150px;width:122px;height:110px;border-radius:14px;background:#FFF7EA;color:#C25A10;font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center;direction:rtl}
+#band{left:395px;top:610px;width:290px;height:500px}
+#loupe{left:432px;top:1000px;width:216px;height:216px;border-radius:50%;background:#8F7A8C;border:6px solid #F2F0EB;box-shadow:0 24px 50px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+#loupe span{font:700 30px Inter;color:#fff;direction:ltr}
+#wheel{left:300px;top:640px;width:480px;height:480px;border-radius:50%;
+ background:conic-gradient(#FF3B30 0deg,#FF8A1A 45deg,#FFD43B 80deg,#3CCB6B 130deg,#22C3D6 180deg,#1F6BFF 225deg,#8B5CF6 270deg,#D93FA0 315deg,#FF3B30 360deg);
+ box-shadow:0 50px 110px rgba(0,0,0,.7)}
+#wheel::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(150,150,150,.95) 0,rgba(150,150,150,.55) 30%,transparent 72%)}
+.dot{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+#mid{width:84px;height:84px;margin:-42px 0 0 -42px;background:#8F7A8C}
+#bar{left:130px;top:1150px;width:820px;height:54px;border-radius:27px;box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1.5px rgba(255,255,255,.12)}
+#barBad{background:linear-gradient(90deg,#1F6BFF,#FF8A1A)}#barFix{background:linear-gradient(90deg,#1F6BFF,#D93FA0 50%,#FF8A1A)}
+.stop{position:absolute;top:1135px;width:84px;height:84px;margin-left:-42px;border-radius:50%;border:7px solid #F2F0EB;box-shadow:0 12px 26px rgba(0,0,0,.6)}
+#sNew{box-shadow:0 12px 26px rgba(0,0,0,.6),0 0 0 9px rgba(230,184,76,1)}
+#ok3{left:540px;top:640px}
+#sl{left:290px;top:1170px;width:500px;height:100px}
+#sl .tr{position:absolute;left:0;top:42px;width:500px;height:12px;border-radius:6px;background:rgba(255,255,255,.14)}
+#sl .fl{position:absolute;left:0;top:42px;height:12px;border-radius:6px;background:#F2F0EB}
+#sl .kn{position:absolute;top:22px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#F2F0EB;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+#sl .v{position:absolute;left:520px;top:20px;font:700 40px Inter;direction:ltr}
+#cmp{left:190px;top:900px;width:700px;height:300px}
+#cmp .s{position:absolute;top:0;width:320px;height:300px;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="card" id="card">
+  <div class="gl" id="gBad"></div><div class="gl" id="gFix"></div><div class="gl" id="gNb"></div><div class="gl" id="gSoft"></div><div class="gl" id="gSoftG"></div>
+  <div id="bottle"><div class="cap"></div><div class="bd"></div><div class="lb">شمسة</div></div>
+  <div id="bname">شمسة</div><div id="bsub">عصير طازج كل يوم</div><div id="bprice">250 ml</div>
+ </div>
+ <svg class="hd" id="ring1" style="left:360px;top:580px" width="360" height="560"><ellipse class="drw" pathLength="1" cx="180" cy="280" rx="168" ry="268" stroke="#FF5A52" stroke-width="9"/></svg>
+ <div class="a" id="loupe"><span>#8F7A8C</span></div>
+ <div class="a" id="wheel"></div>
+ <svg class="hd" id="wl" style="left:0;top:0" width="1080" height="1920"><line id="wline" class="drw" pathLength="1" x1="370.3" y1="1049.7" x2="709.7" y2="710.3" stroke="#F2F0EB" stroke-width="7" stroke-dasharray="1"/>
+  <path id="warc" class="drw" pathLength="1" d="M 370.3 1049.7 A 240 240 0 0 1 300 880" stroke="#45D483" stroke-width="16"/></svg>
+ <div class="dot" id="dB" style="left:370.3px;top:1049.7px;background:#1F6BFF"></div>
+ <div class="dot" id="dO" style="left:709.7px;top:710.3px;background:#FF8A1A"></div>
+ <div class="dot" id="mid" style="left:540px;top:880px"></div>
+ <div class="chip" id="cMid" style="left:470px;top:1150px;color:#FF5A52">رمادي</div>
+ <div class="a" id="bar"><div class="gl" id="barBad" style="border-radius:27px"></div><div class="gl" id="barFix" style="border-radius:27px"></div></div>
+ <div class="stop" id="sB" style="left:157px;background:#1F6BFF"></div>
+ <div class="stop" id="sO" style="left:923px;background:#FF8A1A"></div>
+ <div class="stop" id="sNew" style="left:540px;background:#D93FA0"></div>
+ <div class="chip" id="cClean" style="left:438px;top:1250px;color:#45D483">✓ نظيف</div>
+ <div class="chip" id="cBlue" style="left:140px;top:1140px;color:#7FA6FF">أزرق</div>
+ <div class="chip" id="cVio" style="left:770px;top:1140px;color:#B79BFF">بنفسجي</div>
+ <div class="a" id="sl"><div class="tr"></div><div class="fl" id="slf"></div><div class="kn" id="slk"></div><div class="v" id="slv">100%</div></div>
+ <div class="a" id="cmp"><div class="s" style="right:0;background:linear-gradient(135deg,#1F6BFF,#8B5CF6)"></div><div class="s" style="left:0;background:#E0761A"></div>
+  <div class="tag" style="right:0;top:320px;width:320px;text-align:center">GRADIENT</div><div class="tag" style="left:0;top:320px;width:320px;text-align:center">SOLID</div></div>
+</div>
+<div id="lab">MUDDY <b>→</b> CLEAN</div>
+<div id="hl"></div>
+<div id="endq">تحب التدرّج<br>ولا اللون الواحد؟</div>
+<div id="endbtn">اكتب لي بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+function init(){bgInit('../../nori-brand/tools/bg/bg-prism.jpg');
+ hlInit([
+  {a:w(1),b:w(7)-.05,lines:[[['الرمادي',w(1),'r'],['اللي',w(2)],['بالنص؟',w(3)]],[['هذا',w(4)],['التدرّج',w(5)],['الغلط',w(6),'r']]]},
+  {a:w(7),b:w(15)-.05,lines:[[['لما',w(7)],['التدرّج',w(8)],['بين',w(9)],['لونين',w(10)],['متعاكسين',w(11)]],[['النص',w(12)],['يطلع',w(13)],['رمادي',w(14),'r']]]},
+  {a:w(15),b:w(23)-.05,lines:[[['أول حل:',w(15),'m'],['حط',w(17)],['لون',w(18)],['ثالث',w(19)],['بالنص',w(20)]],[['يربط',w(21)],['بينهم',w(22),'gr']]]},
+  {a:w(23),b:w(31)-.05,lines:[[['ثاني حل:',w(23),'m'],['اختار',w(25)],['لونين',w(26)],['جيران',w(27),'gr']],[['مثل',w(28)],['الأزرق',w(29)],['والبنفسجي',w(30)]]]},
+  {a:w(31),b:w(36)-.1,lines:[[['ثالث حل:',w(31),'m']],[['خل',w(33)],['التدرّج',w(34)],['خفيف',w(35),'gr']]]},
+ ]);}
+function frame(t){bgFrame(t,DUR);hlFrame(t);
+ const A=w(7)-.05,B=w(15)-.05,C=w(23)-.05,D=w(31)-.05,E=w(36)-.1;
+ // stage camera: slow push, small whip between scenes
+ const cs=K(t,[[0,1],[A,1.04],[A+.01,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // card: scene 1, 3, 4(after wheel), 5
+ const cIn=t<A?inout(t,-.3,A-.15,{dy:80,oy:0,s1:.9}):t<w(15)-.3?{o:0}:t<C?inout(t,B+.1,C-.15,{dy:0,s0:.85,oy:0}):t<w(28)?{o:0}:inout(t,w(28)-.1,E,{dy:0,s0:.8,oy:-20});
+ cIn.rx=6*Math.sin(t*.7);cIn.ry=-8+5*Math.sin(t*.5);S('card',cIn);
+ const fx=P(t,w(18),.5),fixed=t>=B&&t<C;
+ S('gBad',{o:1});S('gFix',{o:fixed?eio(fx):t>=D?1:0});S('gNb',{o:t>=C&&t<D?1:0});
+ const soft=eio(P(t,w(33),1.0));S('gSoft',{o:t>=D?soft:0});S('gSoftG',{o:t>=D?soft*.32:0});
+ S('bottle',{o:t>=D?soft:0,y:lerp(40,0,soft)});S('bprice',{o:t>=D?1-soft:1});
+ const tx=t>=D?soft:0;S('bname',{o:1,x:0,s:lerp(1,.62,tx),y:lerp(0,-30,tx)});$('bname').style.transformOrigin='100% 0';S('bsub',{o:1,y:lerp(0,-80,tx)});
+ // scene 1: red ring + loupe on the grey band
+ const r1=t<A;$('ring1').style.visibility=r1?'visible':'hidden';draw('ring1',t,w(1)-.05,.5);$('ring1').querySelector('ellipse').style.strokeDashoffset=1-eo(P(t,w(1)-.05,.5));
+ S('ring1',{o:1-eo(P(t,A-.3,.25))});
+ S('loupe',inout(t,w(4)-.05,A-.12,{dy:60,s0:.5}));
+ // scene 2: colour wheel (and again in scene 4)
+ const wOn=(t>=A-.05&&t<B)||(t>=C-.05&&t<w(28));
+ S('wheel',wOn?(t<B?inout(t,A,B-.15,{s0:.6,dy:0}):inout(t,C,w(28)-.1,{s0:.6,dy:0,s1:.5,oy:-60})):{o:0});
+ const ln=t<B;$('wl').style.visibility=wOn?'visible':'hidden';
+ $('wline').style.strokeDashoffset=1-eo(P(t,w(9),.6));$('wline').style.opacity=ln?1-eo(P(t,B-.3,.2)):0;
+ // scene 4: orange dot travels round the rim to violet (neighbour of blue)
+ const ang=t<C?45:K(t,[[w(26)-.1,45],[w(27)+.2,270]])[0];const ax=540+240*Math.sin(ang*Math.PI/180),ay=880-240*Math.cos(ang*Math.PI/180);
+ $('dO').style.left=ax+'px';$('dO').style.top=ay+'px';$('dO').style.background=t<C?'#FF8A1A':mixc('#FF8A1A','#8B5CF6',P(ang,45,225));
+ $('warc').style.strokeDashoffset=1-eo(P(t,w(27)+.15,.4));$('warc').style.opacity=t>=C&&t<w(28)?1-eo(P(t,w(28)-.35,.25)):0;
+ const dIn=t<B?inout(t,w(10)-.1,B-.15,{dy:0,s0:.3}):inout(t,C+.1,w(28)-.1,{dy:0,s0:.3});S('dB',wOn?dIn:{o:0});S('dO',wOn?dIn:{o:0});
+ S('mid',t<B?inout(t,w(12)-.05,B-.15,{dy:0,s0:.2}):{o:0});S('cMid',t<B?inout(t,w(14)-.05,B-.15,{dy:30}):{o:0});
+ // scene 3: gradient bar + new stop
+ const bOn=t>=B-.05&&t<C;
+ S('bar',bOn?inout(t,B+.15,C-.15,{dy:40}):{o:0});S('barFix',{o:eio(P(t,w(18),.4))});
+ S('sB',bOn?inout(t,B+.3,C-.15,{dy:30,s0:.4}):{o:0});S('sO',bOn?inout(t,B+.35,C-.15,{dy:30,s0:.4}):{o:0});
+ const dn=K(t,[[w(17)-.15,-260],[w(17)+.25,0]],eo);S('sNew',bOn?{o:P(t,w(17)-.15,.1)*(1-eo(P(t,C-.15,.3))),y:dn[0],s:1+.2*Math.sin(P(t,w(17)+.25,.3)*Math.PI)}:{o:0});
+ S('cClean',bOn?inout(t,w(21)-.05,C-.15,{dy:30,s0:.6}):{o:0});
+ // scene 4 chips
+ S('cBlue',inout(t,w(29)-.05,D-.15,{dy:30,s0:.6}));S('cVio',inout(t,w(30)-.05,D-.15,{dy:30,s0:.6}));
+ // scene 5: strength slider 100% -> 25%
+ const sv=K(t,[[w(33),100],[w(35)+.3,25]])[0];S('sl',inout(t,D+.1,E,{dy:40}));
+ $('slf').style.width=(sv*5)+'px';$('slk').style.left=(sv*5)+'px';$('slv').textContent=Math.round(sv)+'%';$('slv').style.color=sv<30?'#45D483':'#F2F0EB';
+ // end
+ S('cmp',inout(t,E+.25,undefined,{dy:50}));endFrame(t,E,w(41)-.05);$('endq').style.top='560px';$('endbtn').style.top='1290px';
+ S('lab',{o:t<E?1:1-eo(P(t,E,.3))});
+}
+</script></body></html>

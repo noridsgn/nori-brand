@@ -1,0 +1,3 @@
+# reel-kit (3 Dec 2026)
+Small kit used for the 2–3 Dec reels (gradient, black, shadow, options): NORI's voice → `cut.py` (pauses → 0.24 s) → `tools/asr.py` → `mkwords.py` (words.js) → `reel.html` (frame(t), uses kit.js/kit.css: black + noise + ONE texture from tools/bg, word-by-word headline at the top, end card) → `tools/render.js` (2 sub-frames) → `nunc.py` (thumb-sized «ن», moves set per reel in nuncfg.py) → `mix.py` (voice + light sfx from sfx/) → mux. `build.sh <reel dir> <out.mp4>` runs it all (EXTRA=seconds adds a silent tail).
+Paths inside were written for a work folder (/home/claude/work/<rN>/ with kit/ beside it); the reel sources are archived in reels/<date>/src/.
