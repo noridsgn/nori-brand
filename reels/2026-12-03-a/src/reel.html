@@ -74,10 +74,10 @@ const OC=[835,540,245],DUR0=DUR-2.2;
 function frame(t){bgFrame(t,DUR);hlFrame(t);
  const A=w(7)-.05,B=w(15)-.05,C=w(20)-.05,D=w(25)-.05,F=w(30)-.05,E=DUR0-.1;
  const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[E,1.03]]);$('stage').style.transform=`scale(${cs[0]})`;
- S('chat',inout(t,-.3,A+.2,{dy:100,s0:.92,oy:40,s1:.85}));
+ S('chat',inout(t,-.3,A-.25,{dy:100,s0:.92,oy:40,s1:.85,out:.6}));
  // 10 thumbs: sent one by one in the bubble -> scatter -> 3 survive
  const n=Math.min(10,Math.floor(P(t,w(1)-.1,w(3)+.4-(w(1)-.1))*10.99));$('cnt').textContent=n+' / 10';
- const scat=eio(P(t,A-.05,.7)),gone=eio(P(t,B-.1,.5));
+ const scat=ee(P(t,A-.45,1.3)),gone=eio(P(t,B-.2,.7));
  const SC=[[160,620],[820,600],[120,960],[880,930],[330,1180],[700,1220],[480,800],[860,1240],[150,1300],[620,640]];
  for(let i=0;i<10;i++){const e=$('t'+i);const gx=190+(i%5)*136,gy=710+Math.floor(i/5)*140;
   const x=lerp(gx,SC[i][0],scat),y=lerp(gy,SC[i][1],scat);e.style.left=x+'px';e.style.top=y+'px';
@@ -86,7 +86,7 @@ function frame(t){bgFrame(t,DUR);hlFrame(t);
   const fly=gone*(BEST.includes(i)?0:1);
   S(e,{o:ap.o*(BEST.includes(i)?1-eio(P(t,B+.1,.25)):1-fly),x:Math.sin(t*3+i)*10*scat+(i==6?(540-60-x)*big:0),y:ap.y+Math.cos(t*2.6+i)*10*scat+(i==6?(1000-60-y)*big:0),
    s:ap.s*(1+.15*scat)*(1+big*1.4),r:scat*((i*37)%21-10)*(1-big),blur:ap.blur+fly*14});
-  if(t>=w(9)&&t<w(9)+.5)e.style.transform+=` translateX(${Math.sin(t*80)*6}px)`;}
+  }
  S('cl',inout(t,w(4)-.1,A,{dy:30,s0:.7}));
  // red ring on #7 inside the bubble, then on the big one
  const r=$('ring7');if(t<A){const gx=190+1*136,gy=850;r.style.left=(gx-12)+'px';r.style.top=(gy-12)+'px';r.style.width='144px';r.style.height='144px';}
