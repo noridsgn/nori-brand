@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+.lg{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lg .ar{font-weight:700;line-height:1;direction:rtl}
+.lg .en{font-family:Inter;font-weight:600;direction:ltr}
+#chat{left:170px;top:640px;width:740px;height:560px;border-radius:40px;background:#141418;border:1.5px solid rgba(255,255,255,.1);box-shadow:0 50px 110px rgba(0,0,0,.7)}
+#chat .top{height:96px;border-bottom:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:0 34px;direction:ltr}
+#chat .top b{font-weight:700;font-size:30px;direction:rtl}
+#chat .av{width:56px;height:56px;border-radius:50%;background:#3A2A1A;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:#E9C98A}
+#day{position:absolute;left:270px;top:130px;width:200px;height:48px;border-radius:24px;background:#24242A;text-align:center;font-weight:600;font-size:24px;line-height:46px;color:#A3A3AA;direction:rtl}
+.bub{position:absolute;max-width:520px;padding:22px 30px 26px;border-radius:30px;font-weight:600;font-size:34px;line-height:1.45;direction:rtl}
+#b1{right:40px;top:220px;background:#2A2A31;border-top-right-radius:8px}
+#b0{left:40px;top:210px;background:#E6B84C22;border:1.5px solid rgba(230,184,76,.0);background:#1F3A2B;border-top-left-radius:8px;font-size:28px}
+#img{left:340px;top:660px;width:400px;height:400px;border-radius:24px;background:#fff;box-shadow:0 50px 100px rgba(0,0,0,.7)}
+#img .lg{position:absolute;inset:0}
+#img .ar{font-size:120px;color:#7A4A12}#img .en{font-size:22px;letter-spacing:12px;color:#B07A30;margin-top:14px}
+#img .nm{position:absolute;left:0;right:0;bottom:-56px;text-align:center;font:600 26px Inter;color:#8D8D93;direction:ltr}
+#fold{left:300px;top:640px;width:480px;height:380px}
+#fold .bk{position:absolute;left:0;top:30px;width:480px;height:350px;border-radius:26px;background:linear-gradient(180deg,#3A3A42,#26262C);box-shadow:0 50px 100px rgba(0,0,0,.7)}
+#fold .tab{position:absolute;left:0;top:0;width:200px;height:70px;border-radius:22px 22px 0 0;background:#3A3A42}
+#fold .fr{position:absolute;left:0;top:110px;width:480px;height:270px;border-radius:26px;background:linear-gradient(180deg,#4A4A54,#33333A);border-top:1.5px solid rgba(255,255,255,.14)}
+#fold .fn{position:absolute;left:0;right:0;top:300px;text-align:center;font:600 28px Inter;letter-spacing:3px;color:#F2F0EB;direction:ltr}
+.fc{position:absolute;width:250px;height:320px;border-radius:24px;background:#16161A;border:1.5px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.65);overflow:hidden}
+.fc .pv{position:absolute;left:20px;top:20px;width:210px;height:200px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.fc .pv .ar{font-size:74px;color:#C88A2E}
+.fc .ex{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:700 40px Inter;color:#F2F0EB;direction:ltr}
+.fc .sb{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-weight:600;font-size:20px;color:#8D8D93;direction:rtl}
+.chk{background-color:#fff;background-image:linear-gradient(45deg,#D9D9DD 25%,transparent 25%,transparent 75%,#D9D9DD 75%),linear-gradient(45deg,#D9D9DD 25%,transparent 25%,transparent 75%,#D9D9DD 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+#cSVG{border:3px solid #E6B84C;box-shadow:0 40px 80px rgba(0,0,0,.65),0 0 40px rgba(230,184,76,.25)}
+#xJ{position:absolute;font:700 120px Inter;color:#FF5A52;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.cell{position:absolute;width:290px;height:230px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.cell.d{background:#17110A;border:1.5px solid rgba(255,255,255,.1)}.cell.l{background:#F4EEE3}
+.cell.d .c{color:#E9C98A}.cell.l .c{color:#7A4A12}
+.cl{position:absolute;width:290px;text-align:center;font-weight:700;font-size:28px;color:#A3A3AA;direction:rtl}
+#guide{left:230px;top:600px;width:620px;height:760px;border-radius:20px;background:#F4F1EA;box-shadow:0 60px 120px rgba(0,0,0,.75);color:#1A140C;overflow:hidden}
+#guide .hd{position:absolute;left:40px;top:34px;font:600 18px Inter;letter-spacing:6px;color:#8A7A62;direction:ltr}
+#gLogo{position:absolute;left:170px;top:100px;width:280px;height:200px}
+#gLogo .ar{font-size:96px;color:#7A4A12}#gLogo .en{font-size:18px;letter-spacing:10px;color:#B07A30;margin-top:10px}
+#cs{position:absolute;left:130px;top:70px;width:360px;height:260px;border:3px dashed #45D483;border-radius:6px}
+#cs b{position:absolute;font:700 24px Inter;color:#2E9E5E}
+.gs{position:absolute;top:390px;width:120px}
+.gs i{display:block;height:110px;border-radius:14px}
+.gs b{display:block;margin-top:10px;font:600 18px Inter;color:#5A4E3E;text-align:center;direction:ltr}
+#gF{position:absolute;left:40px;top:570px;width:540px;height:150px;border-top:1.5px solid #DDD5C6;padding-top:20px;direction:ltr}
+#gF .aa{position:absolute;left:0;top:22px;font-weight:700;font-size:92px;font-family:Plex;color:#1A140C;line-height:1}
+#gF .fn{position:absolute;left:150px;top:36px;font:700 26px Inter}
+#gF .fw{position:absolute;left:150px;top:78px;font:400 20px Inter;color:#6A5E4E}
+.hi{position:absolute;border:4px solid #45D483;border-radius:16px;box-shadow:0 0 0 2000px rgba(12,12,14,.0)}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="a" id="chat"><div class="top"><b>العميل</b><div class="av">ع</div></div><div id="day">بعد شهر</div>
+  <div class="bub" id="b1">هلا 👋🏻 أبي اللوقو<br>بدون خلفية لو سمحت</div></div>
+ <div class="a" id="img"><div class="lg"><div class="ar">عنبر</div><div class="en">AMBER</div></div><div class="nm">logo.jpg</div></div>
+ <div class="a" id="fold"><div class="tab"></div><div class="bk"></div><div class="fr"></div><div class="fn">AMBER_LOGO</div></div>
+ <div class="fc" id="cSVG" style="left:105px;top:700px"><div class="pv" style="background:#0F0F12"><div class="lg"><div class="ar">عنبر</div></div></div><div class="ex">SVG</div></div>
+ <div class="fc" id="cPNG" style="left:415px;top:700px"><div class="pv chk"><div class="lg"><div class="ar" style="color:#7A4A12">عنبر</div></div></div><div class="ex">PNG</div></div>
+ <div class="fc" id="cPDF" style="left:725px;top:700px"><div class="pv" style="background:#F4F1EA"><div class="lg"><div class="ar" style="color:#7A4A12">عنبر</div></div></div><div class="ex">PDF</div></div>
+ <div class="chip" id="cTr" style="left:420px;top:1050px;color:#45D483">شفاف</div>
+ <div class="fc" id="cJPG" style="left:415px;top:1100px;height:250px"><div class="pv" style="background:#fff;height:140px"><div class="lg"><div class="ar" style="color:#7A4A12;font-size:56px">عنبر</div></div></div><div class="ex" style="bottom:20px;color:#FF5A52">JPG</div></div>
+ <div id="xJ" style="left:600px;top:1130px">✕</div>
+ <div id="grid">
+  <div class="cell d" id="g0" style="left:85px;top:700px"><div class="lg c"><div class="ar" style="font-size:72px">عنبر</div><div class="en" style="font-size:14px;letter-spacing:8px;margin-top:8px">AMBER</div></div></div>
+  <div class="cell d" id="g1" style="left:395px;top:700px"><div class="c" style="display:flex;align-items:center;gap:16px;direction:rtl"><span style="font-weight:700;font-size:58px">عنبر</span><span style="font:600 14px Inter;letter-spacing:6px">AMBER</span></div></div>
+  <div class="cell d" id="g2" style="left:705px;top:700px"><div class="c" style="width:110px;height:110px;border-radius:50%;border:5px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:64px">ع</div></div>
+  <div class="cell l" id="g3" style="left:85px;top:960px"><div class="lg c"><div class="ar" style="font-size:72px">عنبر</div><div class="en" style="font-size:14px;letter-spacing:8px;margin-top:8px">AMBER</div></div></div>
+  <div class="cell l" id="g4" style="left:395px;top:960px"><div class="c" style="display:flex;align-items:center;gap:16px;direction:rtl"><span style="font-weight:700;font-size:58px">عنبر</span><span style="font:600 14px Inter;letter-spacing:6px">AMBER</span></div></div>
+  <div class="cell l" id="g5" style="left:705px;top:960px"><div class="c" style="width:110px;height:110px;border-radius:50%;border:5px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:64px">ع</div></div>
+  <div class="cl" id="h0" style="left:85px;top:640px">الأساسي</div><div class="cl" id="h1" style="left:395px;top:640px">الأفقي</div><div class="cl" id="h2" style="left:705px;top:640px">الرمز</div>
+ </div>
+ <div class="a" id="guide"><div class="hd">AMBER · BRAND GUIDE</div>
+  <div id="cs"><b style="left:-34px;top:110px">x</b><b style="right:-32px;top:110px">x</b><b style="left:170px;top:-36px">x</b></div>
+  <div class="lg" id="gLogo"><div class="ar">عنبر</div><div class="en">AMBER</div></div>
+  <div class="gs" id="s0" style="left:40px"><i style="background:#7A4A12"></i><b>#7A4A12</b></div>
+  <div class="gs" id="s1" style="left:180px"><i style="background:#C88A2E"></i><b>#C88A2E</b></div>
+  <div class="gs" id="s2" style="left:320px"><i style="background:#17110A"></i><b>#17110A</b></div>
+  <div class="gs" id="s3" style="left:460px"><i style="background:#F4EEE3;box-shadow:inset 0 0 0 1.5px #DDD5C6"></i><b>#F4EEE3</b></div>
+  <div id="gF"><div class="aa">أب</div><div class="fn">IBM Plex Sans Arabic</div><div class="fw">Bold · Regular</div></div>
+ </div>
+ <div class="hi" id="hC" style="left:250px;top:970px;width:580px;height:190px"></div>
+ <div class="hi" id="hF" style="left:250px;top:1150px;width:580px;height:190px"></div>
+</div>
+<div id="lab">THE LOGO <b>PACKAGE</b></div>
+<div id="hl"></div>
+<div id="endq">انت شلون تحب<br>يسلّمونك؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+function init(){bgInit('../../nori-brand/tools/bg/bg-blur-warm.jpg');
+ hlInit([
+  {a:w(0),b:w(9)-.05,lines:[[['بعد',w(0)],['شهر',w(1)],['من',w(2)],['التسليم…',w(3)]],[['العميل',w(4)],['يبي',w(5)],['اللوقو',w(6)],['بدون',w(7),'r'],['خلفية',w(8),'r']]]},
+  {a:w(9),b:w(16)-.05,lines:[[['اللوقو',w(9)],['مو',w(10)],['صورة',w(11)],['وحدة،',w(12)]],[['هو',w(13)],['ملف',w(14),'gr'],['كامل',w(15),'gr']]]},
+  {a:w(16),b:w(23)-.05,lines:[[['أول',w(16),'m'],['شي',w(17),'m'],['لازم',w(18)],['تحط',w(19)],['له',w(20)]],[['3',w(21),'gr ltr'],['صيغ',w(22),'gr']]]},
+  {a:w(23),b:w(30)-.05,lines:[[['SVG',w(23),'ltr'],['PNG',w(24),'ltr'],['شفاف',w(25)],['و',w(26)],['PDF',w(27),'ltr']],[['مو',w(28),'r'],['JPG',w(29),'r ltr']]]},
+  {a:w(30),b:w(41)-.05,lines:[[['ثاني',w(30),'m'],['شي',w(31),'m'],['حط',w(32)],['6',w(33),'gr ltr'],['نسخ:',w(34),'gr']],[['الأساسي',w(35)],['والأفقي',w(36)],['والرمز',w(37)]],[['على',w(38)],['الغامق',w(39)],['والفاتح',w(40)]]]},
+  {a:w(41),b:w(51)-.1,lines:[[['ثالث',w(41),'m'],['شي:',w(42),'m'],['صفحة',w(43),'gr'],['دليل',w(44),'gr'],['وحدة',w(45),'gr']],[['الألوان',w(46)],['والخطوط',w(47)],['المستعملة',w(48)]],[['والمسافة',w(49)],['للوقو',w(50)]]]},
+ ]);
+ document.querySelectorAll('.hlb').forEach(b=>{if(b.children.length>2)b.querySelectorAll('.hll').forEach(l=>l.style.fontSize='58px')});
+}
+function frame(t){bgFrame(t,DUR);hlFrame(t);
+ const A=w(9)-.05,B=w(16)-.05,C=w(30)-.05,D=w(41)-.05,E=w(51)-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[E,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // 1 chat
+ S('chat',t<A+.2?inout(t,w(0)-.1,A-.15,{dy:100,s0:.85}):{o:0});
+ S('day',inout(t,w(1)-.05,undefined,{dy:20,s0:.7}));S('b1',inout(t,w(4)-.1,undefined,{dy:40,s0:.7,dx:40}));
+ // 2 one image → folder
+ const im=t>=A-.1&&t<B?inout(t,A+.05,w(14)-.05,{dy:90,s0:.8,oy:120,s1:.35,out:.45}):{o:0};S('img',im);
+ const fo=t>=A&&t<w(23)?inout(t,w(14)-.15,w(23)-.25,{dy:60,s0:.7,oy:0,s1:1.25}):{o:0};S('fold',fo);
+ // 3 formats
+ const f3=t>=B&&t<C;
+ S('cSVG',f3?inout(t,w(23)-.1,C-.15,{dy:80,s0:.7}):{o:0});S('cPNG',f3?inout(t,w(24)-.1,C-.15,{dy:80,s0:.7}):{o:0});S('cPDF',f3?inout(t,w(27)-.1,C-.15,{dy:80,s0:.7}):{o:0});
+ S('cTr',f3?inout(t,w(25)-.05,C-.15,{dy:20,s0:.6}):{o:0});
+ S('cJPG',f3?inout(t,w(28)-.1,C-.15,{dy:60,s0:.7}):{o:0});S('xJ',f3?inout(t,w(29)-.05,C-.15,{dy:0,s0:2.2,d:.35}):{o:0});
+ // before the files arrive (w16–w23): three empty slots hint
+ // 4 six versions
+ const g=t>=C&&t<D;const col=[w(35),w(36),w(37)];
+ for(let i=0;i<6;i++){const c=i%3,r=Math.floor(i/3);const a=r==0?Math.min(col[c],w(39))-.1:Math.max(col[c]+.15,w(40)-.1);S('g'+i,g?inout(t,a,D-.15,{dy:70,s0:.75}):{o:0});}
+ for(let i=0;i<3;i++)S('h'+i,g?inout(t,col[i]-.1,D-.15,{dy:20}):{o:0});
+ // 5 guide page
+ const gp=t>=D&&t<E;S('guide',gp?inout(t,D+.05,E-.1,{dy:110,s0:.85}):{o:0});
+ for(let i=0;i<4;i++)S('s'+i,gp?inout(t,w(46)-.1+i*.08,undefined,{dy:30,s0:.6}):{o:0});
+ S('gF',gp?inout(t,w(47)-.1,undefined,{dy:30}):{o:0});
+ S('cs',gp?inout(t,w(49)-.1,undefined,{dy:0,s0:1.25}):{o:0});
+ S('hC',gp?inout(t,w(46)-.1,w(47)-.1,{dy:0,s0:1.1,d:.35}):{o:0});S('hF',gp?inout(t,w(47)-.05,w(49)-.15,{dy:0,s0:1.1,d:.35}):{o:0});
+ endFrame(t,E,w(55)-.05);$('endq').style.top='640px';$('endbtn').style.top='1180px';
+ S('lab',{o:t<E?1:1-eo(P(t,E,.3))});
+}
+</script></body></html>

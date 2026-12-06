@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+.logo{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%}
+.logo .ar{font-weight:700;font-size:150px;line-height:1;color:#F2F0EB;direction:rtl}
+.logo .en{font:600 26px Inter;letter-spacing:14px;color:#C9B48A;margin-top:18px;direction:ltr;padding-left:14px}
+.logo .ln{width:120px;height:3px;background:#C9B48A;margin-top:16px}
+#ban{left:110px;top:700px;width:860px;height:420px;border-radius:26px;background:linear-gradient(135deg,#2A211A,#17120E);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08);overflow:hidden}
+#ban .tx{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+#L1{left:0;top:0;width:860px;height:420px}
+#sel{position:absolute;border:3px solid #FF5A52;border-radius:6px}
+#sel i{position:absolute;width:22px;height:22px;background:#0C0C0E;border:3px solid #FF5A52;border-radius:4px}
+#key{left:390px;top:1190px;width:300px;height:130px;border-radius:26px;background:linear-gradient(180deg,#2B2B31,#1B1B20);border:2px solid rgba(255,255,255,.14);box-shadow:0 14px 0 #0A0A0C,0 40px 70px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font:700 52px Inter;color:#E6B84C;direction:ltr}
+#key span{font-size:40px;margin-right:16px}
+.ck{position:absolute;font:700 90px Inter}
+.ms{position:absolute;height:3px;background:rgba(242,240,235,.55)}
+.ms:before,.ms:after{content:'';position:absolute;top:-14px;width:3px;height:31px;background:rgba(242,240,235,.55)}
+.ms:before{left:0}.ms:after{right:0}
+.ms b{position:absolute;left:0;right:0;top:-58px;text-align:center;font-weight:600;font-size:30px;color:#A3A3AA;direction:rtl}
+#ph{left:240px;top:650px;width:600px;height:640px;border-radius:24px;overflow:hidden;background:radial-gradient(420px 380px at 50% 40%,#5A4634,#231B15 75%);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08)}
+#bot{position:absolute;left:225px;top:150px;width:150px;height:330px;transform-origin:50% 100%}
+#bot .cap{position:absolute;left:45px;top:0;width:60px;height:70px;border-radius:10px;background:linear-gradient(90deg,#8C6A3E,#E6C88E 40%,#7A5A32)}
+#bot .neck{position:absolute;left:58px;top:68px;width:34px;height:26px;background:#3a2c20}
+#bot .body{position:absolute;left:0;top:92px;width:150px;height:238px;border-radius:34px;background:linear-gradient(90deg,rgba(255,220,170,.25),rgba(255,235,200,.55) 30%,rgba(150,100,60,.35) 70%,rgba(80,50,30,.5));border:2px solid rgba(255,230,190,.35)}
+#bot .lb{position:absolute;left:30px;top:170px;width:90px;height:70px;border-radius:6px;background:#F2EDE3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:34px;color:#2A211A;direction:rtl}
+#shadow{position:absolute;left:200px;top:470px;width:200px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(10px)}
+#crop{position:absolute;border:3px solid #45D483;box-shadow:0 0 0 2000px rgba(12,12,14,.6)}
+#crop i{position:absolute;width:36px;height:36px;border:7px solid #45D483}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="a" id="ban"><div class="tx"></div><div class="logo" id="L1"><div class="ar">عود</div><div class="ln"></div><div class="en">OUD</div></div><div id="sel"><i style="left:-14px;top:-14px"></i><i style="right:-14px;top:-14px"></i><i style="left:-14px;bottom:-14px"></i><i style="right:-14px;bottom:-14px"></i></div></div>
+ <div class="chip" id="cSt" style="left:440px;top:1180px;color:#FF5A52">ممطوط</div>
+ <div class="ms" id="msL" style="left:60px;top:1180px;width:345px"><b>فراغ</b></div>
+ <div class="ms" id="msR" style="left:675px;top:1180px;width:345px"><b>فراغ</b></div>
+ <div class="a" id="key"><span>⇧</span>Shift</div>
+ <div class="ck" id="ok1" style="left:870px;top:560px;color:#45D483">✓</div>
+ <div class="ck" id="xx1" style="left:880px;top:560px;color:#FF5A52">✕</div>
+ <div class="a" id="ph"><div id="shadow"></div><div id="bot"><div class="cap"></div><div class="neck"></div><div class="body"><div class="lb">عود</div></div></div><div id="crop"><i style="left:-7px;top:-7px;border-right:0;border-bottom:0"></i><i style="right:-7px;top:-7px;border-left:0;border-bottom:0"></i><i style="left:-7px;bottom:-7px;border-right:0;border-top:0"></i><i style="right:-7px;bottom:-7px;border-left:0;border-top:0"></i></div></div>
+ <div class="chip" id="cPs" style="left:330px;top:1340px;color:#FF5A52">صورة ممطوطة</div>
+ <div class="chip" id="cPc" style="left:380px;top:1340px;color:#45D483">قص من الأطراف</div>
+</div>
+<div id="lab">SCALE, DON'T <b>STRETCH</b></div>
+<div id="hl"></div>
+<div id="endq">شفت لوقو ممطوط<br>بمحل من قبل؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+function init(){bgInit('../../nori-brand/tools/bg/bg-metal.jpg');
+ hlInit([
+  {a:w(0),b:w(7)-.05,lines:[[['اللوقو',w(0)],['اللي',w(1)],['دفع',w(2)],['عليه',w(3)],['العميل…',w(4)]],[['خرّبته',w(5),'r'],['بثانية',w(6),'r']]]},
+  {a:w(7),b:w(15)-.05,lines:[[['مطّيته',w(7),'r'],['عشان',w(8)],['يعبّي',w(9)],['المكان',w(10)]],[['والحروف',w(11)],['صارت',w(12)],['عريضة',w(13)],['ومعفوسة',w(14)]]]},
+  {a:w(15),b:w(26)-.05,lines:[[['أول',w(15),'m'],['شي:',w(16),'m'],['كبّر',w(17)],['وصغّر',w(18)],['وانت',w(19)],['ضاغط',w(20)],['Shift',w(21),'g ltr']],[['عشان',w(22)],['النسبة',w(23)],['تبقى',w(24),'gr'],['نفسها',w(25),'gr']]]},
+  {a:w(26),b:w(37)-.05,lines:[[['المكان',w(26)],['أعرض',w(27)],['من',w(28)],['اللوقو؟',w(29)]],[['خلّه',w(30)],['بالنص',w(31),'gr'],['واترك',w(32)],['فراغ',w(33),'gr'],['حوله',w(34)]],[['لا',w(35),'r'],['تعبّيه',w(36),'r']]]},
+  {a:w(37),b:w(50)-.1,lines:[[['والثالث',w(37),'m'],['اللي',w(38)],['محد',w(39)],['ينتبه',w(40)],['له:',w(41)]],[['الصور',w(42)],['بعد…',w(43)],['لا',w(44),'r'],['تمطها',w(45),'r'],['كلش',w(46),'r']],[['قصها',w(47),'gr'],['من',w(48),'gr'],['الأطراف',w(49),'gr']]]},
+ ]);
+ document.querySelector('.hll').parentNode; document.querySelectorAll('.hll').forEach(l=>{if(l.children.length&&l.parentNode.children.length>2)l.style.fontSize='58px'});
+}
+function frame(t){bgFrame(t,DUR);hlFrame(t);
+ const A=w(7)-.05,B=w(15)-.05,C=w(26)-.05,D=w(37)-.05,E=w(50)-.1;
+ const cs=K(t,[[0,1],[B,1.035],[B+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[E,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // ---- banner with the logo (scenes 1–4) ----
+ const wd=eo(P(t,w(27)-.1,.6))*(t<D?1:0);const bw=860+140*wd;$('ban').style.width=bw+'px';$('ban').style.left=(110-70*wd)+'px';$('L1').style.width=bw+'px';
+ const banOn=t<D;S('ban',banOn?inout(t,w(0)-.1,D-.2,{dy:90,s0:.85}):{o:0});
+ // logo shape: sx, sy  (1,1 = real)
+ const st=K(t,[[w(5)-.05,1,1],[w(5)+.45,1.95,.72],[w(15),1.95,.72],[w(17)-.05,1.95,.72],[w(17)+.35,1.25,1.25],[w(18)+.0,1.25,1.25],[w(18)+.35,.8,.8],[w(21)-.05,.8,.8],[w(21)+.45,1,1],
+   [w(26),1,1],[w(35)-.05,1,1],[w(35)+.3,1.9,.72],[w(36)+.35,1.9,.72],[w(36)+.7,1,1]],t<w(17)?ee:back);
+ const wob=t>w(7)&&t<w(15)?Math.sin(t*5)*.06:0;
+ $('L1').style.transform=`scale(${st[0]+wob},${st[1]-wob*.5})`;
+ const bad=(t>w(5)&&t<w(21)+.1)||(t>w(35)&&t<w(36)+.6);
+ const sw=st[0]*330,sh=st[1]*260;const sel=$('sel');sel.style.left=(bw/2-sw/2)+'px';sel.style.top=(210-sh/2)+'px';sel.style.width=sw+'px';sel.style.height=sh+'px';
+ const selC=bad?'#FF5A52':'#45D483';sel.style.borderColor=selC;sel.querySelectorAll('i').forEach(i=>i.style.borderColor=selC);
+ sel.style.opacity=(t>w(5)-.1&&t<w(26))||(t>w(35)-.05&&t<w(37)-.1)?1:0;
+ S('cSt',t<B?inout(t,w(13)-.05,B-.1,{dy:30,s0:.6}):{o:0});
+ // scene 3: Shift key
+ const kp=t>w(21)-.05&&t<w(21)+.25?14:0;
+ const ks=t>=B-.1&&t<C?inout(t,w(19)-.1,C-.15,{dy:60,s0:.7}):{o:0};ks.y=(ks.y||0)+kp;S('key',ks);$('key').style.boxShadow=`0 ${14-kp}px 0 #0A0A0C,0 40px 70px rgba(0,0,0,.6),0 0 ${kp?40:0}px rgba(230,184,76,.35)`;
+ S('ok1',t>=B&&t<C?inout(t,w(24)-.05,C-.15,{dy:0,s0:2,d:.35}):{o:0});
+ // scene 4: centred with space each side; banner widens
+ 
+ S('msL',t>=C&&t<D?inout(t,w(33)-.1,D-.15,{dy:20,dx:-30}):{o:0});S('msR',t>=C&&t<D?inout(t,w(33)-.05,D-.15,{dy:20,dx:30}):{o:0});
+ S('xx1',t>=C&&t<D?inout(t,w(35)-.05,w(36)+.7,{dy:0,s0:2,d:.3}):{o:0});
+ // scene 5: product photo stretched → cropped
+ const ph=t>=D-.1&&t<E;S('ph',ph?inout(t,D+.05,E-.1,{dy:100,s0:.85}):{o:0});
+ const ps=K(t,[[w(44)-.1,1,1],[w(45)+.3,1.7,.82],[w(47)-.1,1.7,.82],[w(47)+.4,1,1]],back);
+ $('bot').style.transform=`scaleX(${ps[0]}) scaleY(${ps[1]})`;$('shadow').style.transform=`scaleX(${ps[0]})`;
+ const cr=eo(P(t,w(48)-.1,.5));const cw=lerp(600,360,cr),ch=lerp(640,560,cr);const cp=$('crop');cp.style.left=(300-cw/2)+'px';cp.style.top=(320-ch/2)+'px';cp.style.width=cw+'px';cp.style.height=ch+'px';cp.style.opacity=t>w(47)-.1?1:0;
+ S('cPs',ph?inout(t,w(45)-.05,w(47)-.1,{dy:30,s0:.6}):{o:0});S('cPc',ph?inout(t,w(48),E-.1,{dy:30,s0:.6}):{o:0});
+ // end
+ endFrame(t,E,w(56)-.05);$('endq').style.top='640px';$('endbtn').style.top='1180px';
+ S('lab',{o:t<E?1:1-eo(P(t,E,.3))});
+}
+</script></body></html>

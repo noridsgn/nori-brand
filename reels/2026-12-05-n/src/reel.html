@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+.wd{position:absolute;left:0;width:1080px;display:flex;justify-content:center;direction:ltr;transform-origin:540px 50%}
+.lt{position:relative;display:block;font:700 250px/1 Inter;color:#F2F0EB;font-kerning:none;padding:0;height:250px}
+.lt i{position:absolute;inset:0;border:2px dashed rgba(242,240,235,.45);border-radius:4px;opacity:0}
+#sh{position:absolute;left:0;top:0;width:1080px;height:250px;overflow:visible;pointer-events:none}
+.br{position:absolute;height:22px;border:5px solid #FF5A52;border-top:0;border-radius:0 0 12px 12px}
+.br b{position:absolute;left:0;right:0;top:30px;text-align:center;font:700 34px Inter;color:#FF5A52}
+.tile{position:absolute;top:1120px;width:200px;height:220px;border-radius:26px;background:#16161A;border:1.5px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font:700 140px Inter;color:#F2F0EB;overflow:hidden}
+.tile svg{position:absolute;inset:0}
+.ck{position:absolute;font:700 90px Inter}
+#eq{left:300px;top:1110px;color:#A3A3AA}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="wd" id="w1" style="top:720px"><svg id="sh"></svg><span class="lt" id="l0">L<i></i></span><span class="lt" id="l1">A<i></i></span><span class="lt" id="l2">V<i></i></span><span class="lt" id="l3">A<i></i></span></div>
+ <div class="br" id="br1"><b>1</b></div><div class="br" id="br2"><b>2</b></div>
+ <div class="chip" id="eq">نفس المسافة بين الصناديق</div>
+ <div class="tile" id="tA" style="left:190px">A</div><div class="tile" id="tV" style="left:440px">V</div><div class="tile" id="tT" style="left:690px">T</div>
+ <div class="wd" id="w2" style="top:720px"><svg id="sh2" style="position:absolute;left:0;top:0;width:1080px;height:250px;overflow:visible"></svg><span class="lt" id="h0">H<i></i></span><span class="lt" id="h1">I<i></i></span></div>
+ <div class="chip" id="cHI" style="left:400px;top:1110px;color:#45D483">مستقيمة: خلها</div>
+ <div class="ck" id="okF" style="left:840px;top:1080px;color:#45D483">✓</div>
+</div>
+<div id="lab">KERNING <b>MATTERS</b></div>
+<div id="hl"></div>
+<div id="endq">شفت لوقو إنجليزي<br>مفكوك؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+function init(){bgInit('../../nori-brand/tools/bg/bg-gradient-warm.jpg');
+ hlInit([
+  {a:w(0),b:w(6)-.05,lines:[[['LAVA…',w(0),'ltr']],[['تنقرا',w(1)],['جنها',w(2)],['كلمتين،',w(3),'r'],['مو',w(4)],['وحدة',w(5)]]]},
+  {a:w(6),b:w(13)-.05,lines:[[['البرنامج',w(6)],['يحط',w(7)],['مسافة',w(8)],['وحدة',w(9)]],[['بين',w(10)],['كل',w(11)],['حرفين',w(12)]]]},
+  {a:w(13),b:w(18)-.05,lines:[[['بس',w(13)],['الأشكال',w(14)]],[['مو',w(15),'r'],['نفس',w(16),'r'],['الشي',w(17),'r']]]},
+  {a:w(18),b:w(26)-.05,lines:[[['حروف',w(18)],['مثل',w(19)],['A',w(20),'ltr'],['و',w(21)],['V',w(21),'ltr'],['و',w(22)],['T',w(22),'ltr']],[['تخلي',w(23)],['فراغ',w(24),'r'],['كبير',w(25),'r']]]},
+  {a:w(26),b:w(29)-.05,lines:[[['فقرّبها',w(26),'gr'],['من',w(27),'gr'],['بعض',w(28),'gr']]]},
+  {a:w(29),b:w(37)-.05,lines:[[['وحروف',w(29)],['مستقيمة',w(30)],['مثل',w(31)],['H',w(32),'ltr'],['و',w(33)],['I',w(33),'ltr']],[['خلها',w(34),'gr'],['على',w(35),'gr'],['راحتها',w(36),'gr']]]},
+  {a:w(37),b:w(42)-.05,lines:[[['الاختبار:',w(37),'m'],['اقلب',w(38)],['الكلمة',w(39)]],[['على',w(40)],['راسها',w(41)]]]},
+  {a:w(42),b:w(46)-.1,lines:[[['إذا',w(42)],['الفراغات',w(43)],['متساوية،',w(44)]],[['ضبطت',w(45),'gr']]]},
+ ]);
+}
+function poly(pts,fill){return `<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}"/>`;}
+function frame(t){bgFrame(t,DUR);hlFrame(t);
+ const B=w(6)-.05,C=w(18)-.05,D=w(29)-.05,F=w(37)-.05,E=w(46)-.1;
+ const cs=K(t,[[0,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[F,1.03],[F+.01,1],[E,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // LAVA spacing: loose (+) → kerned (−)
+ const kn=eo(P(t,w(26)-.05,.7));
+ const g=[lerp(34,-22,kn),lerp(34,-40,kn),lerp(34,-40,kn)];
+ for(let i=1;i<4;i++)$('l'+i).style.marginLeft=g[i-1]+'px';
+ const show1=t<D-.1||t>=F-.1;
+ let o1;if(t<D)o1=inout(t,w(0)-.15,D-.2,{dy:80,s0:.85});else o1=inout(t,F-.05,E-.1,{dy:80,s0:.85});
+ if(!show1)o1={o:0};
+ const flip=K(t,[[w(38)-.05,0],[w(38)+.7,180]],ee)[0];o1.r=t>=F?flip:0;
+ // during A V T tiles the word goes up a bit and smaller
+ const up=eo(P(t,w(19)-.1,.5))*(1-eo(P(t,w(26)-.2,.4)));o1.y=(o1.y||0)-60*up;o1.s=(o1.s||1)*lerp(1,.8,up);
+ S('w1',o1);
+ // boxes
+ const bx=(t>=w(8)-.1&&t<C)?eo(P(t,w(8)-.1,.4))*(1-eo(P(t,C-.3,.25))):0;
+ document.querySelectorAll('#w1 .lt i').forEach(e=>e.style.opacity=bx);
+ S('eq',t>=B&&t<w(13)?inout(t,w(9)-.05,w(13)-.15,{dy:30,s0:.6}):{o:0});
+ // white-space shapes between letters (drawn from the letters' real positions)
+ const L=[0,1,2,3].map(i=>{const e=$('l'+i);return {l:e.offsetLeft,w:e.offsetWidth}});
+ const top=34,bot=215;const cx=a=>a.l+a.w/2;const ins=3;
+ const Lst=L[0].l+14+44,Lr=L[0].l+L[0].w-6,foot=bot-36;
+ const A1l=L[1].l+ins,A1r=L[1].l+L[1].w-ins,V_l=L[2].l+ins,V_r=L[2].l+L[2].w-ins,A2l=L[3].l+ins;
+ let sh='';
+ const shA=((t>=w(14)-.1&&t<D-.2)||(t>=w(42)-.1&&t<E-.1))?(t<D?eo(P(t,w(14)-.1,.45))*(1-eo(P(t,D-.45,.25))):eo(P(t,w(42)-.1,.45))):0;
+ if(shA>0){const col=kn>.5?`rgba(69,212,131,${.38*shA})`:`rgba(255,90,82,${.42*shA})`;
+  sh+=poly([[Lst,top],[cx(L[1]),top],[A1l,bot],[Lr,bot],[Lr,foot],[Lst,foot]],col);
+  sh+=poly([[cx(L[1]),top],[V_l,top],[cx(L[2]),bot],[A1r,bot]],col);
+  sh+=poly([[V_r,top],[cx(L[3]),top],[A2l,bot],[cx(L[2]),bot]],col);}
+ $('sh').innerHTML=sh;
+ // brackets under LA | VA ("two words")
+ const brS=t<B?inout(t,w(3)-.1,B-.15,{dy:20,s0:.8}):{o:0};
+ const b1=$('br1'),b2=$('br2');b1.style.left=(L[0].l+10)+'px';b1.style.width=(L[1].l+L[1].w-L[0].l-20)+'px';b1.style.top=(720+bot+40)+'px';
+ b2.style.left=(L[2].l+10)+'px';b2.style.width=(L[3].l+L[3].w-L[2].l-20)+'px';b2.style.top=(720+bot+40)+'px';S('br1',brS);S('br2',brS);
+ // A V T tiles
+ const ti=t>=C&&t<w(26);[['tA',20],['tV',21],['tT',22]].forEach(([id,i])=>S(id,ti?inout(t,w(i)-.1,w(26)-.15,{dy:70,s0:.6}):{o:0}));
+ // H I (straight letters keep their space)
+ const hi=t>=D-.1&&t<F;S('w2',hi?inout(t,D+.05,F-.15,{dy:80,s0:.85}):{o:0});
+ $('h1').style.marginLeft='34px';
+ const hb=hi?eo(P(t,w(32)-.1,.4)):0;document.querySelectorAll('#w2 .lt i').forEach(e=>e.style.opacity=hb);
+ {const H0=$('h0'),H1=$('h1');const x1=H0.offsetLeft+H0.offsetWidth-18,x2=H1.offsetLeft+18;const hs=hi?eo(P(t,w(34)-.1,.4)):0;$('sh2').innerHTML=hs>0?`<rect x="${x1}" y="34" width="${x2-x1}" height="181" fill="rgba(69,212,131,${.38*hs})"/>`:'';}
+ S('cHI',hi?inout(t,w(34)-.05,F-.15,{dy:30,s0:.6}):{o:0});
+ S('okF',t>=F&&t<E?inout(t,w(45)-.05,E-.1,{dy:0,s0:2,d:.35}):{o:0});
+ endFrame(t,E,w(50)-.05);$('endq').style.top='640px';$('endbtn').style.top='1180px';
+ S('lab',{o:t<E?1:1-eo(P(t,E,.3))});
+}
+</script></body></html>
