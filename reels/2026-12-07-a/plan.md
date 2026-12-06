@@ -3,7 +3,8 @@
 > **Scorer: 77 / 100** · hook 21/25 · watch time 19/25 · sends 13/20 · saves 15/15 · call to action 9/10 · strong save value (exact mm numbers); the ن gives each line a visible reaction.
 > nori-dash (scoring/rubric.md) not reachable from this run: same categories as earlier plans. Re-check with the real rubric.
 
-**Style:** the living «ن» mascot (characters/nun): big in the centre, content above it, talks with its body only (no mouth), eyes/pose react to each line, premium smoked-glass + gold filament. Phone footage of a printed flyer (no face) only at the start and the end.
+**Style:** 3-Dec method (NORI 6 Dec: every reel from today, because the 3-Dec reels got the most views and interaction): NORI's voice + full animation, no phone footage, no face. The «ن» (characters/nun) at **thumb size**, reacting to each line with its body only. Black background #0C0C0E with noise + **one** texture only (tools/bg). Gold #E6B84C on one element only, green = right, red = wrong, IBM Plex Sans Arabic bold, caption box above the Instagram buttons, light SFX. Ends on the question + «اكتبها بالتعليقات» button. On-screen text follows what he actually says in the recording.
+**Changed 6 Dec (NORI):** was the living «ن» mascot (characters/nun): big in the centre, content above it, talks with its body only (no mouth), eyes/pose react to each line, premium smoked-g… Every «footage» shot below is now drawn as animation (same content); no phone filming needed, only his voice.
 **New idea:** print bleed and safe zone. Different from «ليش المطبوع طلع باهت؟» (RGB/CMYK colour, 16 Nov).
 
 ## Hook (0–1 s)
@@ -24,7 +25,7 @@ On-screen text follows what he actually says in the recording, even off-script.
 ## Storyboard
 | Shot | Time | On screen | Notes |
 |---|---|---|---|
-| 1 | 0–2.5 | footage: the flyer, number cut at the edge (red ring) | ن holds its head (تنصدم) |
+| 1 | 0–2.5 | animation: the flyer, number cut at the edge (red ring) | ن holds its head (تنصدم) |
 | 2 | 2.5–6.5 | a blade line wobbles left/right over the flyer edge | ن ducks each time the blade moves |
 | 3 | 6.5–10.5 | the background grows past the edge, red band labelled «3mm» | ن stretches its arms wide |
 | 4 | 10.5–14.5 | a dashed safe line 5 mm inside, the number slides in | ن nods (تمام) |
