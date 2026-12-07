@@ -9,3 +9,4 @@
 - Headline lines were glued together: line-height 1.28 → 1.48, 62 px, block starts at y=276 (also the new tools/reel-kit/kit.css default).
 - On-screen words re-checked word by word against his voice (second ASR pass): removed words he never said.
 - 12-11-b: «وحط» → «حط».
+- v3 (8 Dec, NORI): «حبر» poked out under the sign; now drawn on a canvas by its real ink box: exact centre of the sign (540, 951) with room on every side.

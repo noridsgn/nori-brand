@@ -10,3 +10,4 @@
 - Headline lines were glued together: line-height 1.28 → 1.48, 62 px, block starts at y=276 (also the new tools/reel-kit/kit.css default).
 - On-screen words re-checked word by word against his voice (second ASR pass): removed words he never said.
 - 12-10-b: «ولو» → «لو», «صدّره» → «صدّرها», «فالخلاصة» → «في الخلاصة» (his words); PNG/JPG tiles moved 30 px down to keep the headline space; cover title line space 1.15 → 1.4.
+- v3 (8 Dec, NORI): he said «لا، وفوق هذا يضغطها بعد» (not «لو»); «فالخلاصة» restored (v2 had changed it to «في الخلاصة» by mistake).

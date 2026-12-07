@@ -20,7 +20,7 @@
 #ringP{position:absolute;left:390px;top:1208px;width:300px;height:64px;border:5px solid #FF5A52;border-radius:40px;opacity:0}
 /* shop */
 #shop{left:220px;top:690px;width:640px;height:700px;border-radius:26px;overflow:hidden;background:url(assets/hibr-shop.jpg) -92px -100px/806px 1080px no-repeat;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08)}
-#sign{position:absolute;left:37px;top:185px;width:566px;height:152px;display:flex;align-items:center;justify-content:center;font:700 150px Rasm;color:#1E1A17;direction:rtl;line-height:1}
+#sign{position:absolute;left:37px;top:185px;width:566px;height:152px}
 #stamp{position:absolute;left:50%;top:261px;margin-left:-215px;width:430px;height:110px;border:7px solid #FF5A52;border-radius:16px;color:#FF5A52;font:700 42px Inter;letter-spacing:3px;white-space:nowrap;display:flex;align-items:center;justify-content:center;background:rgba(12,12,14,.55);direction:ltr}
 #tPers{position:absolute;left:0;top:0;height:60px;padding:0 24px;border-radius:999px;background:rgba(22,22,26,.95);border:2px solid #8D8D93;color:#C9C9CF;font:700 28px Inter;display:flex;align-items:center;direction:ltr;white-space:nowrap}
 /* licence */
@@ -55,7 +55,7 @@
   <div class="sp">حبر الكلام</div>
   <div id="free">↓ Download Free</div><div id="pers">Personal use only</div></div>
  <div id="ringP"></div>
- <div class="a" id="shop"><div id="sign">حبر</div><div id="stamp">COMMERCIAL ✕</div></div>
+ <div class="a" id="shop"><canvas id="sign" width="566" height="152"></canvas><div id="stamp">COMMERCIAL ✕</div></div>
  <div class="a" id="tPersW"><div id="tPers">Personal ✓</div></div>
  <div class="chip" id="cCost" style="left:0;top:1340px;color:#FF5A52">يكلّف العميل بعدين</div>
  <div class="win a" id="lic"><div class="bar"><i></i><i></i><i></i><b>Rasm Script · License</b></div>
@@ -95,7 +95,14 @@ function init(){bgInit('../../nori-brand/tools/bg/bg-metal.jpg');
  // «Personal» tag attached to the shop card's top edge, centred
  const p=$('tPers');$('tPersW').style.left=(540-p.offsetWidth/2)+'px';$('tPersW').style.top='655px';
 }
-function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
+// «حبر» drawn by its real ink box: exact centre of the sign, never past its edges (NORI 8 Dec)
+let signDone=false;
+function drawSign(){if(signDone||!document.fonts.check('700 100px Rasm'))return;const c=$('sign').getContext('2d');c.clearRect(0,0,566,152);
+ let fs=120,m;for(;fs>40;fs-=2){c.font=`700 ${fs}px Rasm`;m=c.measureText('حبر');const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,wd=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;if(h<=152*0.72&&wd<=566*0.5)break;}
+ c.direction='rtl';c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#1E1A17';
+ const wd=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,x=283-wd/2+m.actualBoundingBoxLeft,y=76+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+ c.fillText('حبر',x,y);signDone=true;}
+function frame(t){t_=t;drawSign();bgFrame(t,DUR);hlFrame(t);
  const A=w(7)-.05,B=w(20)-.05,C=w(29)-.05,D=w(40)-.05,E=w(53)-.05,F=w(78)-.1;
  const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[E,1.025],[E+.01,1],[F,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
  // scene 1: download page, red ring on the tiny line
