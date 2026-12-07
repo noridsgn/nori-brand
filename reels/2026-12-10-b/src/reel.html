@@ -1,6 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
+/* 7 Dec fix (NORI): headline lines were glued together; more line space, a touch smaller, block starts higher */
+#lab{top:220px}#hl{top:276px}.hll{font-size:62px;line-height:1.48}
+
 /* «إنستغرام خرّب جودة تصميمك» · fictional stationery shop «نقطة» (photo: NORI's Gemini image) */
 .post{position:absolute;overflow:hidden;border-radius:18px;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08)}
 .post img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
@@ -23,7 +26,7 @@
 /* PNG vs JPG */
 .tile{position:absolute;left:156px;width:768px;height:160px;border-radius:20px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.08)}
 .tile img{width:100%;height:100%;display:block}
-#tPng{top:760px}#tJpg{top:1090px}
+#tPng{top:790px}#tJpg{top:1120px}
 .fmt{position:absolute;right:156px;height:62px;padding:0 26px;border-radius:999px;font:700 32px Inter;display:flex;align-items:center;direction:ltr;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 #pPng{top:680px;background:linear-gradient(180deg,#F1C964,#D9A73A);color:#141414}
 #pJpg{top:1010px;background:rgba(22,22,26,.95);border:2px solid #FF5A52;color:#FF5A52}
@@ -103,20 +106,20 @@ function centerX(id){const e=$(id);e.style.left=(540-e.offsetWidth/2)+'px';}
 function init(){bgInit('../../nori-brand/tools/bg/bg-grain-gold.jpg');
  hlInit([
   {a:w(0),b:w(6)-.05,lines:[[['رفعت',w(0)],['التصميم…',w(1)]],[['والكلام',w(2)],['كله',w(3)],['طلع',w(4)],['مغبّش',w(5),'r']]]},
-  {a:w(6),b:w(18)-.05,lines:[[['إنستغرام',w(6)],['يصغّر',w(7),'r'],['أي',w(8)],['صورة',w(9)]],[['أعرض',w(10)],['من',w(11)],['1080',w(12),'ltr']],[['ولو',w(13),'m'],['فوق',w(14)],['هذا',w(15)],['يضغطها',w(16),'r'],['بعد',w(17)]]]},
+  {a:w(6),b:w(18)-.05,lines:[[['إنستغرام',w(6)],['يصغّر',w(7),'r'],['أي',w(8)],['صورة',w(9)]],[['أعرض',w(10)],['من',w(11)],['1080',w(12),'ltr']],[['لو',w(13),'m'],['فوق',w(14)],['هذا',w(15)],['يضغطها',w(16),'r'],['بعد',w(17)]]]},
   {a:w(18),b:w(28)-.05,lines:[[['أول',w(18),'m'],['شي:',w(19),'m'],['صدّر',w(20)],['بالمقاس',w(21)]],[['اللي',w(22)],['يبيه:',w(23)]],[['1080',w(24),'gr ltr'],['في',w(25)],['1440',w(26),'gr ltr'],['للبوست',w(27)]]]},
   {a:w(28),b:w(33)-.05,lines:[[['طبعاً',w(28),'m'],['هذا',w(29)],['في',w(30)],['آخر',w(31)],['تحديث',w(32)]]]},
-  {a:w(33),b:w(48)-.05,lines:[[['ثاني',w(33),'m'],['شي:',w(34),'m'],['التصميم',w(35)],['اللي',w(36)],['فيه',w(37)]],[['كلام',w(38)],['وايد،',w(39)],['صدّره',w(40)]],[['PNG',w(41),'gr ltr'],['مو',w(42)],['JPG',w(43),'r ltr']],[['عشان',w(44),'m'],['الحروف',w(45)],['تطلع',w(46)],['حادة',w(47),'gr']]]},
+  {a:w(33),b:w(48)-.05,lines:[[['ثاني',w(33),'m'],['شي:',w(34),'m'],['التصميم',w(35)],['اللي',w(36)],['فيه',w(37)]],[['كلام',w(38)],['وايد،',w(39)],['صدّرها',w(40)]],[['PNG',w(41),'gr ltr'],['مو',w(42)],['JPG',w(43),'r ltr']],[['عشان',w(44),'m'],['الحروف',w(45)],['تطلع',w(46)],['حادة',w(47),'gr']]]},
   {a:w(48),b:w(52)-.05,lines:[[['والثالث:',w(48),'m'],['خل',w(49)],['الألوان',w(50)],['sRGB',w(51),'gr ltr']]]},
   {a:w(52),b:w(65)-.05,lines:[[['ملف',w(52)],['CMYK',w(53),'r ltr'],['الألوان',w(54)],['تطلع',w(55)]],[['فيه',w(56)],['غلط',w(57),'r'],['بالتلفون',w(58)]],[['وقلنا',w(59),'m'],['عن',w(60),'m'],['قبل:',w(61),'m'],['إهو',w(62)],['للطباعة',w(64)]]]},
-  {a:w(65),b:w(77)-.05,lines:[[['فالخلاصة:',w(65),'m'],['كلام',w(67)],['وايد',w(68)],['PNG',w(69),'gr ltr']],[['ما',w(70)],['فيه',w(71)],['كلام',w(72)],['وايد',w(73)]],[['وفيه',w(74)],['أشكال',w(75)],['JPG',w(76),'gr ltr']]]},
+  {a:w(65),b:w(77)-.05,lines:[[['في',w(65),'m'],['الخلاصة:',w(66),'m'],['كلام',w(67)],['وايد',w(68)],['PNG',w(69),'gr ltr']],[['ما',w(70)],['فيه',w(71)],['كلام',w(72)],['وايد',w(73)]],[['وفيه',w(74)],['أشكال',w(75)],['JPG',w(76),'gr ltr']]]},
   {a:w(77),b:w(83)-.1,lines:[[['بس',w(77),'m'],['لا',w(78)],['تنسى',w(79)]],[['دايماً',w(80)],['يكون',w(81)],['sRGB',w(82),'gr ltr']]]},
  ]);
  ['cBlur','cSq','cUpd'].forEach(centerX);
  $('pPng').style.right='';$('pJpg').style.right='';
  // format pills attached to each tile's top-right corner, check marks to the top-left corner (same 14px gap)
  $('pPng').style.left=(924-$('pPng').offsetWidth)+'px';$('pJpg').style.left=(924-$('pJpg').offsetWidth)+'px';
- $('pPng').style.top='684px';$('pJpg').style.top='1014px';$('mkPng').style.top='684px';$('mkJpg').style.top='1014px';
+ $('pPng').style.top='714px';$('pJpg').style.top='1044px';$('mkPng').style.top='714px';$('mkJpg').style.top='1044px';
  // mini labels centred on their mini post, 18px above it
  [['lS',584],['lC',256]].forEach(([id,x])=>{const e=$(id);e.style.left=(x+120-e.offsetWidth/2)+'px';e.style.top='988px';});
 }

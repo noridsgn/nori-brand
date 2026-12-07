@@ -130,6 +130,8 @@ Caption: hook line, «اسحب…», question for comments, DM line, one English
 
 - Kinetic Arabic typography / motion, same identity rules.
 - Prepare everything: script, voice-over text, storyboard, timings. NORI records the voice-over and sends it; then edit and finish.
+- **Headline lines in reels must breathe** (NORI 7 Dec: glued lines are a design mistake and tire the eye): line-height ≈ 1.48 at 62 px (tools/reel-kit/kit.css default now). Check the space between lines on every 3–4 line headline.
+- **When a reel shows «the right way», the example itself must be right** (NORI 7 Dec: the headline moved into the safe area but sat off the circle; it must sit in the exact centre of its shape).
 - **The «ن» in reels sits centred (x≈540, y≈1565) between the content and the account name, never in the Instagram buttons zone on the right** (NORI 7 Dec: earlier reels used H=(930,…) and it sat on the buttons).
 - **Sound effects: use `sfx/` (Saoud SFX Pack + Ihsan Free SFX Pack, all CC0; Ihsan files start with `ihsan_`).** Pick from `sfx/README.md` (ready picks per moment + full index). SFX sit 12–18 dB under the voice-over; only on key moves, not every animation.
 

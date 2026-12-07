@@ -2,7 +2,7 @@ import sys,numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 D='/home/claude/work/covers/'
-R=['c1','c2','c3']
+R=__import__('sys').argv[1:] or ['c1','c2','c3']
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome");pg=b.new_page(viewport={"width":1080,"height":1920})
     for r in R:

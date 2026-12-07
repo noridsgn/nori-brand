@@ -1,6 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
+/* 7 Dec fix (NORI): headline lines were glued together; more line space, a touch smaller, block starts higher */
+#lab{top:220px}#hl{top:276px}.hll{font-size:62px;line-height:1.48}
+
 /* «الخط مو ببلاش» · fictional print shop «حبر» (shop photo: NORI's Gemini image), fictional font «Rasm Script» */
 @font-face{font-family:Rasm;src:url(../../nori-brand/fonts/aref-ruqaa-arabic-700-normal.woff);font-weight:700}
 .win{position:absolute;border-radius:30px;background:linear-gradient(180deg,#1E1E23,#16161A);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.1);font-family:Inter;overflow:hidden}
@@ -85,7 +88,7 @@ function init(){bgInit('../../nori-brand/tools/bg/bg-metal.jpg');
   {a:w(20),b:w(29)-.05,lines:[[['وايد',w(20)],['خطوط',w(21)],['مجانية',w(22)]],[['بس',w(23),'m'],['للاستعمال',w(24)],['الشخصي',w(25)]],[['مو',w(26),'r'],['لشغل',w(27),'r'],['تجاري',w(28),'r']]]},
   {a:w(29),b:w(40)-.05,lines:[[['أول',w(29),'m'],['شي:',w(30),'m'],['قبل',w(31)],['لا',w(31)],['تستخدم',w(32)],['أي',w(33)],['خط',w(34)]],[['اقرا',w(35)],['الرخصة:',w(36)]],[['Personal',w(37),'ltr'],['ولا',w(38),'m'],['Commercial',w(39),'ltr']]]},
   {a:w(40),b:w(53)-.05,lines:[[['ثاني',w(40),'m'],['شي:',w(41),'m'],['خطوط',w(42)],['Google Fonts',w(43),'ltr']],[['أغلبها',w(45)],['رخصة',w(46)],['مفتوحة',w(47),'gr']],[['تقدر',w(48)],['تستعملها',w(49)],['بشغل',w(50)],['العملاء،',w(51)]],[['فاستانس',w(52),'gr']]]},
-  {a:w(53),b:w(67)-.05,lines:[[['ثالث',w(53),'m'],['شي:',w(54),'m'],['إذا',w(55)],['الخط',w(56)],['مدفوع',w(57),'r']],[['قول',w(58)],['للعميل',w(59)],['من',w(60)],['البداية',w(61)]],[['وحط',w(62)],['سعر',w(63)],['الرخصة',w(64)],['بعرض',w(65)],['السعر',w(66)]]]},
+  {a:w(53),b:w(67)-.05,lines:[[['ثالث',w(53),'m'],['شي:',w(54),'m'],['إذا',w(55)],['الخط',w(56)],['مدفوع',w(57),'r']],[['قول',w(58)],['للعميل',w(59)],['من',w(60)],['البداية',w(61)]],[['حط',w(62)],['سعر',w(63)],['الرخصة',w(64)],['بعرض',w(65)],['السعر',w(66)]]]},
   {a:w(67),b:w(78)-.1,lines:[[['يعني',w(67),'m'],['وضّح',w(68)],['الأمور',w(69)],['من',w(70)],['البداية',w(71),'gr']],[['عشان',w(72),'m'],['بعدين',w(73)],['لا',w(74)],['تصير',w(75)]],[['مشكلة',w(76),'r'],['كبيرة',w(77),'r']]]},
  ]);
  const e=$('cCost');e.style.left=(540-e.offsetWidth/2)+'px';

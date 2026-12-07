@@ -1,9 +1,12 @@
 <!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
+/* 7 Dec fix (NORI): headline lines were glued together; more line space, a touch smaller, block starts higher */
+#lab{top:220px}#hl{top:276px}.hll{font-size:62px;line-height:1.48}
+
 /* «كلامك تحت الأزرار» · a reel on a phone, Instagram overlay drawn (no logos) */
-#ph{left:325px;top:650px;width:430px;height:766px;border-radius:58px;background:#050506;box-shadow:0 50px 110px rgba(0,0,0,.75),0 0 0 3px #2C2C33,inset 0 0 0 2px #3A3A42}
-#scr{position:absolute;left:12px;top:12px;width:406px;height:742px;border-radius:46px;overflow:hidden;background:linear-gradient(170deg,#2C3E64 0%,#1C2742 55%,#141A2C 100%)}
+#ph{left:325px;top:676px;width:430px;height:740px;border-radius:58px;background:#050506;box-shadow:0 50px 110px rgba(0,0,0,.75),0 0 0 3px #2C2C33,inset 0 0 0 2px #3A3A42}
+#scr{position:absolute;left:12px;top:12px;width:406px;height:716px;border-radius:46px;overflow:hidden;background:linear-gradient(170deg,#2C3E64 0%,#1C2742 55%,#141A2C 100%)}
 #scr .deco{position:absolute;left:60px;top:150px;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E8B98A,#C0703F 60%,#7A3A1C);opacity:.85}
 #scr .deco2{position:absolute;left:150px;top:90px;width:150px;height:150px;border-radius:50%;background:#F2E6D0;opacity:.18}
 #rtxt{position:absolute;width:238px;text-align:center;direction:rtl;font-weight:700;font-size:33px;line-height:1.2;color:#FFF;text-shadow:0 4px 16px rgba(0,0,0,.5)}
@@ -63,18 +66,18 @@
 const w=i=>W[i];let t_=0;
 const sh=(id,on,a,b,q={})=>S(id,on?inout(t_,a,b,q):{o:0});
 // screen coords → stage: screen origin = (325+12, 650+12)
-const SX=337,SY=662;
+const SX=337,SY=688;
 function init(){bgInit('../../nori-brand/tools/bg/bg-prism.jpg');
  hlInit([
   {a:w(0),b:w(11)-.05,lines:[[['تعال…',w(0),'m'],['تعرف',w(1)],['ليش',w(2)],['محد',w(3)],['قرا',w(4)]],[['كلامك',w(5)],['بالريل',w(6)],['كلّش؟',w(7)]],[['لأنه',w(8),'m'],['تحت',w(9),'r'],['الأزرار',w(10),'r']]]},
   {a:w(11),b:w(18)-.05,lines:[[['تحت،',w(11)],['اسمك',w(12)],['والكابشن',w(13)]],[['ياكلون',w(14),'r'],['تقريباً',w(15)],['خمس',w(16),'r'],['الشاشة',w(17),'r']]]},
-  {a:w(18),b:w(29)-.05,lines:[[['وعلى',w(18),'m'],['الجنب',w(19)],['الأزرار',w(20),'r']],[['وبالإنستقرام',w(21)],['العربي',w(22)],['تنقلب',w(23),'r']],[['للجهة',w(24)],['الثانية،',w(25)],['فاحسب',w(26)]],[['حساب',w(27)],['الجهتين',w(28),'r']]]},
+  {a:w(18),b:w(29)-.05,lines:[[['وعلى',w(18),'m'],['الجنب',w(19)],['الأزرار',w(20),'r']],[['بالإنستقرام',w(21)],['العربي',w(22)],['تنقلب',w(23),'r']],[['للجهة',w(24)],['الثانية،',w(25)],['فاحسب',w(26)]],[['حساب',w(27)],['الجهتين',w(28),'r']]]},
   {a:w(29),b:w(37)-.05,lines:[[['الحل:',w(29),'m'],['خل',w(30)],['كلامك',w(31)],['بالنص',w(32),'g']],[['بعيد',w(33)],['عن',w(34)],['تحت',w(35)],['والجنبين',w(36)]]]},
   {a:w(37),b:w(46)-.1,lines:[[['وقبل',w(37),'m'],['لا',w(38),'m'],['تنشره،',w(39)]],[['شوف',w(40)],['النتيجة',w(41)],['النهائية',w(42)]],[['بالتلفون،',w(43),'gr'],['مو',w(44)],['بالكمبيوتر',w(45),'r']]]},
  ]);
  // labels: right edge 24px left of the phone (x=301), each on its zone's centre line
  const put=(id,yc)=>{const e=$(id);e.style.left=(301-e.offsetWidth)+'px';e.style.top=(yc-e.offsetHeight/2)+'px';};
- put('lName',SY+742-148+26);put('lCap',SY+742-148+86);
+ put('lName',SY+716-148+26);put('lCap',SY+716-148+86);
  $('mkPh').style.left=(540-33)+'px';$('mkPh').style.top='1100px';
 }
 function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
@@ -91,7 +94,7 @@ function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
  document.querySelectorAll('#foot .cap,#foot .cap2,#foot .au').forEach(e=>{e.style.left=fl>.5?'':'22px';e.style.right=fl>.5?'22px':'';});
  // reel headline: starts low on the right (under the buttons/caption), moves to the safe middle on «كلامك بالنص»
  const mv=K(t,[[w(31)-.1,0],[w(32)+.35,1]])[0];
- $('rtxt').style.left=lerp(140,84,mv)+'px';$('rtxt').style.top=lerp(566,320,mv)+'px';
+ const rt=$('rtxt');const cy=295-rt.offsetHeight/2;rt.style.left=lerp(140,205-119,mv)+'px';rt.style.top=lerp(540,cy,mv)+'px';
  // red zones
  const zon=(id,ranges)=>{let o=0;ranges.forEach(([a,b])=>{if(t>=a-.01&&t<b)o=Math.max(o,eo(P(t,a,.3))*(1-eo(P(t,b-.3,.3))));});$(id).style.opacity=o;};
  zon('zB',[[w(9)-.05,w(29)+.2]]);
@@ -104,7 +107,7 @@ function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
  // scene 5: monitor ✕, phone ✓
  sh('mon',t>=D&&t<F,w(44)-.15,F-.15,{dy:80,s0:.85});
  S('mkMon',t>=D&&t<F?inout(t,w(45),F-.15,{dy:0,s0:.3}):{o:0});$('mkMon').style.left=(90+170-33)+'px';$('mkMon').style.top='786px';
- S('mkPh',t>=D&&t<F?inout(t,w(43),F-.15,{dy:0,s0:.3,ox:0}):{o:0});$('mkPh').style.left=(540+110-33)+'px';$('mkPh').style.top='618px';
+ S('mkPh',t>=D&&t<F?inout(t,w(43),F-.15,{dy:0,s0:.3,ox:0}):{o:0});$('mkPh').style.left=(540+110-33)+'px';$('mkPh').style.top='662px';
  // end card
  endFrame(t,F,w(58)-.05);$('endq').style.top='620px';$('endbtn').style.top='1180px';
  S('lab',{o:t<F?1:1-eo(P(t,F,.3))});

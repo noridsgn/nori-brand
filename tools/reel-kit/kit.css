@@ -16,11 +16,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 #noise{position:absolute;inset:0;z-index:95;pointer-events:none;opacity:.075;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:10;transform-origin:540px 900px}
 .a{position:absolute}
-#lab{position:absolute;top:236px;left:0;width:1080px;text-align:center;font:600 22px Inter;letter-spacing:10px;color:rgba(242,240,235,.42);z-index:20;direction:ltr}
+#lab{position:absolute;top:220px;left:0;width:1080px;text-align:center;font:600 22px Inter;letter-spacing:10px;color:rgba(242,240,235,.42);z-index:20;direction:ltr}
 #lab b{color:var(--gold);font-weight:600}
-#hl{position:absolute;left:0;top:300px;width:1080px;z-index:20}
+#hl{position:absolute;left:0;top:276px;width:1080px;z-index:20}
 .hlb{position:absolute;left:90px;width:900px;top:0;text-align:center;direction:rtl}
-.hll{font-weight:700;font-size:64px;line-height:1.28;white-space:nowrap}
+.hll{font-weight:700;font-size:62px;line-height:1.48;white-space:nowrap}
 .hll span{display:inline-block}
 .hll .g{color:var(--gold)}.hll .r{color:var(--bad)}.hll .gr{color:var(--ok)}.hll .m{color:#A3A3AA}
 .ltr{direction:ltr;unicode-bidi:isolate;font-family:Inter}

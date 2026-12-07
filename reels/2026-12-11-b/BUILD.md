@@ -4,3 +4,8 @@
 - Scenes: download page of the fictional font «Rasm Script» (big green «Download Free», red ring on «Personal use only») → the «حبر» shop sign in that font (NORI's Gemini photo, sign centred on x=540 by the crop) → «Personal ✓» tag + «COMMERCIAL ✕» stamp → licence window Personal ✓ / Commercial ✕ → Google Fonts card + «Open Font License» (gold) + «✓ شغل العملاء» → quote «عرض سعر · حبر», «رخصة الخط · مدفوعة» line slides in → «✓ واضح من البداية» stamp → question + «اكتبها بالتعليقات». No prices shown.
 - «Rasm Script» is drawn with Aref Ruqaa (fonts/, OFL) only as a stand-in look; the name is fictional.
 - v2 (same day, before showing NORI): the «COMMERCIAL ✕» stamp text wrapped to 2 lines; font 50 → 42 px, nowrap, re-rendered.
+
+## v2 (7 Dec, NORI review)
+- Headline lines were glued together: line-height 1.28 → 1.48, 62 px, block starts at y=276 (also the new tools/reel-kit/kit.css default).
+- On-screen words re-checked word by word against his voice (second ASR pass): removed words he never said.
+- 12-11-b: «وحط» → «حط».

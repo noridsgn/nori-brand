@@ -5,3 +5,8 @@
 - Scenes: «نقطة» post sharp in the design app → blurry on Instagram (red ring) → 4000 px box shrinks to 1080, vise squeeze + compression → Export dialog 1080 × 1440, 3:4 → «آخر تحديث» chip → PNG vs JPG text tiles → Color Profile sRGB ✓ / CMYK ✕ + two mini posts → summary card → send card.
 - Photo: NORI's Gemini image (prompt in `gemini-prompt.md`), post built in `src/assets/post.html`; blurry / compressed / CMYK-dull versions made from it with PIL.
 - Voice: light clean (highpass 80, afftdn, de-ess) then `src/cut.py` (pads 0.16 s before each chunk so soft first letters stay). SFX from sfx/ via tools/reel-kit/mix.py, under the voice; music: NORI adds it.
+
+## v2 (7 Dec, NORI review)
+- Headline lines were glued together: line-height 1.28 → 1.48, 62 px, block starts at y=276 (also the new tools/reel-kit/kit.css default).
+- On-screen words re-checked word by word against his voice (second ASR pass): removed words he never said.
+- 12-10-b: «ولو» → «لو», «صدّره» → «صدّرها», «فالخلاصة» → «في الخلاصة» (his words); PNG/JPG tiles moved 30 px down to keep the headline space; cover title line space 1.15 → 1.4.
