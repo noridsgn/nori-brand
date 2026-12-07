@@ -1,0 +1,195 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* «المطبعة غيّرت الخط» · fictional café «غيمة» · built 8 Dec 2026 (3-Dec method) */
+@font-face{font-family:Ruqaa;src:url(../../nori-brand/fonts/aref-ruqaa-arabic-700-normal.woff);font-weight:700}
+@font-face{font-family:Plain;src:local('DejaVu Sans');font-weight:400}
+/* the café card */
+.gc{position:absolute;width:560px;height:330px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#F7F1E7,#EDE3D3);box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08);direction:rtl}
+.gc .cl{position:absolute;left:44px;top:44px;width:86px;height:50px}
+.gc .t{position:absolute;right:56px;top:66px;font:700 128px/1 Ruqaa;color:#5A3826}
+.gc .t.pl{font:400 104px/1.15 Plain;top:70px;color:#5A3826}
+.gc .s{position:absolute;right:60px;top:218px;font:500 30px Plex;color:#8F7462}
+.gc .ln{position:absolute;right:60px;top:206px;width:120px;height:3px;background:#C9A88A}
+.gc .ig{position:absolute;left:46px;bottom:40px;font:500 22px Inter;color:#9C8676;direction:ltr}
+.paper::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.018) 0 2px,transparent 2px 5px);mix-blend-mode:multiply}
+#ringT{position:absolute;width:330px;height:150px;border:5px solid #FF5A52;border-radius:80px;opacity:0}
+/* windows */
+.dlg{position:absolute;border-radius:30px;background:linear-gradient(180deg,#1E1E23,#16161A);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.1);direction:ltr;font-family:Inter;overflow:hidden}
+.dlg .bar{height:72px;border-bottom:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 28px;gap:12px}
+.dlg .bar i{width:17px;height:17px;border-radius:50%;background:#3A3A42}
+.dlg .bar b{margin-left:16px;font-weight:600;font-size:26px;color:#C9C9CF;white-space:nowrap}
+.pc{top:700px;width:420px;height:470px}
+#pcMe{left:580px}#pcPr{left:80px}
+.who{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:700 34px Plex;color:#F2F0EB;direction:rtl}
+.frow{position:absolute;left:32px;right:32px;height:96px;border-radius:18px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 24px;gap:20px}
+.frow .aa{width:58px;text-align:center;font-size:44px;color:#F2F0EB}
+.frow .nm{font:600 26px Inter;color:#C9C9CF;white-space:nowrap}
+.frow .mk{margin-left:auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 28px Inter;color:#0C0C0E}
+.empty{background:transparent;border:3px dashed #5A5A63}
+/* substitution */
+#pcBig{left:190px;top:690px;width:700px;height:400px}
+#subRow{top:200px}
+#emRow{top:200px}
+/* export */
+#exp{left:170px;top:690px;width:740px;height:470px}
+.opt{position:absolute;left:44px;right:44px;height:92px;border-radius:20px;border:2.5px solid #34343B;background:#0F0F12;display:flex;align-items:center;padding:0 28px;font:700 36px Inter;color:#A9A9B0;gap:18px}
+.opt small{font:600 26px Plex;color:#6E6E76;margin-left:auto;direction:rtl}
+#oPdf{background:linear-gradient(180deg,#F1C964,#D9A73A);border-color:#F1C964;color:#141414}
+#oPdf small{color:#3A2C10}
+.fico{position:absolute;width:150px;height:190px;border-radius:14px;background:linear-gradient(180deg,#2A2A31,#1C1C21);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.fico::before{content:'';position:absolute;right:-2px;top:-2px;width:44px;height:44px;background:linear-gradient(225deg,#0C0C0E 50%,#3A3A42 50%);border-radius:0 14px 0 6px}
+.fico b{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:700 30px Inter;color:#F2F0EB}
+.fname{position:absolute;white-space:nowrap;font:600 24px Inter;color:#A9A9B0;direction:ltr;text-align:center}
+.flyA{position:absolute;width:76px;height:76px;border-radius:18px;background:#1E1E23;border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font:700 40px Ruqaa;color:#F2F0EB}
+/* outlines */
+#olBox{position:absolute;left:190px;top:690px;width:700px;height:300px}
+#olTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 230px/1 Ruqaa;color:#F2F0EB;direction:rtl}
+#olCv{position:absolute;inset:0}
+#selB{position:absolute;border:2px solid #5AA0FF;opacity:0}
+#selB i{position:absolute;width:16px;height:16px;background:#0C0C0E;border:2px solid #5AA0FF}
+/* pdf check */
+#pdfv{left:150px;top:680px;width:780px;height:600px}
+#pdfv .gc{left:110px;top:150px;transform:scale(1)}
+#mag{position:absolute;width:250px;height:250px;border-radius:50%;border:8px solid #E9E9EE;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.2);overflow:hidden;opacity:0}
+#mag::after{content:'';position:absolute;right:-70px;bottom:-30px;width:28px;height:110px;border-radius:14px;background:#E9E9EE;transform:rotate(-45deg)}
+#magH{position:absolute;width:30px;height:120px;border-radius:15px;background:linear-gradient(90deg,#CFCFD6,#9A9AA2);opacity:0;transform-origin:50% 0}
+#okBig{position:absolute;width:86px;height:86px;border-radius:50%;background:#45D483;color:#0C0C0E;font:700 50px Inter;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#endbtn{gap:16px}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <!-- scene 1: screen vs print -->
+ <div class="tag" id="tgS" style="left:0;width:1080px;text-align:center;top:618px">ON SCREEN</div>
+ <div class="gc" id="cS" style="left:260px;top:660px"><svg class="cl" viewBox="0 0 86 50"><path d="M20 46 H68 a16 16 0 0 0 0-32 a22 22 0 0 0-41-4 a17 17 0 0 0-7 36z" fill="#C9A88A"/></svg><div class="t">غيمة</div><div class="ln"></div><div class="s">قهوة مختصة</div><div class="ig">@ghaima.cafe</div></div>
+ <div class="tag" id="tgP" style="left:0;width:1080px;text-align:center;top:1018px">PRINTED</div>
+ <div class="gc paper" id="cP" style="left:260px;top:1060px"><svg class="cl" viewBox="0 0 86 50"><path d="M20 46 H68 a16 16 0 0 0 0-32 a22 22 0 0 0-41-4 a17 17 0 0 0-7 36z" fill="#C9A88A"/></svg><div class="t pl">غيمة</div><div class="ln"></div><div class="s">قهوة مختصة</div><div class="ig">@ghaima.cafe</div></div>
+ <div id="ringT"></div>
+
+ <!-- scene 2: your computer vs the printer's -->
+ <div class="dlg pc" id="pcMe"><div class="bar"><i></i><i></i><i></i><b>Fonts</b></div>
+  <div class="frow" style="top:110px"><span class="aa" style="font-family:Ruqaa">أب</span><span class="nm">Aref Ruqaa</span><span class="mk" id="mkMe" style="background:#45D483">✓</span></div>
+  <div class="frow" style="top:226px;opacity:.45"><span class="aa" style="font-family:Plex;font-size:36px">أب</span><span class="nm">IBM Plex</span></div>
+  <div class="who">جهازك</div></div>
+ <div class="dlg pc" id="pcPr"><div class="bar"><i></i><i></i><i></i><b>Fonts</b></div>
+  <div class="frow empty" style="top:110px"><span class="nm" style="color:#6E6E76">Aref Ruqaa</span><span class="mk" id="mkPr" style="background:#FF5A52">✕</span></div>
+  <div class="frow" style="top:226px;opacity:.45"><span class="aa" style="font-family:Plex;font-size:36px">أب</span><span class="nm">IBM Plex</span></div>
+  <div class="who">جهاز المطبعة</div></div>
+
+ <!-- scene 3: the program puts a plain font in its place -->
+ <div class="dlg" id="pcBig"><div class="bar"><i></i><i></i><i></i><b>Printer · Missing font</b></div>
+  <div class="frow empty" id="emRow" style="left:40px;right:40px;top:110px"><span class="nm" style="color:#6E6E76">Aref Ruqaa ?</span></div>
+  <div class="frow" id="subRow" style="left:40px;right:40px;top:110px;border-color:#FF5A52;background:rgba(255,90,82,.1)"><span class="aa" style="font-family:Plain;font-size:38px">أب</span><span class="nm">Default font</span><span class="mk" style="background:#FF5A52">!</span></div>
+  <div style="position:absolute;left:40px;right:40px;top:236px;height:130px;display:flex;align-items:center;justify-content:center;gap:40px;direction:rtl">
+   <span id="g1" style="font:700 96px/1 Ruqaa;color:#F2F0EB">غيمة</span><span id="g2" style="font:400 84px/1 Plain;color:#FF5A52;position:absolute">غيمة</span></div>
+ </div>
+ <div class="chip" id="cPlain" style="left:0;top:1130px;color:#FF5A52">أي خط عادي</div>
+
+ <!-- scene 4: export PDF for print, fonts go inside -->
+ <div class="dlg" id="exp"><div class="bar"><i></i><i></i><i></i><b>Export</b></div>
+  <div class="opt" id="oPng" style="top:110px">PNG<small>للسوشال</small></div>
+  <div class="opt" id="oJpg" style="top:220px">JPG<small>للسوشال</small></div>
+  <div class="opt" id="oPdf" style="top:330px">PDF · Print<small>للطباعة</small></div>
+ </div>
+ <div class="fico" id="fPdf" style="left:465px;top:760px"><b>PDF</b></div>
+ <div class="flyA" id="fl1">أ</div><div class="flyA" id="fl2">ب</div><div class="flyA" id="fl3">ج</div>
+ <div class="chip" id="cEmb" style="left:0;top:1030px;color:#45D483">✓ الخطوط داخل الملف</div>
+
+ <!-- scene 5: outlines + a second editable copy -->
+ <div id="olBox"><canvas id="olCv" width="700" height="300"></canvas><div id="selB"><i style="left:-9px;top:-9px"></i><i style="right:-9px;top:-9px"></i><i style="left:-9px;bottom:-9px"></i><i style="right:-9px;bottom:-9px"></i></div></div>
+ <div class="tag" id="tgOl" style="left:0;width:1080px;text-align:center;top:1010px;color:#F2F0EB">TEXT → OUTLINES</div>
+ <div class="fico" id="fA" style="left:465px;top:1090px"><b>AI</b></div><div class="fname" id="nA" style="left:0;width:1080px;top:1300px">ghaima_card_print.ai</div>
+ <div class="fico" id="fB" style="left:465px;top:1080px;border-color:#45D483"><b>AI</b></div><div class="fname" id="nB" style="left:0;width:1080px;top:1300px;color:#45D483">ghaima_card_edit.ai</div>
+ <div class="chip" id="cOutl" style="left:0;top:1340px;color:#F2F0EB">للمطبعة</div>
+ <div class="chip" id="cEdit" style="left:0;top:1340px;color:#45D483">تعدّل عليها</div>
+
+ <!-- scene 6: open the PDF and check -->
+ <div class="dlg" id="pdfv"><div class="bar"><i></i><i></i><i></i><b>ghaima_card.pdf</b></div>
+  <div class="gc" id="cV"><svg class="cl" viewBox="0 0 86 50"><path d="M20 46 H68 a16 16 0 0 0 0-32 a22 22 0 0 0-41-4 a17 17 0 0 0-7 36z" fill="#C9A88A"/></svg><div class="t">غيمة</div><div class="ln"></div><div class="s">قهوة مختصة</div><div class="ig">@ghaima.cafe</div></div>
+  <div id="mag"><div id="magIn" style="position:absolute;width:1120px;height:660px;left:0;top:0;transform-origin:0 0"></div></div>
+  <div id="okBig">✓</div>
+ </div>
+ <div class="chip" id="cSame" style="left:0;top:1310px;color:#45D483">نفس الخط</div>
+</div>
+<div id="lab">SEND THE FONT, NOT A HOPE</div>
+<div id="hl"></div>
+<div id="endq" style="font-size:66px">المطبعة خربت عليك<br>خط من قبل؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];let t_=0;
+const sh=(id,on,a,b,q={})=>S(id,on?inout(t_,a,b,q):{o:0});
+function centerX(id){const e=$(id);e.style.left=(540-e.offsetWidth/2)+'px';}
+let PTS=[];
+function outlinePts(){ // anchor points sampled from the real glyph edges of «غيمة»
+ const c=document.createElement('canvas');c.width=700;c.height=300;const g=c.getContext('2d');g.fillStyle='#fff';g.font='700 230px Ruqaa';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillText('غيمة',350,150);
+ const d=g.getImageData(0,0,700,300).data;const ins=(x,y)=>x>=0&&y>=0&&x<700&&y<300&&d[(y*700+x)*4+3]>128;const edge=[];
+ for(let y=2;y<298;y+=3)for(let x=2;x<698;x+=3)if(ins(x,y)&&(!ins(x-3,y)||!ins(x+3,y)||!ins(x,y-3)||!ins(x,y+3)))edge.push([x,y]);
+ const out=[];edge.forEach(p=>{if(out.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>34))out.push(p);});PTS=out;
+ let x0=1e9,y0=1e9,x1=0,y1=0;edge.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);});
+ const s=$('selB');s.style.left=(x0-14)+'px';s.style.top=(y0-14)+'px';s.style.width=(x1-x0+28)+'px';s.style.height=(y1-y0+28)+'px';}
+function init(){bgInit('../../nori-brand/tools/bg/bg-halftone.jpg');
+ hlInit([
+  {a:w(0),b:w(8)-.05,lines:[[['مرة',w(0),'m'],['صممت',w(1)],['بخط',w(2)],['حلو…',w(3)]],[['والمطبعة',w(4)],['طلّعتها',w(5)],['بخط',w(6)],['ثاني',w(7),'r']]]},
+  {a:w(8),b:w(16)-.05,lines:[[['الخط',w(8)],['موجود',w(9),'gr'],['بجهازك',w(10)]],[['بس',w(11),'m'],['بجهاز',w(12)],['المطبعة',w(13)]],[['مو',w(14),'r'],['موجود',w(15),'r']]]},
+  {a:w(16),b:w(26)-.05,lines:[[['هذا',w(16),'m'],['اللي',w(17),'m'],['اكتشفته:',w(18),'m']],[['فالبرنامج',w(19)],['حط',w(21)],['بداله',w(22)]],[['أي',w(23)],['خط',w(24)],['عادي',w(25),'r']]]},
+  {a:w(26),b:w(35)-.05,lines:[[['أول',w(26),'m'],['شي:',w(27),'m'],['صدّر',w(28)],['PDF',w(29),'gr ltr'],['للطباعة',w(30)]],[['والخطوط',w(31)],['تنحفظ',w(32),'gr']],[['داخل',w(33)],['الملف',w(34)]]]},
+  {a:w(35),b:w(49)-.05,lines:[[['ثاني',w(35),'m'],['شي:',w(36),'m'],['إذا',w(37)],['بترسل',w(38)]],[['ملف',w(39)],['مفتوح،',w(40)],['حوّل',w(41)],['الكلام',w(42)]],[['Outline',w(43),'gr ltr'],['وخل',w(44)],['النسخة',w(45)],['الثانية',w(46)]],[['تعدّل',w(47)],['عليها',w(48)]]]},
+  {a:w(49),b:w(60)-.1,lines:[[['والثالث:',w(49),'m'],['افتح',w(50)],['الـ',w(51)],['PDF',w(51),'ltr']],[['قبل',w(52)],['ما',w(53)],['ترسله',w(54)]],[['وشيّك',w(55)],['من',w(56)],['الخط',w(57)],['هو',w(58)],['نفسه',w(59),'gr']]]},
+ ]);
+ ['cPlain','cEmb','cOutl','cEdit','cSame'].forEach(centerX);outlinePts();
+ // magnifier shows the card (inside the pdf window) at 1.9x
+ $('magIn').innerHTML=$('cV').outerHTML.replace('id="cV"','');
+}
+function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
+ const A=w(8)-.05,B=w(16)-.05,C=w(26)-.05,D=w(35)-.05,E=w(49)-.05,F=w(60)-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[E,1.025],[E+.01,1],[F,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // ---- 1: screen card vs printed card
+ const s1=t<A;sh('cS',s1,w(0)-.15,A-.25,{dy:90,s0:.86});sh('tgS',s1,w(0),A-.2,{dy:20,s0:1});
+ sh('tgP',s1&&t>w(4)-.3,w(4),A-.2,{dy:20,s0:1});
+ {const p=eo(P(t,w(4)-.15,.7));const o=s1?inout(t,w(4)-.15,A-.25,{dy:0,s0:1}):{o:0};o.y=-140*(1-p);o.o=s1?cl(p*2)*(1-eo(P(t,A-.25,.3))):0;S('cP',o);
+  $('cP').style.clipPath=`inset(0 0 ${((1-p)*100).toFixed(1)}% 0 round 22px)`;}
+ {const r=$('ringT');r.style.left='469px';r.style.top='1113px';S('ringT',s1&&t>w(7)-.1?inout(t,w(7)-.05,A-.2,{dy:0,s0:1.5,d:.35}):{o:0});}
+ // ---- 2: your computer / printer's computer
+ const s2=t>=A&&t<B;sh('pcMe',s2,A+.05,B-.15,{dx:60,dy:0,s0:.9});sh('pcPr',s2&&t>w(12)-.3,w(12)-.1,B-.15,{dx:-60,dy:0,s0:.9});
+ S('mkMe',{o:eo(P(t,w(9),.25)),s:lerp(.3,1,back(P(t,w(9),.35)))});S('mkPr',{o:eo(P(t,w(14),.25)),s:lerp(.3,1,back(P(t,w(14),.35)))});
+ // ---- 3: plain font drops into the empty slot
+ const s3=t>=B&&t<C;sh('pcBig',s3,B+.05,C-.15,{dy:100,s0:.86});
+ {const p=P(t,w(21)-.05,.5);S('subRow',{o:cl(p*3),y:-120*(1-back(p)),s:1});S('emRow',{o:1-cl(p*2)});
+  const q=eo(P(t,w(24)-.1,.45));$('g1').style.opacity=1-q;$('g1').style.filter=`blur(${(q*10).toFixed(1)}px)`;$('g2').style.opacity=q;$('g2').style.transform=`translateY(${(1-q)*20}px)`;}
+ sh('cPlain',s3&&t>w(25)-.2,w(25)-.05,C-.15,{dy:30,s0:.6});
+ // ---- 4: export PDF, fonts go inside
+ const s4=t>=C&&t<D;const swap=w(31)-.1;sh('exp',s4&&t<swap+.2,C+.05,swap,{dy:100,s0:.86});
+ {const p=eo(P(t,w(29)-.05,.3));const e=$('oPdf');e.style.background=p>0?`linear-gradient(180deg,rgba(241,201,100,${p}),rgba(217,167,58,${p}))`:'#0F0F12';e.style.borderColor=p>.5?'#F1C964':'#34343B';e.style.color=p>.5?'#141414':'#A9A9B0';e.querySelector('small').style.color=p>.5?'#3A2C10':'#6E6E76';e.style.transform=`scale(${1+.05*Math.sin(Math.PI*cl(P(t,w(29)-.05,.4)))})`;}
+ sh('fPdf',s4&&t>swap-.1,swap,D-.15,{dy:60,s0:.7});
+ [['fl1',190,700,0],['fl2',810,720,.14],['fl3',500,1300,.28]].forEach(([id,x,y,dl])=>{const a=w(32)-.25+dl;const p=ee(P(t,a,.7));const on=s4&&t>a-.05&&p<1;
+  S(id,{o:on?cl(P(t,a,.15)*3)*(1-cl((p-.8)*5)):0,x:lerp(x,502,p),y:lerp(y,817,p),s:lerp(1,.4,p),r:lerp(dl*80-10,0,p)});});
+ sh('cEmb',s4&&t>w(34)-.2,w(34)-.1,D-.15,{dy:30,s0:.6});
+ {const k=Math.sin(Math.PI*cl(P(t,w(33)+.2,.4)));if(s4)$('fPdf').style.boxShadow=`0 30px 60px rgba(0,0,0,.6),0 0 0 ${(k*14).toFixed(1)}px rgba(69,212,131,${(.4*k).toFixed(2)})`;}
+ // ---- 5: outlines + a second editable copy
+ const s5=t>=D&&t<E;sh('olBox',s5,D+.05,E-.15,{dy:80,s0:.9});
+ {const p=eo(P(t,w(43)-.15,.55));
+  $('selB').style.opacity=eo(P(t,w(41)-.1,.3));
+  const g=$('olCv').getContext('2d');g.clearRect(0,0,700,300);g.font='700 230px Ruqaa';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
+  g.fillStyle=`rgba(242,240,235,${1-p*.94})`;g.fillText('غيمة',350,150);if(p>0){g.lineWidth=3*p;g.strokeStyle='#5AA0FF';g.strokeText('غيمة',350,150);}PTS.forEach((pt,i)=>{const q=eo(P(t,w(43)-.1+i*.012,.25));if(q<=0)return;g.globalAlpha=q;g.fillStyle='#0C0C0E';g.strokeStyle='#5AA0FF';g.lineWidth=2.5;const s=7+5*(1-q);g.fillRect(pt[0]-s,pt[1]-s,2*s,2*s);g.strokeRect(pt[0]-s,pt[1]-s,2*s,2*s);});g.globalAlpha=1;}
+ sh('tgOl',s5&&t>w(43)-.3,w(43)-.1,E-.15,{dy:20,s0:1});
+ {const on=s5&&t>w(39)-.3;const split=eo(P(t,w(45)-.15,.6));
+  const oa=on?inout(t,w(39)-.15,E-.15,{dy:60,s0:.8}):{o:0};oa.x+=-150*split;S('fA',oa);
+  const ob=on&&t>w(44)?inout(t,w(44),E-.15,{dy:0,s0:1}):{o:0};ob.x+=150*split;ob.o*=split;S('fB',ob);
+  S('nA',{o:oa.o,x:-150*split,y:oa.y});S('nB',{o:ob.o,x:150*split});
+  const ca=on&&t>w(44)?inout(t,w(44)+.1,E-.15,{dy:20,s0:.7}):{o:0};ca.x-=150;S('cOutl',ca);
+  const cb=on&&t>w(47)-.2?inout(t,w(47)-.05,E-.15,{dy:20,s0:.7}):{o:0};cb.x+=150;S('cEdit',cb);
+  $('nA').style.left=(-150*split*0)+'px';}
+ // ---- 6: open the PDF and check the font
+ const s6=t>=E&&t<F;sh('pdfv',s6&&t>w(50)-.3,w(50)-.1,F-.1,{dy:100,s0:.8});
+ {const mp=ee(P(t,w(55)-.2,.6));const on=s6&&t>w(55)-.3;const mx=lerp(640,484,mp),my=lerp(470,280,mp);const m=$('mag');
+  m.style.left=(mx-125)+'px';m.style.top=(my-125)+'px';m.style.opacity=on?cl(P(t,w(55)-.25,.2)*5)*(1-eo(P(t,F-.3,.2))):0;
+  const z=1.9;const inr=$('magIn');inr.style.transform=`scale(${z})`;inr.firstElementChild.style.left='110px';inr.firstElementChild.style.top='150px';inr.style.left=(125-mx*z)+'px';inr.style.top=(125-my*z)+'px';
+  const k=$('okBig');k.style.left=(mx+70)+'px';k.style.top=(my+60)+'px';S('okBig',on&&t>w(59)-.2?{o:eo(P(t,w(59)-.05,.2)),s:lerp(.3,1,back(P(t,w(59)-.05,.35)))}:{o:0});
+  if(on&&t>w(59)-.2){k.style.left=(mx+60)+'px';}}
+ sh('cSame',s6&&t>w(59)-.2,w(59),F-.1,{dy:30,s0:.6});
+ // ---- end
+ endFrame(t,F,w(66)-.1);$('endq').style.top='660px';$('endbtn').style.top='1120px';
+ S('lab',{o:t<F?1:1-eo(P(t,F,.3))});
+}
+</script></body></html>

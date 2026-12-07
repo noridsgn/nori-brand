@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* «القص يبين ملزوق» · fictional coffee brand «بُن» · built 8 Dec 2026 (3-Dec method). The cup is drawn (SVG), no photo. */
+.pst{position:absolute;left:250px;top:690px;width:580px;height:700px;border-radius:26px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08);background:linear-gradient(165deg,#3D6EE6,#2448B8 60%,#1A3590)}
+.pst .br{position:absolute;right:44px;top:36px;font:700 64px Plex;color:#fff;direction:rtl}
+.pst .sb{position:absolute;right:46px;top:120px;font:500 26px Plex;color:rgba(255,255,255,.75);direction:rtl}
+.pst .ft{position:absolute;left:44px;bottom:34px;font:600 22px Inter;color:rgba(255,255,255,.7);letter-spacing:3px}
+.pst svg.cup{z-index:1;position:absolute;left:70px;top:210px;width:440px;height:440px;overflow:visible}
+.kit{background:repeating-linear-gradient(0deg,#C9B79C 0 4px,transparent 4px 70px),repeating-linear-gradient(90deg,#C9B79C 0 4px,transparent 4px 70px),linear-gradient(160deg,#EADBC3,#D8C3A2)}
+/* zoom lens (gold = this ring) */
+#lens{position:absolute;width:420px;height:420px;border-radius:50%;overflow:hidden;border:8px solid #E6B84C;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 40px rgba(230,184,76,.35)}
+#lensIn{position:absolute;left:0;top:0;width:580px;height:700px;transform-origin:0 0}
+#zl{position:absolute;height:64px;padding:0 26px;border-radius:999px;background:rgba(22,22,26,.95);border:2px solid rgba(255,255,255,.14);font:700 34px Inter;color:#F2F0EB;display:flex;align-items:center;direction:ltr}
+.mkc{position:absolute;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 44px Inter;color:#0C0C0E;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.rr{position:absolute;border:5px solid #FF5A52;border-radius:50%;opacity:0}
+/* fingers */
+#hand{position:absolute;left:615px;top:900px;width:300px;height:360px;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.08);background:linear-gradient(165deg,#3D6EE6,#2448B8)}
+/* light temperature */
+.tc{position:absolute;height:66px;padding:0 26px;border-radius:999px;font:700 30px Plex;display:flex;align-items:center;gap:12px;direction:rtl;background:rgba(22,22,26,.95);white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.tc i{width:26px;height:26px;border-radius:50%}
+/* layer panel */
+#lay{position:absolute;left:150px;top:1262px;width:780px;height:130px;border-radius:26px;background:linear-gradient(180deg,#1E1E23,#16161A);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.1);direction:ltr;font-family:Inter}
+#lay .sw{position:absolute;left:30px;top:30px;width:70px;height:70px;border-radius:14px;background:#2E5BD6;border:2px solid rgba(255,255,255,.25)}
+#lay .nm{position:absolute;left:124px;top:34px;font:600 32px Inter;color:#F2F0EB}
+#lay .sub{position:absolute;left:124px;top:82px;font:600 24px Inter;color:#8D8D93}
+#lay .bar{position:absolute;right:40px;top:62px;width:250px;height:12px;border-radius:6px;background:#34343B}
+#lay .bar b{position:absolute;left:0;top:0;height:12px;border-radius:6px;background:#45D483}
+#lay .pc{position:absolute;right:40px;top:22px;font:700 30px Inter;color:#F2F0EB}
+/* AI button */
+#aiBtn{position:absolute;left:0;top:1300px;height:96px;padding:0 44px;border-radius:999px;background:rgba(22,22,26,.95);border:2px solid rgba(255,255,255,.16);font:700 36px Inter;color:#F2F0EB;display:flex;align-items:center;gap:16px;direction:ltr;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+#scan{position:absolute;left:250px;width:580px;height:8px;background:linear-gradient(90deg,transparent,#F2F0EB,transparent);box-shadow:0 0 30px rgba(242,240,235,.8);opacity:0}
+#endbtn{gap:16px}
+</style></head><body>
+<div id="bg"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="halo" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="#FFFFFF"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="w" stdDeviation=".6" result="wb"/><feMerge><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#B5713A"/><stop offset=".22" stop-color="#F0C892"/><stop offset=".42" stop-color="#FFE7C4"/><stop offset=".75" stop-color="#E2A868"/><stop offset="1" stop-color="#9C5C2C"/></linearGradient>
+ <linearGradient id="gh" x1="0" x2="1"><stop offset="0" stop-color="#E9B67A"/><stop offset="1" stop-color="#9C5C2C"/></linearGradient>
+ <radialGradient id="gc" cx=".45" cy=".4"><stop offset="0" stop-color="#7A4A2A"/><stop offset="1" stop-color="#3A2012"/></radialGradient>
+ <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#C98A50"/><stop offset=".45" stop-color="#FBDDB4"/><stop offset="1" stop-color="#A0632F"/></linearGradient>
+ <pattern id="kt" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#E3D2B6"/><path d="M0 0H44M0 0V44" stroke="#B9A487" stroke-width="3"/></pattern>
+</defs></svg>
+<div id="stage">
+ <!-- 1: the cut-out on blue (white halo) -->
+ <div class="tag" id="tg1" style="left:0;width:1080px;text-align:center;top:648px">CUT-OUT</div>
+ <div class="pst" id="p1"><div class="br">بُن</div><div class="sb">قهوة مختصة</div><div class="ft">BUN COFFEE</div><svg class="cup" viewBox="0 0 400 400"></svg></div>
+ <div id="lens"><div id="lensIn"></div></div><div id="zl">200%</div>
+ <div class="mkc" id="mkHalo" style="background:#FF5A52">✕</div><div class="mkc" id="mkClean" style="background:#45D483">✓</div>
+ <div class="chip" id="cHalo" style="left:0;top:620px;color:#FF5A52">الخط الأبيض يفضحك</div>
+ <!-- 3: holes still carry the old background -->
+ <div class="pst" id="p3" style="left:165px;width:420px;height:520px;top:820px"><svg class="cup" viewBox="0 0 400 400" style="left:10px;top:70px;width:400px;height:400px"></svg></div>
+ <div class="rr" id="rrH" style="width:150px;height:170px"></div>
+ <div id="hand"><svg viewBox="0 0 300 360" width="300" height="360" style="position:absolute;inset:0"><g id="fing">
+  <rect x="64" y="40" width="58" height="230" rx="29" fill="#E7B58C"/><rect x="132" y="20" width="60" height="250" rx="30" fill="#EDBE96"/><rect x="202" y="50" width="56" height="220" rx="28" fill="#E2AE84"/>
+  <path d="M50 230 Q50 340 150 350 Q260 350 262 230 Z" fill="#E8B78E"/>
+  <path class="gap" d="M122 70 L132 70 L132 250 L122 250 Z" fill="url(#kt)"/><path class="gap" d="M192 80 L202 80 L202 250 L192 250 Z" fill="url(#kt)"/></g></svg></div>
+ <div class="rr" id="rrF" style="width:170px;height:240px;border-radius:40px"></div>
+ <div class="chip" id="cOld" style="left:0;top:1362px;color:#FF5A52">الخلفية القديمة للحين فيها</div>
+ <!-- 4+5: light colour -->
+ <div class="pst" id="p4"><div class="br">بُن</div><div class="sb">قهوة مختصة</div><div class="ft">BUN COFFEE</div><svg class="cup" viewBox="0 0 400 400"></svg></div>
+ <div class="tc" id="tWarm" style="color:#F4B26A"><i style="background:#F4A04C"></i>ضو دافي</div>
+ <div class="tc" id="tCold" style="color:#8DB2FF"><i style="background:#4F7DF0"></i>خلفية باردة</div>
+ <div class="chip" id="cGlue" style="left:0;top:620px;color:#FF5A52">ملزوقة</div>
+ <div id="lay"><div class="sw"></div><div class="nm">Color layer</div><div class="sub">Blue · Color</div><div class="pc" id="lpc">0%</div><div class="bar"><b id="lbar"></b></div></div>
+ <div class="mkc" id="mkSame" style="background:#45D483">✓</div>
+ <!-- 6: AI -->
+ <div class="pst" id="p6"><div class="kit" id="p6k" style="position:absolute;inset:0"></div><div class="br">بُن</div><div class="sb">قهوة مختصة</div><div class="ft">BUN COFFEE</div><svg class="cup" viewBox="0 0 400 400"></svg></div>
+ <div id="aiBtn"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M4 20 L14 10 M15 3 v4 M13 5 h4 M19 9 v3 M17.5 10.5 h3 M9 3 v2.5 M7.75 4.25 h2.5" stroke="#F2F0EB" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Remove Background</div>
+ <div id="scan"></div>
+</div>
+<div id="lab">CUT IT CLEAN, LIGHT IT THE SAME</div>
+<div id="hl"></div>
+<div id="endq" style="font-size:66px">بس انت شلون<br>تقص الصور؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];let t_=0;
+const sh=(id,on,a,b,q={})=>S(id,on?inout(t_,a,b,q):{o:0});
+function centerX(id){const e=$(id);e.style.left=(540-e.offsetWidth/2)+'px';}
+// drawn cup: body, rim, coffee, handle (with a real hole), saucer. opts: halo, patch (old background in the hole), tint (blue colour layer opacity id)
+function cup(o={}){const sh=`<ellipse cx="190" cy="352" rx="150" ry="26" fill="rgba(0,0,0,.28)"/>`;
+ const saucer=`<ellipse cx="190" cy="336" rx="150" ry="30" fill="url(#gs)"/><ellipse cx="190" cy="330" rx="110" ry="18" fill="rgba(120,70,30,.25)"/>`;
+ const handle=`<path fill-rule="evenodd" d="M262 150 C350 140 372 200 352 250 C336 290 296 300 262 292 L262 268 C290 272 318 262 326 236 C336 204 318 172 262 178 Z" fill="url(#gh)"/>`;
+ const body=`<path d="M86 118 L294 118 L276 300 Q272 326 240 328 L140 328 Q108 326 104 300 Z" fill="url(#gw)"/>`;
+ const rim=`<ellipse cx="190" cy="118" rx="104" ry="24" fill="#FFE9CC"/><ellipse cx="190" cy="120" rx="92" ry="18" fill="url(#gc)"/><path d="M120 116 Q190 108 250 118" stroke="rgba(255,240,215,.35)" stroke-width="4" fill="none"/>`;
+ const hl=`<path d="M118 140 L128 300" stroke="rgba(255,255,255,.45)" stroke-width="10" stroke-linecap="round"/>`;
+ const patch=o.patch?`<path class="patch" d="M262 178 C318 172 336 204 326 236 C318 262 290 272 262 268 Z" fill="url(#kt)"/>`:'';
+ const tint=o.tint?`<g id="${o.tint}" style="mix-blend-mode:color" opacity="0"><path d="M86 118 L294 118 L276 300 Q272 326 240 328 L140 328 Q108 326 104 300 Z" fill="#2E5BD6"/><path fill-rule="evenodd" d="M262 150 C350 140 372 200 352 250 C336 290 296 300 262 292 L262 268 C290 272 318 262 326 236 C336 204 318 172 262 178 Z" fill="#2E5BD6"/><ellipse cx="190" cy="336" rx="150" ry="30" fill="#2E5BD6"/><ellipse cx="190" cy="118" rx="104" ry="24" fill="#2E5BD6"/></g>`:'';
+ const g=`${saucer}${patch}${handle}${body}${rim}${hl}${tint}`;
+ return sh+(o.halo?`<g filter="url(#halo)">${g}</g>`:g);}
+function init(){bgInit('../../nori-brand/tools/bg/bg-blur-warm.jpg');
+ hlInit([
+  {a:w(0),b:w(11)-.05,lines:[[['ترى',w(0),'m'],['أي',w(1)],['أحد',w(2)],['يقدر',w(3)]],[['يشيل',w(4)],['الخلفية…',w(5)]],[['بس',w(6),'m'],['القليل',w(7)],['اللي',w(8)],['يخليها',w(9)],['حقيقية',w(10),'gr']]]},
+  {a:w(11),b:w(25)-.05,lines:[[['لازم',w(11),'m'],['تقرّب',w(12)],['200٪',w(13),'ltr']],[['على',w(15)],['الأطراف…',w(16)],['الخط',w(17)],['الأبيض',w(18)]],[['حول',w(19)],['المنتج',w(20)],['راح',w(21)],['يفضحك',w(22),'r']],[['شفت',w(23),'m'],['شلون؟',w(24),'m']]]},
+  {a:w(25),b:w(38)-.05,lines:[[['ولو',w(25),'m'],['تلاحظ:',w(26),'m'],['الفتحات،',w(28)]],[['ويد',w(29)],['الكوب،',w(30)],['وبين',w(31)],['الأصابع…',w(32)]],[['الخلفية',w(33)],['القديمة',w(34)],['للحين',w(35),'r'],['فيها',w(37),'r']]]},
+  {a:w(38),b:w(49)-.05,lines:[[['والثالث',w(38),'m'],['اللي',w(39),'m'],['يفرق:',w(40),'m'],['لون',w(41)],['الضو',w(42)]],[['صورة',w(43)],['دافية',w(44)],['على',w(45)],['خلفية',w(45)],['باردة',w(46)]],[['تبين',w(47)],['ملزوقة',w(48),'r']]]},
+  {a:w(49),b:w(60)-.05,lines:[[['حط',w(49)],['فوقها',w(50)],['طبقة',w(51)],['خفيفة',w(52)]],[['من',w(53)],['لون',w(54)],['الخلفية…',w(55)]],[['وخلهم',w(56)],['من',w(57)],['نفس',w(58),'gr'],['الجو',w(59),'gr']]]},
+  {a:w(60),b:w(68)-.1,lines:[[['طبعاً',w(60),'m'],['الـ',w(61)],['AI',w(61),'ltr'],['الحين',w(63)]],[['قاعد',w(64)],['يلعب',w(65)],['دور',w(66)],['بالقص',w(67)]]]},
+ ]);
+ document.querySelector('#p1 svg').innerHTML=cup({halo:1});
+ document.querySelector('#p3 svg').innerHTML=cup({patch:1});
+ document.querySelector('#p4 svg').innerHTML=cup({tint:'tint4'});document.querySelector('#p6 svg').innerHTML=cup();
+ // lens copy: the halo poster, and a clean copy of it
+ $('lensIn').innerHTML=`<div class="pst" style="left:0;top:0"><svg class="cup" viewBox="0 0 400 400">${cup({halo:1})}</svg></div><div class="pst" id="lensClean" style="left:0;top:0;opacity:0"><svg class="cup" viewBox="0 0 400 400">${cup()}</svg></div>`;
+ $('lensIn').querySelectorAll('.pst').forEach(e=>{e.style.boxShadow='none';e.style.borderRadius='0';});
+ ['cHalo','cOld','cGlue','aiBtn'].forEach(centerX);
+}
+function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
+ const A=w(11)-.05,B=w(25)-.05,C=w(38)-.05,D=w(49)-.05,E=w(60)-.05,F=w(68)-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.025],[D+.01,1],[E,1.02],[E+.01,1],[F,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // ---- 1+2: halo poster, then the 200% lens on the edge
+ const s12=t<B;sh('p1',s12,w(0)-.15,B-.25,{dy:110,s0:.84});sh('tg1',t<A,w(0),A-.2,{dy:20,s0:1});
+ {const on=s12&&t>=A-.1;const p=eo(P(t,w(12)-.1,.5));const z=lerp(1,2,p);
+  // lens over the cup's left edge (poster coords of the point: x=70+440*(100/400)=180, y=210+440*(200/400)=430)
+  const px=180,py=430;const cx=250+px,cy=690+py;const L=$('lens');L.style.left=(cx-210)+'px';L.style.top=(cy-210)+'px';
+  S('lens',on?{o:cl(P(t,w(12)-.15,.25)*4)*(1-eo(P(t,B-.3,.25))),s:lerp(.4,1,back(P(t,w(12)-.15,.5)))}:{o:0});
+  const inr=$('lensIn');inr.style.transform=`scale(${z})`;inr.style.left=(210-px*z)+'px';inr.style.top=(210-py*z)+'px';
+  const z2=$('zl');z2.style.left=(cx-z2.offsetWidth/2)+'px';z2.style.top=(cy-210-40)+'px';$('zl').textContent=Math.round(z*100)+'%';
+  S('zl',on?{o:cl(P(t,w(13)-.1,.25)*4)*(1-eo(P(t,B-.3,.25))),s:lerp(.5,1,back(P(t,w(13)-.1,.4)))}:{o:0});
+  const cl2=eo(P(t,w(23)-.05,.4));$('lensClean').style.opacity=cl2;
+  const m1=$('mkHalo'),m2=$('mkClean');[m1,m2].forEach(m=>{m.style.left=(cx+120)+'px';m.style.top=(cy+120)+'px';});
+  S('mkHalo',on&&t>w(22)-.2?{o:eo(P(t,w(22)-.05,.2))*(1-cl2),s:lerp(.3,1,back(P(t,w(22)-.05,.35)))}:{o:0});
+  S('mkClean',on&&t>w(23)-.2?{o:cl2*(1-eo(P(t,B-.3,.25))),s:lerp(.3,1,back(P(t,w(23)-.05,.35)))}:{o:0});
+  sh('cHalo',on&&t>w(22)-.25&&t<w(23)+.1,w(22)-.1,w(23)-.05,{dy:30,s0:.6});}
+ // ---- 3: holes
+ const s3=t>=B&&t<C;sh('p3',s3,B+.05,C-.15,{dx:60,dy:0,s0:.9});sh('hand',s3&&t>w(31)-.3,w(31)-.15,C-.15,{dx:-60,dy:0,s0:.9});
+ {const r=$('rrH');r.style.left=(165+10+400*(268/400)-15)+'px';r.style.top=(820+70+400*(170/400)-20)+'px';
+  S('rrH',s3&&t>w(29)-.2?inout(t,w(29)-.05,C-.15,{dy:0,s0:1.5,d:.35}):{o:0});
+  const f=$('rrF');f.style.left=(615+300/2-85)+'px';f.style.top=(900+40)+'px';
+  S('rrF',s3&&t>w(32)-.2?inout(t,w(32)-.05,C-.15,{dy:0,s0:1.4,d:.35}):{o:0});
+  const k=.5+.5*Math.sin(t*9);const lit=t>w(35)-.1;document.querySelectorAll('#p3 .patch,#hand .gap').forEach(e=>e.style.filter=lit?`drop-shadow(0 0 ${(6+8*k).toFixed(1)}px rgba(255,90,82,.9))`:'');}
+ sh('cOld',s3&&t>w(35)-.2,w(35)-.05,C-.15,{dy:30,s0:.6});
+ // ---- 4+5: warm cup on cold background, then the colour layer
+ const s45=t>=C&&t<E;sh('p4',s45,C+.05,E-.2,{dy:100,s0:.86});
+ {const warm=s45&&t<D;const tw=$('tWarm'),tcd=$('tCold');tw.style.left='560px';tw.style.top='1296px';tcd.style.left='290px';tcd.style.top='830px';
+  const dim=1-eo(P(t,D,.3));
+  S('tWarm',warm||t<D+.3?(s45&&t>w(44)-.2?inout(t,w(44)-.05,D+.1,{dy:20,s0:.6}):{o:0}):{o:0});
+  S('tCold',warm||t<D+.3?(s45&&t>w(46)-.2?inout(t,w(46)-.05,D+.1,{dy:20,s0:.6}):{o:0}):{o:0});
+  // warm light on the cup (orange cast) until the colour layer comes
+  const cupEl=document.querySelector('#p4 svg');const wl=eo(P(t,w(43),.5));cupEl.style.filter=`sepia(${(.55*wl).toFixed(2)}) saturate(${(1+.6*wl).toFixed(2)}) hue-rotate(${(-8*wl).toFixed(1)}deg) brightness(${(1+.06*wl).toFixed(2)})`;
+  sh('cGlue',warm&&t>w(48)-.2,w(48)-.05,D-.05,{dy:30,s0:.6});
+  // colour layer
+  const lv=eo(P(t,w(51)-.05,1.2));$('lpc').textContent=Math.round(lv*20)+'%';$('lbar').style.width=(lv*250*.2/.2*.4)+'px';
+  const tg=$('tint4');if(tg)tg.setAttribute('opacity',(lv*.42).toFixed(3));
+  if(t>D)cupEl.style.filter=`sepia(${(.55*(1-lv*.7)).toFixed(2)}) saturate(${(1.6-.7*lv).toFixed(2)}) hue-rotate(${(-8+10*lv).toFixed(1)}deg)`;
+  sh('lay',s45&&t>=D-.1,w(49)-.05,E-.2,{dy:60,s0:.9});
+  const m=$('mkSame');m.style.left='772px';m.style.top='640px';m.style.left='740px';m.style.top='1180px';
+  S('mkSame',s45&&t>w(58)-.2?inout(t,w(58)-.05,E-.2,{dy:0,s0:.3}):{o:0});}
+ // ---- 6: AI cut-out
+ const s6=t>=E&&t<F;sh('p6',s6,E+.05,F-.1,{dy:100,s0:.86});
+ {const p=eo(P(t,w(64)+.3,.5));document.querySelector('#p6 .cup').style.opacity=1;$('p6k').style.opacity=1-p;$('p6').querySelectorAll('.br,.sb,.ft').forEach(e=>e.style.opacity=p);}
+ sh('aiBtn',s6&&t>w(61)-.3,w(61)-.1,F-.1,{dy:30,s0:.7});
+ {const p=P(t,w(64),.9);const on=s6&&p>0&&p<1;$('scan').style.top=(690+700*ee(p))+'px';$('scan').style.opacity=on?Math.sin(Math.PI*p):0;
+  const k=Math.sin(Math.PI*cl(P(t,w(63),.4)));$('aiBtn').style.transform+=` scale(${1-.06*k})`;}
+ // ---- end
+ endFrame(t,F,w(73)-.1);$('endq').style.top='660px';$('endbtn').style.top='1100px';
+ S('lab',{o:t<F?1:1-eo(P(t,F,.3))});
+}
+</script></body></html>

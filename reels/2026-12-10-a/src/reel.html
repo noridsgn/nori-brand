@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* «final_final_2» · fictional manakish shop «زعتر» · built 8 Dec 2026 (3-Dec method) */
+.dlg{position:absolute;border-radius:30px;background:linear-gradient(180deg,#1E1E23,#16161A);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.1);direction:ltr;font-family:Inter;overflow:hidden}
+.dlg .bar{height:72px;border-bottom:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 28px;gap:12px}
+.dlg .bar i{width:17px;height:17px;border-radius:50%;background:#3A3A42}
+.dlg .bar b{margin-left:16px;font-weight:600;font-size:26px;color:#C9C9CF;white-space:nowrap}
+#desk{left:130px;top:690px;width:820px;height:640px}
+.fi{position:absolute;width:200px;height:230px;text-align:center}
+.fi .ic{position:absolute;left:50px;top:10px;width:100px;height:128px;border-radius:12px;background:linear-gradient(180deg,#2E2E35,#1F1F25);border:2px solid rgba(255,255,255,.14)}
+.fi .ic::before{content:'';position:absolute;right:-2px;top:-2px;width:32px;height:32px;background:linear-gradient(225deg,#16161A 50%,#46464F 50%);border-radius:0 12px 0 5px}
+.fi .ic b{position:absolute;left:0;right:0;bottom:16px;font:700 24px Inter;color:#F2A65A}
+.fi .n{position:absolute;left:-10px;right:-10px;top:150px;font:600 24px Inter;color:#C9C9CF;white-space:nowrap}
+#ringF{position:absolute;width:250px;height:250px;border:5px solid #FF5A52;border-radius:40px;opacity:0}
+/* chat */
+#msg{position:absolute;left:0;top:700px;height:110px;padding:0 40px;border-radius:40px 40px 40px 12px;background:#2A2A31;display:flex;align-items:center;gap:20px;font:700 40px Plex;color:#F2F0EB;direction:rtl;box-shadow:0 30px 60px rgba(0,0,0,.55);white-space:nowrap}
+#msg small{font:600 24px Plex;color:#8D8D93}
+#who{position:absolute;left:0;top:655px;font:600 24px Plex;color:#8D8D93;direction:rtl}
+#qm{position:absolute;left:0;top:1360px}
+/* rename */
+#fname{position:absolute;left:0;width:1080px;top:880px;text-align:center;direction:ltr;font:700 58px Inter;color:#F2F0EB;white-space:nowrap}
+#fname span{display:inline-block}
+#fbig{position:absolute;left:465px;top:660px;width:150px;height:190px;border-radius:16px;background:linear-gradient(180deg,#2E2E35,#1F1F25);border:2px solid rgba(255,255,255,.16);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+#fbig b{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:700 32px Inter;color:#F2A65A}
+.seg{position:absolute;top:990px;font:700 30px Plex;color:#8D8D93;direction:rtl;white-space:nowrap;text-align:center}
+.segl{position:absolute;top:968px;height:4px;border-radius:2px;background:#45D483}
+#field{position:absolute;left:90px;top:850px;width:900px;height:118px;border-radius:24px;border:3px solid #45D483;background:rgba(69,212,131,.05)}
+/* versions */
+#noF{position:absolute;left:0;width:1080px;top:700px;text-align:center;font:700 110px Inter;color:#F2F0EB;direction:ltr}
+#strike{position:absolute;left:340px;top:770px;width:400px;height:12px;border-radius:6px;background:#FF5A52;transform-origin:0 50%}
+.vc{position:absolute;top:960px;width:230px;height:290px;border-radius:24px;background:linear-gradient(180deg,#24242A,#18181C);border:2px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.6);text-align:center}
+.vc .v{position:absolute;left:0;right:0;top:70px;font:700 84px Inter;color:#F2F0EB;direction:ltr}
+.vc .d{position:absolute;left:0;right:0;top:186px;font:600 22px Inter;color:#8D8D93;direction:ltr}
+#v1{left:690px}#v2{left:425px}#v3{left:160px}
+#v3.gold{border:4px solid #E6B84C}
+#vMean{position:absolute;left:0;top:780px;height:96px;padding:0 44px;border-radius:999px;background:rgba(22,22,26,.95);border:2px solid rgba(255,255,255,.16);font:700 50px Inter;color:#F2F0EB;display:flex;align-items:center;gap:20px;direction:ltr;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+#vMean u{text-decoration:none;color:#45D483}
+#lastL{position:absolute;left:0;top:1280px;color:#E6B84C}
+/* folders */
+.fd{position:absolute;top:900px;width:250px;height:300px;text-align:center}
+.fd svg{position:absolute;left:15px;top:0;width:220px;height:180px}
+.fd .n{position:absolute;left:0;right:0;top:200px;font:700 38px Plex;color:#F2F0EB;direction:rtl}
+.fd .c{position:absolute;left:0;right:0;top:254px;font:600 22px Inter;color:#8D8D93;direction:ltr}
+#d1{left:700px}#d2{left:415px}#d3{left:130px}
+.mini{position:absolute;width:60px;height:76px;border-radius:8px;background:#2E2E35;border:2px solid rgba(255,255,255,.2)}
+#endbtn{gap:16px}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <!-- 1: desktop full of finals -->
+ <div class="dlg" id="desk"><div class="bar"><i></i><i></i><i></i><b>Desktop</b></div><div id="files"></div></div>
+ <div id="ringF"></div>
+ <!-- 2: the client asks -->
+ <div id="who">العميل · زعتر</div>
+ <div id="msg">أرسل لي الملف الأخير 🙏</div>
+ <div class="chip" id="qm" style="color:#FF5A52">أي واحد الأخير؟</div>
+ <!-- 3: name it -->
+ <div id="fbig"><b>AI</b></div>
+ <div id="field"></div>
+ <div id="fname"><span id="n1">zaatar</span><span id="n2">_menu</span><span id="n3">_2026-12</span><span id="n4">_v01</span><span class="ltr" style="color:#8D8D93">.ai</span></div>
+ <div class="segl" id="l1"></div><div class="segl" id="l2"></div><div class="segl" id="l3"></div><div class="segl" id="l4"></div>
+ <div class="seg" id="g1">البراند</div><div class="seg" id="g2">الشغلة</div><div class="seg" id="g3">التاريخ</div><div class="seg" id="g4">رقم النسخة</div>
+ <!-- 4: no «final», numbers only -->
+ <div id="noF">final</div><div id="strike"></div>
+ <div class="vc" id="v1"><div class="v">v01</div><div class="d">zaatar_menu</div></div>
+ <div class="vc" id="v2"><div class="v">v02</div><div class="d">zaatar_menu</div></div>
+ <div class="vc" id="v3"><div class="v">v03</div><div class="d">zaatar_menu</div></div>
+ <div id="vMean"><u>v</u> = <span>version</span></div>
+ <div class="chip" id="lastL">الأخير</div>
+ <!-- 5: three folders -->
+ <div class="fd" id="d1"><svg viewBox="0 0 220 180"><path d="M10 30 Q10 14 26 14 H86 L104 34 H194 Q210 34 210 50 V160 Q210 172 196 172 H24 Q10 172 10 158 Z" fill="#3A3A44"/><path d="M10 56 H210 V158 Q210 172 196 172 H24 Q10 172 10 158 Z" fill="#4A4A56"/></svg><div class="n">البريف</div><div class="c">01_brief</div></div>
+ <div class="fd" id="d2"><svg viewBox="0 0 220 180"><path d="M10 30 Q10 14 26 14 H86 L104 34 H194 Q210 34 210 50 V160 Q210 172 196 172 H24 Q10 172 10 158 Z" fill="#3A3A44"/><path d="M10 56 H210 V158 Q210 172 196 172 H24 Q10 172 10 158 Z" fill="#4A4A56"/></svg><div class="n">الشغل</div><div class="c">02_work</div></div>
+ <div class="fd" id="d3"><svg viewBox="0 0 220 180"><path d="M10 30 Q10 14 26 14 H86 L104 34 H194 Q210 34 210 50 V160 Q210 172 196 172 H24 Q10 172 10 158 Z" fill="#2E5A40"/><path d="M10 56 H210 V158 Q210 172 196 172 H24 Q10 172 10 158 Z" fill="#3B7552"/></svg><div class="n">التسليم</div><div class="c">03_delivery</div></div>
+ <div class="mini" id="m1"></div><div class="mini" id="m2"></div><div class="mini" id="m3"></div>
+</div>
+<div id="lab">NAME IT SO FUTURE YOU CAN FIND IT</div>
+<div id="hl"></div>
+<div id="endq" style="font-size:66px">شنو أغرب اسم ملف<br>عندك؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];let t_=0;
+const sh=(id,on,a,b,q={})=>S(id,on?inout(t_,a,b,q):{o:0});
+function centerX(id){const e=$(id);e.style.left=(540-e.offsetWidth/2)+'px';}
+const FN=['final.ai','final_2.ai','final_3.ai','final_REAL.ai','final_final_2.ai','final_new.ai'];
+const GRID=[[560,100],[310,100],[60,100],[560,350],[310,350],[60,350]];
+function init(){bgInit('../../nori-brand/tools/bg/bg-metal.jpg');
+ hlInit([
+  {a:w(0),b:w(11)-.05,lines:[[['final،',w(0),'ltr'],['final 2،',w(1),'ltr'],['final 3…',w(3),'ltr']],[['كلنا',w(5)],['سويناها',w(6),'r']]]},
+  {a:w(11),b:w(23)-.05,lines:[[['وبعد',w(11),'m'],['أسبوع',w(12),'m'],['العميل',w(13)],['يطلب',w(14)],['الملف',w(15)]],[['وانت',w(16)],['ما',w(17)],['تدري',w(18)]],[['أي',w(19)],['واحد',w(20)],['هو',w(21)],['الأخير',w(22),'r']]]},
+  {a:w(23),b:w(32)-.05,lines:[[['أول',w(23),'m'],['شي:',w(24),'m'],['سمّ',w(25)],['الملف:',w(26)]],[['البراند،',w(27)],['الشغلة،',w(28)]],[['التاريخ،',w(29)],['ورقم',w(30)],['النسخة',w(31),'gr']]]},
+  {a:w(32),b:w(42)-.05,lines:[[['ثاني',w(32),'m'],['شي:',w(33),'m'],['لا',w(34),'r'],['تكتب',w(35)],['final…',w(36),'r ltr'],['كلش',w(37)]],[['كل',w(38)],['تعديل',w(39)],['رقم',w(40),'gr'],['يديد',w(41),'gr']]]},
+  {a:w(42),b:w(50)-.05,lines:[[['مثلاً',w(42),'m'],['v02',w(43),'gr ltr']],[['و',w(44)],['v',w(44),'ltr'],['معناتها',w(45)],['version',w(46),'gr ltr']],[['والأكبر',w(47)],['هو',w(48)],['الأخير',w(49),'gr']]]},
+  {a:w(50),b:w(57)-.1,lines:[[['والثالث:',w(50),'m'],['ثلاث',w(51)],['مجلدات',w(52)],['بس:',w(53)]],[['البريف،',w(54)],['الشغل،',w(55)],['والتسليم',w(56),'gr']]]},
+ ]);
+ $('files').innerHTML=FN.map((n,i)=>`<div class="fi" id="fi${i}" style="left:${GRID[i][0]}px;top:${GRID[i][1]}px"><div class="ic"><b>AI</b></div><div class="n">${n}</div></div>`).join('');
+ ['msg','qm','vMean','lastL'].forEach(centerX);$('who').style.left=$('msg').style.left;$('who').style.width=$('msg').offsetWidth+'px';$('who').style.textAlign='right';
+ // segment underlines + labels under each part of the file name
+ const ws=['n1','n2','n3','n4'].map(id=>{const r=$(id).getBoundingClientRect();return [r.left,r.width];});
+ ws.forEach(([x,wd],i)=>{const l=$('l'+(i+1));l.style.left=(x+6)+'px';l.style.width=(wd-12)+'px';const g=$('g'+(i+1));g.style.left=(x+wd/2-g.offsetWidth/2)+'px';});
+}
+function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
+ const A=w(11)-.05,B=w(23)-.05,C=w(32)-.05,D=w(42)-.05,E=w(50)-.05,F=w(57)-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.02],[D+.01,1],[E,1.025],[E+.01,1],[F,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // ---- 1+2: desktop of finals, client asks, files shuffle
+ const s12=t<B;sh('desk',s12,w(0)-.2,B-.25,{dy:110,s0:.86});
+ const ft=[w(0),w(1),w(3),w(4)+.2,w(5),w(6)];
+ const SHUF=[[3,0,4,5,1,2],[5,4,0,1,2,3],[1,3,5,2,0,4]];
+ for(let i=0;i<6;i++){let o=s12?inout(t,ft[i]-.1,undefined,{dy:40,s0:.6,d:.4}):{o:0};
+  // shuffle: three hops while he says «وانت ما تدري…»
+  let x=GRID[i][0],y=GRID[i][1];const hops=[w(16)-.1,w(18)-.1,w(20)-.1];let cur=i;
+  hops.forEach((h,k)=>{const p=ee(P(t,h,.45));const nx=GRID[SHUF[k][cur]];x=lerp(x,nx[0],p);y=lerp(y,nx[1],p);if(p>=1)cur=SHUF[k][cur];});
+  o.x=(o.x||0)+x-GRID[i][0];o.y=(o.y||0)+y-GRID[i][1];S('fi'+i,o);}
+ {const r=$('ringF');r.style.left=(130+310-25)+'px';r.style.top=(690+72+350-10)+'px';S('ringF',s12&&t<A?inout(t,w(6)-.05,A-.15,{dy:0,s0:1.4,d:.35}):{o:0});}
+ // the client's message slides over the desktop
+ const dk=eo(P(t,w(13)-.2,.4))*(1-eo(P(t,B-.3,.25)));if(t>A)$('desk').style.filter=`brightness(${1-.35*dk})`;
+ sh('msg',s12&&t>w(13)-.3,w(13)-.15,B-.2,{dy:-40,s0:.9});sh('who',s12&&t>w(13)-.3,w(13),B-.2,{dy:-20,s0:1});
+ $('msg').style.top='560px';$('who').style.top='520px';
+ sh('qm',s12&&t>w(21)-.2,w(21)-.05,B-.2,{dy:30,s0:.6});
+ // ---- 3: rename, part by part
+ const s3=t>=B&&t<C;sh('fbig',s3,B+.05,C-.15,{dy:80,s0:.7});sh('field',s3,w(25)-.1,C-.15,{dy:0,s0:.96});
+ const segT=[w(27),w(28),w(29),w(31)];
+ ['n1','n2','n3','n4'].forEach((id,i)=>{const p=P(t,segT[i]-.1,.35);$(id).style.opacity=s3?eo(cl(p*1.5)):0;$(id).style.transform=`translateY(${(1-back(p))*24}px)`;$(id).style.color=i==3?'#45D483':'#F2F0EB';
+  S('l'+(i+1),s3?{o:eo(P(t,segT[i],.3))*(1-eo(P(t,C-.25,.2)))}:{o:0});S('g'+(i+1),s3?inout(t,segT[i]+.05,C-.15,{dy:16,s0:.9}):{o:0});});
+ $('fname').querySelector('.ltr').style.opacity=s3?eo(P(t,w(26),.3))*(1-eo(P(t,C-.25,.2))):0;
+ $('fname').style.opacity=s3?1-eo(P(t,C-.25,.2)):0;
+ // ---- 4a: strike «final», versions stack
+ const s4=t>=C&&t<E;sh('noF',s4&&t<D,w(34)-.15,D-.1,{dy:60,s0:.8});
+ {const p=eo(P(t,w(36)-.05,.35));$('strike').style.transform=`scaleX(${p})`;$('strike').style.opacity=s4&&t<D?p*(1-eo(P(t,D-.2,.2))):0;
+  $('noF').style.color=p>.5?'#8D8D93':'#F2F0EB';}
+ const vt=[w(39)-.1,w(40)-.1,w(41)-.1];
+ ['v1','v2','v3'].forEach((id,i)=>S(id,s4&&t>vt[i]-.2?inout(t,vt[i],E-.15,{dy:80,s0:.8}):{o:0}));
+ // 4b: v02 lifts, «v = version», the biggest number is the latest (gold)
+ {const lift=eo(P(t,w(43)-.1,.3))*(1-eo(P(t,w(47)-.1,.3)));const e2=$('v2');e2.style.transform+=` translateY(${-30*lift}px) scale(${1+.06*lift})`;e2.style.borderColor=lift>.3?'#45D483':'rgba(255,255,255,.12)';
+  const g=eo(P(t,w(49)-.1,.3));const e3=$('v3');e3.style.borderColor=g>0?`rgba(230,184,76,${g})`:'rgba(255,255,255,.12)';e3.style.borderWidth=g>0?'4px':'2px';
+  e3.style.boxShadow=`0 40px 80px rgba(0,0,0,.6),0 0 ${(50*g).toFixed(0)}px rgba(230,184,76,${(.45*g).toFixed(2)})`;e3.style.transform+=` translateY(${-30*g}px) scale(${1+.06*g})`;e3.querySelector('.v').style.color=g>.5?'#E6B84C':'#F2F0EB';
+  ['v1','v2'].forEach(id=>{$(id).style.opacity*=1-.45*g;});}
+ sh('vMean',s4&&t>w(44)-.2&&t<w(47)+.2,w(44),w(47)-.1,{dy:30,s0:.7});
+ const ll=$('lastL');ll.style.left=(160+115-ll.offsetWidth/2)+'px';sh('lastL',s4&&t>w(49)-.2,w(49),E-.15,{dy:20,s0:.6});
+ // ---- 5: three folders, files fly in
+ const s5=t>=E&&t<F;const dt=[w(54),w(55),w(56)];
+ ['d1','d2','d3'].forEach((id,i)=>{S(id,s5?inout(t,E+.1+i*.15,F-.1,{dy:-120,s0:.8}):{o:0});const q=eo(P(t,dt[i]-.1,.3));$(id).querySelector('.n').style.opacity=.25+.75*q;$(id).querySelector('.c').style.opacity=.25+.75*q;$(id).style.transform+=` scale(${1+.06*Math.sin(Math.PI*cl(P(t,dt[i]+.5,.4)))})`;});
+ ['m1','m2','m3'].forEach((id,i)=>{const a=dt[i]+.1;const p=ee(P(t,a,.55));const sx=[825,540,255][i];const on=s5&&t>a&&p<1;
+  S(id,{o:on?cl(P(t,a,.1)*5)*(1-cl((p-.75)*4)):0,x:sx-30,y:lerp(720,960,p),s:lerp(1,.5,p),r:lerp(-14+i*14,0,p)});});
+ // ---- end
+ endFrame(t,F,w(62)-.1);$('endq').style.top='660px';$('endbtn').style.top='1120px';
+ S('lab',{o:t<F?1:1-eo(P(t,F,.3))});
+}
+</script></body></html>
