@@ -16,7 +16,7 @@ First frame: a post of the fictional stationery shop «نقطة», sharp in the 
 |---|---|---|
 | 1 | 0.0–2.5 s | رفعت التصميم… والكلام طلع مغبّش. |
 | 2 | 2.5–6.5 s | إنستغرام يصغّر أي صورة أعرض من 1080، ويضغطها. |
-| 3 | 6.5–10.5 s | أول شي: صدّر بالمقاس اللي يبيه، 1080 في 1350 للبوست. |
+| 3 | 6.5–10.5 s | أول شي: صدّر بالمقاس اللي يبيه، 1080 في 1440 للبوست. |
 | 4 | 10.5–15.0 s | ثاني شي: التصميم اللي فيه كلام وايد، صدّره PNG مو JPG، عشان الحروف تطلع حادة. |
 | 5 | 15.0–19.5 s | والثالث: خل الألوان sRGB. ملف CMYK الألوان تطلع فيه غلط بالتلفون. |
 | 6 | 19.5–23.5 s | أرسله لصاحبك اللي تصاميمه تطلع مغبّشة بإنستغرام. |
@@ -28,7 +28,7 @@ On-screen text follows what he actually says in the recording, even off-script.
 |---|---|---|---|
 | 1 | 0–2.5 | same post: sharp on desktop vs blurry on phone (red ring) | rubs its eyes |
 | 2 | 2.5–6.5 | a huge 4000 px file squeezed into a 1080 frame, artefacts appear | pushes against the squeeze |
-| 3 | 6.5–10.5 | export dialog: 1080 × 1350 typed in | nods |
+| 3 | 6.5–10.5 | export dialog: 1080 × 1440 typed in | nods |
 | 4 | 10.5–15 | JPG text fuzzy vs PNG text sharp, magnifier | taps PNG; gold = the PNG option |
 | 5 | 15–19.5 | colour profile menu: sRGB ✓, CMYK version looks dull | picks sRGB |
 | 6 | 19.5–23.5 | send card + paper-plane icon | throws the plane |
@@ -47,7 +47,7 @@ One only: send (the analyst's test: second «أرسله لصاحبك…» reel t
 ## Caption
 رفعت التصميم… والكلام طلع مغبّش 😵
 
-1. صدّر بالمقاس: 1080 × 1350 للبوست
+1. صدّر بالمقاس: 1080 × 1440 للبوست
 2. فيه كلام وايد؟ صدّره PNG مو JPG
 3. خل الألوان sRGB، مو CMYK
 
