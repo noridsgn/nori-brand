@@ -1,0 +1,1 @@
+# built Mon 7 Dec 2026 from NORI's voice (3-Dec method: full animation, thumb ن, black + noise + one texture: bg-halftone). On-screen text follows his recording (he said «طلع», «ضاربين عنها», «كم مرة طبعت بمطبعة وقصّت لك شي؟»). Video 1080×1920, 31.7 s. Sources in src/ (tools/reel-kit, EXTRA=1.2). Fictional brand «بسطة».
