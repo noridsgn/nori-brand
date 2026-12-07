@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* «الخط مو ببلاش» · fictional print shop «حبر» (shop photo: NORI's Gemini image), fictional font «Rasm Script» */
+@font-face{font-family:Rasm;src:url(../../nori-brand/fonts/aref-ruqaa-arabic-700-normal.woff);font-weight:700}
+.win{position:absolute;border-radius:30px;background:linear-gradient(180deg,#1E1E23,#16161A);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.1);font-family:Inter;overflow:hidden}
+.win .bar{height:76px;border-bottom:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 30px;gap:12px;direction:ltr}
+.win .bar i{width:18px;height:18px;border-radius:50%;background:#3A3A42}
+.win .bar b{margin-left:18px;font-weight:600;font-size:28px;color:#C9C9CF}
+/* download page */
+#dl{left:150px;top:700px;width:780px;height:600px}
+#dl .nm{position:absolute;left:50px;top:110px;font:700 40px Inter;color:#F2F0EB;direction:ltr}
+#dl .by{position:absolute;left:50px;top:162px;font:400 24px Inter;color:#8D8D93;direction:ltr}
+#dl .sp{position:absolute;left:0;right:0;top:200px;text-align:center;font:700 120px Rasm;color:#F2F0EB;direction:rtl;line-height:1.3}
+#free{position:absolute;left:150px;top:410px;width:480px;height:96px;border-radius:22px;background:#45D483;color:#0C0C0E;font:700 40px Inter;display:flex;align-items:center;justify-content:center;direction:ltr}
+#pers{position:absolute;left:0;right:0;top:522px;text-align:center;font:400 22px Inter;color:#6E6E75;direction:ltr}
+#ringP{position:absolute;left:390px;top:1208px;width:300px;height:64px;border:5px solid #FF5A52;border-radius:40px;opacity:0}
+/* shop */
+#shop{left:220px;top:690px;width:640px;height:700px;border-radius:26px;overflow:hidden;background:url(assets/hibr-shop.jpg) -92px -100px/806px 1080px no-repeat;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08)}
+#sign{position:absolute;left:37px;top:185px;width:566px;height:152px;display:flex;align-items:center;justify-content:center;font:700 150px Rasm;color:#1E1A17;direction:rtl;line-height:1}
+#stamp{position:absolute;left:50%;top:261px;margin-left:-215px;width:430px;height:110px;border:7px solid #FF5A52;border-radius:16px;color:#FF5A52;font:700 42px Inter;letter-spacing:3px;white-space:nowrap;display:flex;align-items:center;justify-content:center;background:rgba(12,12,14,.55);direction:ltr}
+#tPers{position:absolute;left:0;top:0;height:60px;padding:0 24px;border-radius:999px;background:rgba(22,22,26,.95);border:2px solid #8D8D93;color:#C9C9CF;font:700 28px Inter;display:flex;align-items:center;direction:ltr;white-space:nowrap}
+/* licence */
+#lic{left:150px;top:720px;width:780px;height:470px}
+#lic .hd{position:absolute;left:50px;top:104px;font:600 28px Inter;color:#8D8D93;direction:ltr}
+.lr{position:absolute;left:40px;right:40px;height:110px;border-radius:20px;display:flex;align-items:center;gap:26px;padding:0 30px;font:600 40px Inter;color:#F2F0EB;direction:ltr;background:rgba(255,255,255,.03)}
+.lr .bx{width:58px;height:58px;border-radius:14px;border:3px solid #5A5A63;display:flex;align-items:center;justify-content:center;font-size:38px;color:#0C0C0E}
+#lP{top:170px}#lC{top:300px}
+/* google fonts card */
+#gf{left:150px;top:720px;width:780px;height:510px}
+#gf .nm{position:absolute;left:50px;top:110px;font:700 38px Inter;color:#F2F0EB;direction:ltr}
+#gf .sp{position:absolute;left:50px;right:50px;top:200px;text-align:right;font-family:Plex;font-weight:700;font-size:62px;white-space:nowrap;color:#F2F0EB;direction:rtl;line-height:1.35}
+#ofl{position:absolute;left:50px;top:400px;height:72px;padding:0 28px;border-radius:999px;background:linear-gradient(180deg,#F1C964,#D9A73A);color:#141414;font:700 30px Inter;display:flex;align-items:center;direction:ltr}
+#cli{position:absolute;right:50px;top:400px;height:72px;padding:0 28px;border-radius:999px;border:3px solid #45D483;color:#45D483;font-family:Plex;font-weight:700;font-size:30px;display:flex;align-items:center;gap:10px;direction:rtl}
+/* quote sheet */
+#qt{left:220px;top:700px;width:640px;height:504px;border-radius:18px;background:#F4EFE6;box-shadow:0 50px 110px rgba(0,0,0,.7);direction:rtl;color:#1E1A17;overflow:hidden}
+#qt .h{position:absolute;right:50px;top:50px;font-family:Plex;font-weight:700;font-size:46px}
+#qt .h2{position:absolute;right:50px;top:116px;font:600 22px Inter;letter-spacing:4px;color:#8A7A66;direction:ltr}
+#qt .ln{position:absolute;left:50px;right:50px;top:168px;border-top:2px solid #D9CFBF}
+.qr{position:absolute;left:36px;right:36px;height:84px;border-radius:14px;display:flex;align-items:center;padding:0 16px;font-family:Plex;font-weight:600;font-size:34px}
+.qr .dots{flex:1;border-bottom:3px dotted #C2B6A3;margin:0 18px;height:1px;align-self:center;transform:translateY(10px)}
+.qr .ok{font:700 32px Inter;color:#2E9E61}
+#q1{top:196px}#q2{top:290px}#q3{top:384px}
+#q4{top:478px;background:rgba(69,212,131,.16);outline:3px solid #45D483}
+#q4 .tg{height:52px;padding:0 20px;border-radius:999px;background:#1E1A17;color:#F4EFE6;font-weight:700;font-size:24px;display:flex;align-items:center}
+#clr{position:absolute;left:50%;top:1250px;margin-left:-230px;width:460px;height:96px;border:6px solid #45D483;border-radius:16px;color:#45D483;background:rgba(12,12,14,.8);font-family:Plex;font-weight:700;font-size:40px;display:flex;align-items:center;justify-content:center;gap:12px;direction:rtl}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="win a" id="dl"><div class="bar"><i></i><i></i><i></i><b>fonts-free.site</b></div>
+  <div class="nm">Rasm Script</div><div class="by">Display · Arabic</div>
+  <div class="sp">حبر الكلام</div>
+  <div id="free">↓ Download Free</div><div id="pers">Personal use only</div></div>
+ <div id="ringP"></div>
+ <div class="a" id="shop"><div id="sign">حبر</div><div id="stamp">COMMERCIAL ✕</div></div>
+ <div class="a" id="tPersW"><div id="tPers">Personal ✓</div></div>
+ <div class="chip" id="cCost" style="left:0;top:1340px;color:#FF5A52">يكلّف العميل بعدين</div>
+ <div class="win a" id="lic"><div class="bar"><i></i><i></i><i></i><b>Rasm Script · License</b></div>
+  <div class="hd">Free download · read before use</div>
+  <div class="lr" id="lP"><div class="bx" id="bP"></div>Personal use</div>
+  <div class="lr" id="lC"><div class="bx" id="bC"></div>Commercial use</div></div>
+ <div class="win a" id="gf"><div class="bar"><i></i><i></i><i></i><b>Google Fonts</b></div>
+  <div class="nm">IBM Plex Sans Arabic</div>
+  <div class="sp">خط واضح لشغل العملاء</div>
+  <div id="ofl">Open Font License</div><div id="cli">✓ شغل العملاء</div></div>
+ <div class="a" id="qt"><div class="h">عرض سعر · حبر</div><div class="h2">QUOTE</div><div class="ln"></div>
+  <div class="qr" id="q1">الشعار<span class="dots"></span><span class="ok">✓</span></div>
+  <div class="qr" id="q2">الهوية البصرية<span class="dots"></span><span class="ok">✓</span></div>
+  <div class="qr" id="q3">اللوحة<span class="dots"></span><span class="ok">✓</span></div>
+  <div class="qr" id="q4">رخصة الخط<span class="dots"></span><span class="tg">مدفوعة</span></div></div>
+ <div id="clr">✓ واضح من البداية</div>
+</div>
+<div id="lab">FREE TO DOWNLOAD IS NOT FREE TO USE</div>
+<div id="hl"></div>
+<div id="endq">بس دقيقة…<br>انت كنت تدري إن<br>الخط له رخصة؟</div>
+<div id="endbtn">اكتبها بالتعليقات</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];let t_=0;
+const sh=(id,on,a,b,q={})=>S(id,on?inout(t_,a,b,q):{o:0});
+function init(){bgInit('../../nori-brand/tools/bg/bg-metal.jpg');
+ hlInit([
+  {a:w(0),b:w(7)-.05,lines:[[['تدري',w(0)],['إنك',w(1)],['ممكن',w(2)],['تسبب',w(3)]],[['أكبر',w(4)],['مشكلة',w(5),'r'],['للعميل؟',w(6)]]]},
+  {a:w(7),b:w(20)-.05,lines:[[['ممكن',w(7),'m'],['الخط',w(8)],['اللي',w(9)],['انت',w(10)],['نزلته',w(11)],['ببلاش',w(12)]],[['وسويت',w(13)],['فيه',w(14)],['تصميم',w(15)],['العميل',w(16)]],[['ممكن',w(17),'m'],['يكلّفه',w(18),'r'],['بعدين',w(19)]]]},
+  {a:w(20),b:w(29)-.05,lines:[[['وايد',w(20)],['خطوط',w(21)],['مجانية',w(22)]],[['بس',w(23),'m'],['للاستعمال',w(24)],['الشخصي',w(25)]],[['مو',w(26),'r'],['لشغل',w(27),'r'],['تجاري',w(28),'r']]]},
+  {a:w(29),b:w(40)-.05,lines:[[['أول',w(29),'m'],['شي:',w(30),'m'],['قبل',w(31)],['لا',w(31)],['تستخدم',w(32)],['أي',w(33)],['خط',w(34)]],[['اقرا',w(35)],['الرخصة:',w(36)]],[['Personal',w(37),'ltr'],['ولا',w(38),'m'],['Commercial',w(39),'ltr']]]},
+  {a:w(40),b:w(53)-.05,lines:[[['ثاني',w(40),'m'],['شي:',w(41),'m'],['خطوط',w(42)],['Google Fonts',w(43),'ltr']],[['أغلبها',w(45)],['رخصة',w(46)],['مفتوحة',w(47),'gr']],[['تقدر',w(48)],['تستعملها',w(49)],['بشغل',w(50)],['العملاء،',w(51)]],[['فاستانس',w(52),'gr']]]},
+  {a:w(53),b:w(67)-.05,lines:[[['ثالث',w(53),'m'],['شي:',w(54),'m'],['إذا',w(55)],['الخط',w(56)],['مدفوع',w(57),'r']],[['قول',w(58)],['للعميل',w(59)],['من',w(60)],['البداية',w(61)]],[['وحط',w(62)],['سعر',w(63)],['الرخصة',w(64)],['بعرض',w(65)],['السعر',w(66)]]]},
+  {a:w(67),b:w(78)-.1,lines:[[['يعني',w(67),'m'],['وضّح',w(68)],['الأمور',w(69)],['من',w(70)],['البداية',w(71),'gr']],[['عشان',w(72),'m'],['بعدين',w(73)],['لا',w(74)],['تصير',w(75)]],[['مشكلة',w(76),'r'],['كبيرة',w(77),'r']]]},
+ ]);
+ const e=$('cCost');e.style.left=(540-e.offsetWidth/2)+'px';
+ // «Personal» tag attached to the shop card's top edge, centred
+ const p=$('tPers');$('tPersW').style.left=(540-p.offsetWidth/2)+'px';$('tPersW').style.top='655px';
+}
+function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
+ const A=w(7)-.05,B=w(20)-.05,C=w(29)-.05,D=w(40)-.05,E=w(53)-.05,F=w(78)-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[E,1.025],[E+.01,1],[F,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // scene 1: download page, red ring on the tiny line
+ sh('dl',t<A,w(0)-.15,A-.2,{dy:110,s0:.84});
+ sh('ringP',t>w(5)-.2&&t<A,w(5)-.05,A-.15,{dy:0,s0:1.6,d:.35});
+ // scenes 2–3: the shop sign in that font
+ sh('shop',t>=A-.1&&t<C,A+.05,C-.2,{dy:110,s0:.84});
+ $('sign').style.opacity=eo(P(t,w(15)-.1,.4));
+ sh('cCost',t>w(18)-.2&&t<B,w(18),B-.1,{dy:30,s0:.6});
+ sh('tPersW',t>=B&&t<C,w(24),C-.15,{dy:20,s0:.6});
+ const st=P(t,w(27)-.05,.22);S('stamp',t>=B&&t<C?{o:cl(st*3)*(1-eo(P(t,C-.25,.25))),s:lerp(1.8,1,eo(st)),r:-8}:{o:0});
+ // scene 4: licence
+ sh('lic',t>=C&&t<D,C+.05,D-.1,{dy:100,s0:.86});
+ const tk=(bx,row,tt,good)=>{const p=eo(P(t,tt,.25));const b=$(bx);const col=good?'69,212,131':'255,90,82';b.style.background=p>0?`rgba(${col},${p})`:'transparent';b.style.borderColor=p>.5?(good?'#45D483':'#FF5A52'):'#5A5A63';b.textContent=p>.3?(good?'✓':'✕'):'';$(row).style.background=p>0?`rgba(${col},${.1*p})`:'rgba(255,255,255,.03)';};
+ tk('bP','lP',w(37),true);tk('bC','lC',w(39),false);
+ // scene 5: Google Fonts, gold = open licence badge
+ sh('gf',t>=D&&t<E,D+.05,E-.1,{dy:100,s0:.86});
+ sh('ofl',t>=D&&t<E,w(46),E-.1,{dy:20,s0:.6});sh('cli',t>=D&&t<E,w(50),E-.1,{dy:20,s0:.6});
+ // scenes 6–7: the quote, licence line slides in with its own price tag
+ sh('qt',t>=E&&t<F,E+.05,F-.1,{dy:100,s0:.86});
+ sh('q4',t>=E&&t<F&&t>w(62)-.3,w(63)-.1,F-.1,{dx:-80,dy:0,s0:.95});
+ $('qt').style.height=K(t,[[w(63)-.15,504],[w(63)+.3,598]])[0]+'px';
+ const sq=P(t,w(68)-.05,.22);S('clr',t>=E&&t<F?{o:cl(sq*3)*(1-eo(P(t,F-.25,.25))),s:lerp(1.7,1,eo(sq)),r:-5}:{o:0});
+ // end
+ endFrame(t,F,w(86)-.05);$('endq').style.top='620px';$('endbtn').style.top='1180px';
+ S('lab',{o:t<F?1:1-eo(P(t,F,.3))});
+}
+</script></body></html>

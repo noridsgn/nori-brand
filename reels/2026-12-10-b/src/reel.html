@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* «إنستغرام خرّب جودة تصميمك» · fictional stationery shop «نقطة» (photo: NORI's Gemini image) */
+.post{position:absolute;overflow:hidden;border-radius:18px;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.08)}
+.post img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#post{left:300px;top:690px;width:480px;height:640px}
+#box4k{position:absolute;left:300px;top:690px;width:480px;height:640px;border:4px dashed #FF5A52;border-radius:18px;transform-origin:50% 50%;opacity:0}
+.dim{position:absolute;left:0;right:0;top:-62px;text-align:center;font:700 30px Inter;direction:ltr}
+.vise{position:absolute;top:670px;width:26px;height:680px;border-radius:13px;background:linear-gradient(90deg,#4A4A52,#2A2A30);box-shadow:0 20px 40px rgba(0,0,0,.6);opacity:0}
+#ringBlur{position:absolute;left:316px;top:752px;width:448px;height:118px;border:5px solid #FF5A52;border-radius:60px;opacity:0}
+/* export dialog */
+.dlg{position:absolute;border-radius:30px;background:linear-gradient(180deg,#1E1E23,#16161A);box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.1);direction:ltr;font-family:Inter;overflow:hidden}
+.dlg .bar{height:76px;border-bottom:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 30px;gap:12px}
+.dlg .bar i{width:18px;height:18px;border-radius:50%;background:#3A3A42}
+.dlg .bar b{margin-left:18px;font-weight:600;font-size:28px;color:#C9C9CF}
+#dlg{left:150px;top:720px;width:780px;height:500px}
+.fld{position:absolute;left:50px;right:50px;height:110px;display:flex;align-items:center;gap:26px;font-weight:600;font-size:36px;color:#A9A9B0}
+.fld .in{margin-left:auto;width:330px;height:88px;border-radius:18px;background:#0F0F12;border:2.5px solid #34343B;display:flex;align-items:center;justify-content:flex-end;padding:0 28px;font:700 46px Inter;color:#F2F0EB}
+.fld .in u{text-decoration:none;color:#8D8D93;font-size:30px;margin-left:14px}
+#ratio{position:absolute;left:50px;bottom:40px;height:76px;padding:0 26px;border-radius:999px;border:2.5px solid #45D483;color:#45D483;font:700 34px Inter;display:flex;align-items:center;gap:12px}
+#prev{position:absolute;right:50px;bottom:40px;width:66px;height:88px;border-radius:8px;border:3px solid #F2F0EB;opacity:.8}
+/* PNG vs JPG */
+.tile{position:absolute;left:156px;width:768px;height:160px;border-radius:20px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.08)}
+.tile img{width:100%;height:100%;display:block}
+#tPng{top:760px}#tJpg{top:1090px}
+.fmt{position:absolute;right:156px;height:62px;padding:0 26px;border-radius:999px;font:700 32px Inter;display:flex;align-items:center;direction:ltr;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#pPng{top:680px;background:linear-gradient(180deg,#F1C964,#D9A73A);color:#141414}
+#pJpg{top:1010px;background:rgba(22,22,26,.95);border:2px solid #FF5A52;color:#FF5A52}
+.mk{position:absolute;left:156px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 38px Inter;color:#0C0C0E}
+#mkPng{top:680px;background:#45D483}#mkJpg{top:1010px;background:#FF5A52}
+/* colour profile */
+#cdlg{left:150px;top:680px;width:780px;height:320px}
+.row{position:absolute;left:40px;right:40px;height:92px;border-radius:18px;display:flex;align-items:center;gap:24px;padding:0 26px;font-weight:600;font-size:34px;color:#F2F0EB}
+.row .bx{width:50px;height:50px;border-radius:50%;border:3px solid #5A5A63;display:flex;align-items:center;justify-content:center;font-size:30px;color:#0C0C0E}
+.row .v{margin-left:auto;font:600 28px Plex;color:#8D8D93;direction:rtl}
+#rS{top:100px}#rC{top:204px}
+.mini{position:absolute;top:1060px;width:240px;height:320px}
+#mS{left:584px}#mC{left:256px}
+.mp{position:absolute;top:1010px;height:54px;padding:0 22px;border-radius:999px;font:700 28px Inter;display:flex;align-items:center;gap:10px;background:rgba(22,22,26,.95);direction:ltr;white-space:nowrap}
+/* summary */
+#sum{left:150px;top:700px;width:780px;height:560px;direction:rtl}
+.sr{position:absolute;left:44px;right:44px;height:120px;border-radius:22px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 34px;font-family:Plex;font-weight:700;font-size:44px;color:#F2F0EB}
+.sr .ar{color:#5A5A63;margin:0 22px;font-family:Inter}
+.sr .f{margin-right:auto;height:70px;padding:0 28px;border-radius:999px;border:3px solid #45D483;color:#45D483;font:700 36px Inter;display:flex;align-items:center;direction:ltr}
+#s1{top:110px}#s2{top:254px}
+#s3{top:398px;background:rgba(69,212,131,.1);border-color:rgba(69,212,131,.5)}
+#s3 .ok{width:62px;height:62px;border-radius:50%;background:#45D483;color:#0C0C0E;font:700 36px Inter;display:flex;align-items:center;justify-content:center;margin-left:24px}
+#endbtn{gap:18px}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="tag" id="tgD" style="left:0;width:1080px;text-align:center;top:640px">DESIGN APP · 100%</div>
+ <div class="tag" id="tgI" style="left:0;width:1080px;text-align:center;top:640px;color:#FF5A52">INSTAGRAM</div>
+ <div id="box4k"><div class="dim" style="color:#FF5A52">4000 px</div></div>
+ <div class="vise" id="vL" style="left:262px"></div><div class="vise" id="vR" style="left:792px"></div>
+ <div class="post" id="post"><img src="assets/post-sharp.png"><img id="iBlur" src="assets/post-blur.jpg"><img id="iCrunch" src="assets/post-crunch.jpg"></div>
+ <div id="ringBlur"></div>
+ <div class="tag" id="w1080" style="left:0;width:1080px;text-align:center;top:640px;color:#F2F0EB;font-size:26px">1080 px</div>
+ <div class="chip" id="cBlur" style="left:0;top:1360px;color:#FF5A52">مغبّش</div>
+ <div class="chip" id="cSq" style="left:0;top:1360px;color:#FF5A52">يضغطها بعد</div>
+
+ <div class="dlg a" id="dlg">
+  <div class="bar"><i></i><i></i><i></i><b>Export As · Post</b></div>
+  <div class="fld" style="top:120px">Width<div class="in"><span id="vW"></span><u>px</u></div></div>
+  <div class="fld" style="top:250px">Height<div class="in"><span id="vH"></span><u>px</u></div></div>
+  <div id="ratio">✓ 3:4</div><div id="prev"></div>
+ </div>
+ <div class="chip" id="cUpd" style="left:0;top:1360px;color:#F2F0EB">↻ آخر تحديث</div>
+
+ <div class="post" id="post4" style="left:300px;top:690px;width:480px;height:640px"><img src="assets/post-sharp.png"></div>
+ <div class="tile" id="tPng"><img src="assets/txt-png.png"></div>
+ <div class="tile" id="tJpg"><img src="assets/txt-jpg.jpg"></div>
+ <div class="fmt" id="pPng">PNG</div><div class="fmt" id="pJpg">JPG</div>
+ <div class="mk" id="mkPng">✓</div><div class="mk" id="mkJpg">✕</div>
+
+ <div class="dlg a" id="cdlg">
+  <div class="bar"><i></i><i></i><i></i><b>Color Profile</b></div>
+  <div class="row" id="rS"><div class="bx" id="bS"></div>sRGB<span class="v" id="vS">للشاشة والتلفون</span></div>
+  <div class="row" id="rC"><div class="bx" id="bC"></div>CMYK<span class="v" id="vC">للطباعة</span></div>
+ </div>
+ <div class="post mini" id="mS"><img src="assets/post-sharp.png"></div>
+ <div class="post mini" id="mC"><img src="assets/post-cmyk.jpg"></div>
+ <div class="mp" id="lS" style="color:#45D483;border:2px solid #45D483">✓ sRGB</div>
+ <div class="mp" id="lC" style="color:#FF5A52;border:2px solid #FF5A52">✕ CMYK</div>
+
+ <div class="dlg a" id="sum">
+  <div class="bar" style="direction:ltr"><i></i><i></i><i></i><b>الخلاصة</b></div>
+  <div class="sr" id="s1">كلام وايد<span class="ar">←</span><span class="f">PNG</span></div>
+  <div class="sr" id="s2">أشكال وكلام قليل<span class="ar">←</span><span class="f">JPG</span></div>
+  <div class="sr" id="s3"><span class="ok">✓</span>ودايماً <span class="ltr" style="margin-right:14px">sRGB</span></div>
+ </div>
+</div>
+<div id="lab">EXPORT FOR WHERE IT LIVES</div>
+<div id="hl"></div>
+<div id="endq" style="font-size:62px">أرسل هالفيديو حق صاحبك<br>اللي دايماً ينزّل<br>البوست مغبّش</div>
+<div id="endbtn"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M21 3 L3 10.5 L10 13 L13 20 Z M10 13 L21 3" fill="none" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/></svg>أرسله لصاحبك</div>
+<script src="words.js"></script><script src="../kit/kit.js"></script>
+<script>
+const w=i=>W[i];
+const sh=(id,on,a,b,q={})=>S(id,on?inout(t_,a,b,q):{o:0});let t_=0;
+function centerX(id){const e=$(id);e.style.left=(540-e.offsetWidth/2)+'px';}
+function init(){bgInit('../../nori-brand/tools/bg/bg-grain-gold.jpg');
+ hlInit([
+  {a:w(0),b:w(6)-.05,lines:[[['رفعت',w(0)],['التصميم…',w(1)]],[['والكلام',w(2)],['كله',w(3)],['طلع',w(4)],['مغبّش',w(5),'r']]]},
+  {a:w(6),b:w(18)-.05,lines:[[['إنستغرام',w(6)],['يصغّر',w(7),'r'],['أي',w(8)],['صورة',w(9)]],[['أعرض',w(10)],['من',w(11)],['1080',w(12),'ltr']],[['ولو',w(13),'m'],['فوق',w(14)],['هذا',w(15)],['يضغطها',w(16),'r'],['بعد',w(17)]]]},
+  {a:w(18),b:w(28)-.05,lines:[[['أول',w(18),'m'],['شي:',w(19),'m'],['صدّر',w(20)],['بالمقاس',w(21)]],[['اللي',w(22)],['يبيه:',w(23)]],[['1080',w(24),'gr ltr'],['في',w(25)],['1440',w(26),'gr ltr'],['للبوست',w(27)]]]},
+  {a:w(28),b:w(33)-.05,lines:[[['طبعاً',w(28),'m'],['هذا',w(29)],['في',w(30)],['آخر',w(31)],['تحديث',w(32)]]]},
+  {a:w(33),b:w(48)-.05,lines:[[['ثاني',w(33),'m'],['شي:',w(34),'m'],['التصميم',w(35)],['اللي',w(36)],['فيه',w(37)]],[['كلام',w(38)],['وايد،',w(39)],['صدّره',w(40)]],[['PNG',w(41),'gr ltr'],['مو',w(42)],['JPG',w(43),'r ltr']],[['عشان',w(44),'m'],['الحروف',w(45)],['تطلع',w(46)],['حادة',w(47),'gr']]]},
+  {a:w(48),b:w(52)-.05,lines:[[['والثالث:',w(48),'m'],['خل',w(49)],['الألوان',w(50)],['sRGB',w(51),'gr ltr']]]},
+  {a:w(52),b:w(65)-.05,lines:[[['ملف',w(52)],['CMYK',w(53),'r ltr'],['الألوان',w(54)],['تطلع',w(55)]],[['فيه',w(56)],['غلط',w(57),'r'],['بالتلفون',w(58)]],[['وقلنا',w(59),'m'],['عن',w(60),'m'],['قبل:',w(61),'m'],['إهو',w(62)],['للطباعة',w(64)]]]},
+  {a:w(65),b:w(77)-.05,lines:[[['فالخلاصة:',w(65),'m'],['كلام',w(67)],['وايد',w(68)],['PNG',w(69),'gr ltr']],[['ما',w(70)],['فيه',w(71)],['كلام',w(72)],['وايد',w(73)]],[['وفيه',w(74)],['أشكال',w(75)],['JPG',w(76),'gr ltr']]]},
+  {a:w(77),b:w(83)-.1,lines:[[['بس',w(77),'m'],['لا',w(78)],['تنسى',w(79)]],[['دايماً',w(80)],['يكون',w(81)],['sRGB',w(82),'gr ltr']]]},
+ ]);
+ ['cBlur','cSq','cUpd'].forEach(centerX);
+ $('pPng').style.right='';$('pJpg').style.right='';
+ // format pills attached to each tile's top-right corner, check marks to the top-left corner (same 14px gap)
+ $('pPng').style.left=(924-$('pPng').offsetWidth)+'px';$('pJpg').style.left=(924-$('pJpg').offsetWidth)+'px';
+ $('pPng').style.top='684px';$('pJpg').style.top='1014px';$('mkPng').style.top='684px';$('mkJpg').style.top='1014px';
+ // mini labels centred on their mini post, 18px above it
+ [['lS',584],['lC',256]].forEach(([id,x])=>{const e=$(id);e.style.left=(x+120-e.offsetWidth/2)+'px';e.style.top='988px';});
+}
+function frame(t){t_=t;bgFrame(t,DUR);hlFrame(t);
+ const A=w(6)-.05,B=w(18)-.05,C=w(33)-.05,D=w(48)-.05,E=w(65)-.05,F=w(83)-.1;
+ const cs=K(t,[[0,1],[A,1.03],[A+.01,1],[B,1.03],[B+.01,1],[C,1.03],[C+.01,1],[D,1.03],[D+.01,1],[E,1.025],[E+.01,1],[F,1.02]]);$('stage').style.transform=`scale(${cs[0]})`;
+ // ---- scene 1+2: the post (sharp in the app, blurry on Instagram, then squeezed)
+ const onP=t<B;sh('post',onP,w(0)-.15,B-.25,{dy:110,s0:.82});
+ const blur=eo(P(t,w(4)-.1,.45))*(1-eo(P(t,A,.4)));$('iBlur').style.opacity=blur;
+ sh('tgD',t<w(4)-.1,w(0),w(4)-.15,{dy:20,s0:1});sh('tgI',t>=w(4)-.15&&t<A,w(4)-.1,A-.1,{dy:20,s0:1});
+ sh('ringBlur',t>w(5)-.1&&t<A,w(5)-.05,A-.15,{dy:0,s0:1.5,d:.35});
+ sh('cBlur',t>w(5)-.1&&t<A,w(5),A-.1,{dy:30,s0:.6});
+ // 4000 px box shrinks into the 1080 frame
+ const s4=t>=A&&t<B;const k=K(t,[[w(7)-.05,1.75],[w(7)+.7,1]]);const bx=$('box4k');
+ bx.style.opacity=s4?(1-eo(P(t,w(7)+.6,.3)))*eo(P(t,A,.3)):0;bx.style.transform=`scale(${k[0]})`;
+ sh('w1080',s4&&t>w(11)-.1,w(11),B-.15,{dy:20,s0:.8});
+ // vise squeeze on «يضغطها»
+ const sq=eo(P(t,w(16)-.05,.35))*(1-eo(P(t,B-.3,.3)));
+ S('vL',{o:s4?sq:0,x:-60*(1-sq)});S('vR',{o:s4?sq:0,x:60*(1-sq)});
+ $('post').style.transform+=` scaleX(${1-.04*sq})`;
+ $('iCrunch').style.opacity=s4?eo(P(t,w(16)+.1,.35)):0;
+ sh('cSq',s4&&t>w(16)-.1,w(16)+.05,B-.1,{dy:30,s0:.6});
+ // ---- scene 3: export size
+ const s3=t>=B-.1&&t<C;sh('dlg',s3,B+.05,C-.1,{dy:100,s0:.86});
+ const type=(id,txt,a)=>{const n=Math.floor(cl((t-a)/.3)*txt.length+.0001);$(id).textContent=txt.slice(0,n);};
+ type('vW','1080',w(24));type('vH','1440',w(26));
+ const fW=t>w(24)-.05&&t<w(26)-.05,fH=t>=w(26)-.05;
+ document.querySelectorAll('#dlg .in')[0].style.borderColor=fW?'#45D483':'#34343B';document.querySelectorAll('#dlg .in')[1].style.borderColor=fH?'#45D483':'#34343B';
+ {const r=eo(P(t,w(27),.35));const e=$('ratio');e.style.borderColor=mixc('#45454D','#45D483',r);e.style.color=mixc('#5A5A63','#45D483',r);e.textContent=r>.5?'✓ 3:4':'3:4';e.style.transform=`scale(${1+.12*Math.sin(Math.PI*cl(P(t,w(27),.45)))})`;$('prev').style.borderColor=mixc('#45454D','#F2F0EB',r);}
+ sh('cUpd',t>=w(28)-.1&&t<C,w(28)+.05,C-.1,{dy:30,s0:.6});
+ // ---- scene 4: PNG vs JPG
+ const s4b=t>=C&&t<D;
+ sh('post4',s4b&&t<w(40),C+.05,w(40)-.2,{dy:100,s0:.86});
+ sh('tPng',s4b&&t>w(40)-.3,w(41)-.15,D-.1,{dy:60,s0:.9});sh('tJpg',s4b&&t>w(40)-.3,w(43)-.15,D-.1,{dy:60,s0:.9});
+ sh('pPng',s4b&&t>w(41)-.2,w(41),D-.1,{dy:20,s0:.6});sh('pJpg',s4b&&t>w(43)-.2,w(43),D-.1,{dy:20,s0:.6});
+ sh('mkPng',s4b&&t>w(47)-.2,w(47)-.05,D-.1,{dy:0,s0:.3});sh('mkJpg',s4b&&t>w(46)-.2,w(46),D-.1,{dy:0,s0:.3});
+ // ---- scene 5: colour profile
+ const s5=t>=D&&t<E;sh('cdlg',s5,D+.05,E-.1,{dy:100,s0:.86});
+ const tickR=(bxid,rid,tt,good)=>{const p=eo(P(t,tt,.25));const b=$(bxid);const col=good?'69,212,131':'255,90,82';b.style.background=p>0?`rgba(${col},${p})`:'transparent';b.style.borderColor=p>.5?(good?'#45D483':'#FF5A52'):'#5A5A63';b.textContent=p>.3?(good?'✓':'✕'):'';$(rid).style.background=p>0?`rgba(${col},${.1*p})`:'transparent';};
+ tickR('bS','rS',w(51),true);tickR('bC','rC',w(57),false);
+ $('vC').style.color=t>w(64)-.1?'#F2F0EB':'#8D8D93';$('vS').style.opacity=eo(P(t,w(51),.3));$('vC').style.opacity=eo(P(t,w(62),.3));
+ sh('mS',s5&&t>w(52)-.3,w(52)-.1,E-.1,{dy:80,s0:.85});sh('mC',s5&&t>w(52)-.3,w(53)-.1,E-.1,{dy:80,s0:.85});
+ sh('lS',s5&&t>w(54)-.2,w(54),E-.1,{dy:20,s0:.6});sh('lC',s5&&t>w(57)-.2,w(57),E-.1,{dy:20,s0:.6});
+ // ---- scene 6: the summary
+ const s6=t>=E&&t<F;sh('sum',s6,E+.05,F-.05,{dy:100,s0:.86});$('sum').style.height=K(t,[[w(70)-.2,270],[w(70)+.25,414],[w(80)-.2,414],[w(80)+.25,560]])[0]+'px';$('sum').style.top=K(t,[[w(70)-.2,845],[w(70)+.25,773],[w(80)-.2,773],[w(80)+.25,700]])[0]+'px';
+ sh('s1',s6&&t>w(67)-.3,w(67)-.1,F-.05,{dx:-60,dy:0,s0:.95});sh('s2',s6&&t>w(70)-.3,w(70),F-.05,{dx:-60,dy:0,s0:.95});
+ sh('s3',s6&&t>w(80)-.3,w(80)-.1,F-.05,{dy:40,s0:.9});
+ // ---- end: send
+ endFrame(t,F,w(86)-.05);$('endq').style.top='600px';$('endbtn').style.top='1180px';
+ S('lab',{o:t<F?1:1-eo(P(t,F,.3))});
+}
+</script></body></html>
