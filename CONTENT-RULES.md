@@ -130,6 +130,7 @@ Caption: hook line, «اسحب…», question for comments, DM line, one English
 
 - Kinetic Arabic typography / motion, same identity rules.
 - Prepare everything: script, voice-over text, storyboard, timings. NORI records the voice-over and sends it; then edit and finish.
+- **The «ن» in reels sits centred (x≈540, y≈1565) between the content and the account name, never in the Instagram buttons zone on the right** (NORI 7 Dec: earlier reels used H=(930,…) and it sat on the buttons).
 - **Sound effects: use `sfx/` (Saoud SFX Pack + Ihsan Free SFX Pack, all CC0; Ihsan files start with `ihsan_`).** Pick from `sfx/README.md` (ready picks per moment + full index). SFX sit 12–18 dB under the voice-over; only on key moves, not every animation.
 
 ## Approval

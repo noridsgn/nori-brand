@@ -1,60 +1,55 @@
-# Voice reel · Sat 12 Dec 2026 · الزر صغير على الإصبع
+# Voice reel · Wed 9 Dec 2026 · الأسود طلع رمادي
 
-> **Scorer: 74 / 100** · hook 21/25 · watch time 18/25 · sends 13/20 · saves 13/15 · call to action 9/10 · UI is a newer area for this audience; the wrong-tap first frame does the work.
-> Scored with scoring/rubric.md (nori-dash), 6 Dec.
+> Replaces «الزر صغير على الإصبع» (NORI 7 Dec: rejected, UI/app design is not for graphic designers; old plan kept as plan-rejected-ui.md).
+> Not scored with the rubric yet (nori-dash not reachable from this run): score before recording if possible.
 
-**Style:** 3-Dec method (NORI 6 Dec: every reel from today, because the 3-Dec reels got the most views and interaction): NORI's voice + full animation, no phone footage, no face. The «ن» (characters/nun) at **thumb size**, reacting to each line with its body only. Black background #0C0C0E with noise + **one** texture only (tools/bg). Gold #E6B84C on one element only, green = right, red = wrong, IBM Plex Sans Arabic bold, caption box above the Instagram buttons, light SFX. Ends on the question + «اكتبها بالتعليقات» button. On-screen text follows what he actually says in the recording.
-**Replaces:** the Claude → Figma plan of this slot (kept as plan-figma.md), NORI 6 Dec: Figma plans this week become new educational voice reels.
-**New idea:** touch target size in app/UI design (44 × 44 pt, spacing between buttons). Not in the archive (closest: «كلامك تحت الأزرار» = reel safe area).
-**Fictional brand:** «مشوار» (delivery app).
+**Style:** 3-Dec method: NORI's voice + full animation, no phone footage, no face. The «ن» (characters/nun) at **thumb size**, centred between the content and the account name (x≈540, y≈1565), **never in the Instagram buttons zone**, reacting with its body only. Black background #0C0C0E with noise + **one** texture only (tools/bg). Gold #E6B84C on one element only, green = right, red = wrong, IBM Plex Sans Arabic bold. Ends on the question + «اكتبها بالتعليقات» button. On-screen text follows what he actually says.
+**New idea:** rich black for print. Not in the archive (closest: «الأسود مو أسود واحد» = pure black on screen, not print).
+**Fictional brand:** «فحم» (grill restaurant, black menu).
 
 ## Hook (0–1 s)
-First frame: a phone with the fictional app «مشوار», a thumb taps a tiny «إلغاء» and hits «تأكيد» instead, red flash; the ن facepalms. First word «الزر» at ~0.2 s.
+First frame: the black menu «فحم» on screen (deep black) → the printed menu beside it, washed-out grey; the ن squints. First word «طبعت» at ~0.2 s.
 
-## Voice-over (Kuwaiti, 6 lines, ~23 s)
+## Voice-over (Kuwaiti, 6 lines, ~24 s)
 | # | Target | Line |
 |---|---|---|
-| 1 | 0.0–2.5 s | الزر حلو… بس الإصبع ما يضبطه. |
-| 2 | 2.5–6.5 s | صممته صغير عشان يبين أنيق، والناس قاعدين يضغطون غلط. |
-| 3 | 6.5–10.5 s | أول شي: الزر لا يقل عن 44 في 44 نقطة. هذا اللي تقوله Apple. |
-| 4 | 10.5–15.0 s | ثاني شي: الكلام يقدر يكون صغير، بس مساحة الضغط حوله تكون كبيرة. |
-| 5 | 15.0–19.5 s | والثالث: خل مسافة بين الأزرار، عشان الإصبع ما يضغط اللي جنبه. |
-| 6 | 19.5–23.5 s | كم مرة ضغطت زر غلط بتطبيق؟ اكتب الرقم بالتعليقات. |
-
-On-screen text follows what he actually says in the recording, even off-script.
+| 1 | 0.0–2.5 s | طبعت خلفية سودا… وطلعت رمادي باهت. |
+| 2 | 2.5–6.5 s | لأن الأسود بالطباعة لحاله K 100 بس، وبالمساحات الكبيرة يطلع ضعيف. |
+| 3 | 6.5–11.0 s | أول شي: المساحات الكبيرة خلها Rich Black: C 60، M 40، Y 40، K 100. |
+| 4 | 11.0–15.5 s | ثاني شي: الكلام الصغير خله K 100 بس، عشان ما يطلع مغبّش لو الألوان زاغت شوي. |
+| 5 | 15.5–20.0 s | والثالث: لا تحط الألوان كلها 100، الحبر يزيد والورق يتلطخ. |
+| 6 | 20.0–24.0 s | طبعت أسود وطلع رمادي قبل؟ اكتب «إي» أو «لا» بالتعليقات. |
 
 ## Storyboard (all animation, no footage)
-| Shot | Time | On screen | ن (thumb size, body only) |
+| Shot | Time | On screen | ن |
 |---|---|---|---|
-| 1 | 0–2.5 | thumb misses «إلغاء», hits «تأكيد» (red flash) | facepalm |
-| 2 | 2.5–6.5 | a tiny elegant button, a big thumb circle covers it and the next one | measures with its arms |
-| 3 | 6.5–10.5 | a 44 × 44 pt box snaps around the button | nods; gold = the 44 box |
-| 4 | 10.5–15 | small label stays small, an invisible hit area grows around it (dashed) | stretches wide |
-| 5 | 15–19.5 | two buttons push apart, a gap appears | pushes them apart |
-| 6 | 19.5–23.5 | question card + button | waves the dot |
+| 1 | 0–2.5 | screen menu (deep black) vs printed menu (grey), red ring on the grey | squints |
+| 2 | 2.5–6.5 | CMYK sliders: only K at 100, C M Y at 0; a big grey swatch | thinks |
+| 3 | 6.5–11 | C 60 · M 40 · Y 40 slide up, the swatch turns deep black; gold = the «Rich Black» label | OK (green) |
+| 4 | 11–15.5 | small text in rich black: colour plates shift 1 mm → blurry halo (red); same text K 100 only → sharp (green) | leans in |
+| 5 | 15.5–20 | all four at 100 (400%): ink drips / smudge on the paper, red ✕ | warns |
+| 6 | 20–24 | question card + button | laughs, dot bounces |
 
-Gold: one element only (marked above); everything else ivory / green / red. Background: black + noise + one texture.
+## Sound
+light ticks on the sliders, a soft thud when black turns deep, error on the smudge.
 
-## Music & sound
-UI clicks −22 dB; an error buzz on the wrong tap, a soft tick on the fix
-
-## Cover (designed separately, never a frame)
-a thumb over two tiny buttons, text centred «الزر صغير على الإصبع» (text centred for the 3:4 grid crop).
+## Cover (designed separately, never a frame; «كرتك بدقيقة» layout)
+two menus tilted: grey (✕) and deep black (✓); text «الأسود طلع رمادي»; full «ن» below in a new pose.
 
 ## Call to action
-One only: comment (a number).
+One only: comment (one-word yes/no).
 
 ## Caption
-الزر حلو… بس الإصبع ما يضبطه 👆🏻
+طبعت خلفية سودا… وطلعت رمادي باهت 🖤
 
-1. الزر لا يقل عن 44 × 44 نقطة (Apple)
-2. الكلام يصير صغير، بس مساحة الضغط كبيرة
-3. خل مسافة بين الأزرار
+1. المساحات الكبيرة: Rich Black (C 60 · M 40 · Y 40 · K 100)
+2. الكلام الصغير: K 100 بس، عشان يطلع حاد
+3. لا تحط الألوان كلها 100، الحبر يزيد والورق يتلطخ
 
-كم مرة ضغطت زر غلط بتطبيق؟ اكتب الرقم بالتعليقات 👇🏻
+طبعت أسود وطلع رمادي قبل؟ اكتب «إي» أو «لا» بالتعليقات 👇🏻
 
-«مشوار» براند وهمي سويته للتوضيح.
+«فحم» براند وهمي سويته للتوضيح.
 
-Design for thumbs, not cursors.
+Black isn't just K.
 
-#تصميم #UI #تصميم_تطبيقات #مصمم_جرافيك #تصميم_جرافيك
+#تصميم #طباعة #مصمم_جرافيك #تصميم_جرافيك #تصميم_مطبوعات #printdesign
