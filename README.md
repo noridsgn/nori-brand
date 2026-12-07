@@ -10,7 +10,7 @@ Source files for the «نوري | NORI» identity, kept here so every content se
 | `fonts/` | IBM Plex Sans Arabic (all weights), Inter, Inter Display |
 | `tokens/tokens.json` | Colour, type, spacing and radius tokens |
 | `templates/` | HTML templates for posts, stories, profile grid, card, portfolio pages |
-| `sfx/` | 715 sound effects (WAV, CC0, Saoud SFX Pack) for editing reels — see `sfx/README.md` for picks and the full index |
+| `sfx/` | 783 sound effects (WAV, CC0: Saoud SFX Pack + Ihsan Free SFX Pack, files `ihsan_*`) for editing reels — see `sfx/README.md` for picks and the full index |
 | `tools/nori-carousel/` | **NORI Carousel**: our Windows app for seamless Instagram carousels (one design across up to 5 slides, images + video + Arabic text). How we use it: [`docs/nori-carousel-workflow.md`](docs/nori-carousel-workflow.md) |
 
 ## Updates since the brand book

@@ -1,23 +1,24 @@
-# مكتبة المؤثرات الصوتية (SFX) — Saoud SFX Pack
+# مكتبة المؤثرات الصوتية (SFX) — Saoud SFX Pack + Ihsan Free SFX Pack
 
-715 مؤثر صوتي، كلها **WAV · 48kHz · ستيريو · 16-bit**، جاهزة للمونتاج (Premiere / CapCut / After Effects).
+783 مؤثر صوتي (715 من سعود + 68 من إحسان)، كلها **WAV · 48kHz · ستيريو · 16-bit**، جاهزة للمونتاج (Premiere / CapCut / After Effects).
 المصدر: Saoud SFX Pack من @saoudalajme. الرخصة **CC0** (مجاني للاستخدام التجاري، وما يحتاج كريدت) — شوف `LICENSE.txt`.
+وحزمة إحسان العبسي (ihsanalapsi.dev) بعد **CC0**؛ ملفاتها تبدأ بـ `ihsan_` وموزعة على نفس المجلدات، والكريدت بـ `CREDITS-Ihsan-CC0.md`.
 
 ## الأقسام
 
 | المجلد | العدد | حق شنو |
 | --- | --- | --- |
-| `01 انتقالات - Transitions` | 55 | ووش وسوايب بين اللقطات، دخول وطلوع الكلام |
-| `02 ضربات - Impacts` | 122 | ضربة لما يطلع رقم أو كلمة كبيرة، بيس دروب، ستينجر |
-| `03 تصاعد - Risers` | 28 | رايزر قبل الكشف (Before → After)، داون لفتر بعده |
-| `04 واجهات ونقرات - UI & Clicks` | 149 | نقرات، تكة كتابة، بوب، سويتش — للواجهات والكلام اللي ينكتب |
-| `05 نغمات - Chimes & Tones` | 41 | دينق، سباركل، تأكيد — لحظة «الحل» والنتيجة |
+| `01 انتقالات - Transitions` | 63 | ووش وسوايب بين اللقطات، دخول وطلوع الكلام |
+| `02 ضربات - Impacts` | 131 | ضربة لما يطلع رقم أو كلمة كبيرة، بيس دروب، ستينجر |
+| `03 تصاعد - Risers` | 32 | رايزر قبل الكشف (Before → After)، داون لفتر بعده |
+| `04 واجهات ونقرات - UI & Clicks` | 167 | نقرات، تكة كتابة، بوب، سويتش — للواجهات والكلام اللي ينكتب |
+| `05 نغمات - Chimes & Tones` | 52 | دينق، سباركل، تأكيد — لحظة «الحل» والنتيجة |
 | `06 تنبيهات وأخطاء - Alerts` | 8 | صوت غلط — لحظة «الغلط» بالمقارنات |
-| `07 خيال علمي - Sci-Fi` | 103 | ليزر، فورس فيلد، محركات — حركات تقنية وسكان |
-| `08 فولي وحركة - Foley` | 124 | خطوات، أبواب، كروت، تشيبس — أصوات واقعية |
+| `07 خيال علمي - Sci-Fi` | 109 | ليزر، فورس فيلد، محركات — حركات تقنية وسكان |
+| `08 فولي وحركة - Foley` | 136 | خطوات، أبواب، كروت، تشيبس — أصوات واقعية |
 | `09 موسيقى قصيرة - Jingles` | 85 | جينقلز قصيرة حق النهاية أو اللوقو |
 
-الأسماء اللي تبدأ بـ `impact_ interface_ ui_ digital_ sci_ rpg_ casino_ music_` من Kenney، والباقي (whoosh, swipe, riser…) أصلية من سعود.
+الأسماء اللي تبدأ بـ `impact_ interface_ ui_ digital_ sci_ rpg_ casino_ music_` من Kenney، والباقي (whoosh, swipe, riser…) أصلية من سعود. اللي تبدأ بـ `ihsan_` من حزمة إحسان.
 
 ## اختيارات جاهزة حق ريلز @nori.dsgn
 
@@ -35,6 +36,18 @@
 | «الحل» / النتيجة | `05/soft_chime.wav`, `05/sparkle.wav`, `05/interface_confirmation_*` |
 | النهاية واللوقو | `02/low_thud.wav` أو جينقل قصير من `09` |
 
+### إضافات حزمة إحسان (`ihsan_`)
+
+| اللحظة بالريل | جرّب |
+| --- | --- |
+| باص عميق تحت كشف كبير أو رقم | `02/ihsan_sub_boom_05_super_low_bass_hit_kick_drum.wav`, `02/ihsan_sub_boom_04_boom.wav` |
+| غليتش (شي «خربان» أو انتقال تقني) | `07/ihsan_glitch_02_vhs_glitch.wav`, `07/ihsan_glitch_01_glitch_01.wav` |
+| لقطة شاشة / «صوّر التصميم» | `08/ihsan_shutter_01_camera_shutter.wav`, `08/ihsan_shutter_05_camera_shutter_analogue_film_slr_1_4_01.wav` |
+| ورقة تنقلب أو تنشق (قبل/بعد) | `08/ihsan_paper_03_paper_flip_1.wav`, `08/ihsan_paper_05_ripping_paper.wav` |
+| عنصر ينزلق داخل الشاشة | `01/ihsan_slide_05_woosh_slide_in_2_longer.wav` |
+| إشعار / رسالة توصل | `05/ihsan_notification_02_chime_notification.wav`, `05/ihsan_notification_05_notification_sound.wav` |
+| كتابة كيبورد حقيقية (برومت ينكتب) | `04/ihsan_typing_01_keyboard_typing_tapping.wav` |
+
 ## نصايح المونتاج
 
 - الصوت (الفويس أوفر) أهم شي: خل المؤثرات تحت الصوت بـ 12–18 dB تقريباً، والموسيقى أوطى (≈ ‎-22 dB).
@@ -46,6 +59,8 @@
 
 - رتّبنا المجلدات: بالزيب الأصلي كل الأقسام كانت داخل مجلد «03 تصاعد - Risers» و«01 انتقالات» داخل «02 ضربات»، وكان فيه مجلدين «New folder» فاضيين. الحين كل قسم بمجلده على نفس المستوى، والمجلدات الفاضية انشالت. ما تغيّر أي ملف صوت.
 - فيه 4 ملفات مكررة (نفس الصوت بالضبط): `whoosh_soft_2` = `whoosh_air_2`، `whoosh_soft_3` = `whoosh_air_3`، `impact_footstep_carpet_002` = `_001`، `impact_footstep_carpet_004` = `_003`. خليناهم مثل ما هم.
+
+- حزمة إحسان كانت MP3، حوّلناها WAV · 48kHz · ستيريو · 16-bit عشان تمشي مع الباقي (الصوت نفسه ما تعدّل، والملفات المونو صارت ستيريو بنفس الصوت بالقناتين). انتبه: `ihsan_tick_04_ticking_clock.wav` أصله 11kHz فجودته واطية، وبعض الملفات أطول من اللازم (فيها سكوت أو أكثر من ضربة)، قصّ اللي تحتاجه بس. الأسماء اللي فيها «5 seconds» مو بالضرورة نفس المدة، شوف الفهرس تحت.
 
 ---
 
@@ -810,3 +825,112 @@
 | `music_jingles_s_t_e_e_l14.wav` | 1.38s |
 | `music_jingles_s_t_e_e_l15.wav` | 0.94s |
 | `music_jingles_s_t_e_e_l16.wav` | 0.91s |
+
+---
+
+# حزمة إحسان (Ihsan Free SFX Pack) — 68 مؤثر
+
+انضافت 7 ديسمبر 2026. كل ملفاتها تبدأ بـ `ihsan_` وموزعة على نفس المجلدات فوق (ما سوينا مجلد جديد). الكريدت والمصادر بـ `CREDITS-Ihsan-CC0.md`.
+
+## 01 انتقالات - Transitions — Ihsan (8)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_slide_04_slide.wav` | 4.14s |
+| `ihsan_slide_05_woosh_slide_in_2_longer.wav` | 0.95s |
+| `ihsan_whoosh_01_deep_whoosh_1.wav` | 3.16s |
+| `ihsan_whoosh_02_swosh_swoosh_whoosh_air_sound_free_high_.wav` | 0.49s |
+| `ihsan_whoosh_03_swipe_whoosh.wav` | 0.45s |
+| `ihsan_whoosh_04_cartoony_whooshes.wav` | 2.35s |
+| `ihsan_whoosh_05_processed_swish_swoosh_whoosh.wav` | 5.80s |
+| `ihsan_whoosh_06_13th_whoosh_swing_sound.wav` | 0.52s |
+
+## 02 ضربات - Impacts — Ihsan (9)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_impact_02_impact_hit_at_soft_but_big_material.wav` | 1.34s |
+| `ihsan_impact_04_hit_me.wav` | 3.92s |
+| `ihsan_impact_06_metal_impact.wav` | 1.79s |
+| `ihsan_sub_boom_01_sub_bass_4_secondsssss.wav` | 2.44s |
+| `ihsan_sub_boom_02_sub_bass_5_secondsssss.wav` | 1.91s |
+| `ihsan_sub_boom_03_sub_bass_3_secondsssss.wav` | 1.33s |
+| `ihsan_sub_boom_04_boom.wav` | 1.62s |
+| `ihsan_sub_boom_05_super_low_bass_hit_kick_drum.wav` | 0.33s |
+| `ihsan_sub_boom_06_sub_bass_2_secondsssss.wav` | 0.79s |
+
+## 03 تصاعد - Risers — Ihsan (4)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_riser_01_riser.wav` | 2.00s |
+| `ihsan_riser_02_energy_riser.wav` | 1.93s |
+| `ihsan_riser_03_metallic_horror_riser_fx.wav` | 4.25s |
+| `ihsan_riser_06_sfx_thrilling_build_up_and_hit_4_made_at.wav` | 3.83s |
+
+## 04 واجهات ونقرات - UI & Clicks — Ihsan (18)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_pop_01_pop_made_by_duffybro.wav` | 2.19s |
+| `ihsan_pop_02_pop_aif.wav` | 3.09s |
+| `ihsan_pop_03_balloon_pop_christmas_cracker_confetti_c.wav` | 0.35s |
+| `ihsan_pop_04_pop_sound.wav` | 0.24s |
+| `ihsan_pop_05_3_popping_pops.wav` | 3.52s |
+| `ihsan_tick_01_ticking_clock.wav` | 3.66s |
+| `ihsan_tick_02_clock_ticking.wav` | 5.92s |
+| `ihsan_tick_03_loopable_ticking_clock.wav` | 3.99s |
+| `ihsan_tick_04_ticking_clock.wav` | 2.01s |
+| `ihsan_tick_05_metal_tick_1.wav` | 0.15s |
+| `ihsan_typing_01_keyboard_typing_tapping.wav` | 4.14s |
+| `ihsan_typing_02_keyboard_typing_001.wav` | 3.65s |
+| `ihsan_ui_click_01_ui_click.wav` | 0.60s |
+| `ihsan_ui_click_02_sfx_ui_button_click.wav` | 0.16s |
+| `ihsan_ui_click_03_menu_scroll_selection_sound.wav` | 0.22s |
+| `ihsan_ui_click_04_correct_blips.wav` | 4.18s |
+| `ihsan_ui_click_05_click_tick.wav` | 0.15s |
+| `ihsan_ui_click_06_ui_click.wav` | 0.35s |
+
+## 05 نغمات - Chimes & Tones — Ihsan (11)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_notification_01_notification_sound.wav` | 0.69s |
+| `ihsan_notification_02_chime_notification.wav` | 0.32s |
+| `ihsan_notification_03_doorbell_notification.wav` | 2.67s |
+| `ihsan_notification_04_phone_notification.wav` | 1.89s |
+| `ihsan_notification_05_notification_sound.wav` | 0.42s |
+| `ihsan_notification_06_scifi_inspect_sound_ui_or_in_game_notifi.wav` | 2.47s |
+| `ihsan_sparkle_01_sparkle_loop.wav` | 3.43s |
+| `ihsan_sparkle_02_sparkling_star_01.wav` | 2.80s |
+| `ihsan_sparkle_03_sparkling_star_04.wav` | 4.04s |
+| `ihsan_sparkle_04_sparkling_star_05.wav` | 4.54s |
+| `ihsan_sparkle_05_sparkle.wav` | 2.76s |
+
+## 07 خيال علمي - Sci-Fi — Ihsan (6)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_glitch_01_glitch_01.wav` | 0.40s |
+| `ihsan_glitch_02_vhs_glitch.wav` | 1.21s |
+| `ihsan_glitch_03_glitch_corruption.wav` | 1.34s |
+| `ihsan_glitch_04_glitched_sound_1.wav` | 0.64s |
+| `ihsan_glitch_05_glitch_noise_1_electrical_transmission_p.wav` | 1.57s |
+| `ihsan_glitch_06_odd_glitch.wav` | 2.68s |
+
+## 08 فولي وحركة - Foley — Ihsan (12)
+
+| الملف | المدة |
+| --- | --- |
+| `ihsan_paper_01_paper_crumpled_001.wav` | 3.14s |
+| `ihsan_paper_02_paper_flip_3.wav` | 0.50s |
+| `ihsan_paper_03_paper_flip_1.wav` | 0.44s |
+| `ihsan_paper_04_paper_flip_2.wav` | 0.50s |
+| `ihsan_paper_05_ripping_paper.wav` | 1.96s |
+| `ihsan_paper_06_papers_flapping_intense.wav` | 3.67s |
+| `ihsan_shutter_01_camera_shutter.wav` | 0.30s |
+| `ihsan_shutter_02_camera_shutter_click.wav` | 1.56s |
+| `ihsan_shutter_03_1_100_second_camera_shutter.wav` | 0.74s |
+| `ihsan_shutter_04_c220_camera_shutter_release.wav` | 0.97s |
+| `ihsan_shutter_05_camera_shutter_analogue_film_slr_1_4_01.wav` | 0.67s |
+| `ihsan_shutter_06_camera_shutter_analogue_film_slr_1_4_02.wav` | 0.63s |
