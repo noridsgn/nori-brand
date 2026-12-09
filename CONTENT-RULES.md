@@ -140,3 +140,7 @@ Caption: hook line, «اسحب…», question for comments, DM line, one English
 Nothing publishes without NORI's approval. Carousels go to Metricool as posts for review.
 
 - Kuwaiti words only, no Saudi words: «تلفون» not «جوال».
+
+## Stage 2 (from 10 Dec 2026)
+- **Daily reel method** (approved 9 Dec, reference reels/2026-12-10-c): script in NORI's words on «reel 8 blocks» (hook for scrollers, clear open loops, no deep details) → NORI records standing, energetic → one Gemini photo per line (copy-ready prompts, shared style suffix) used as the **backdrop**, while the hero is 3D motion that **reacts to each key word** → real refractive glass, glass «ن» in the ending → smooth overlapping transitions (no hard cuts) → white/gold word-timed captions, dark text inside light boxes → code SFX, −14 LUFS. Photos alone = rejected (v3).
+- **Stage-2 cover «العدسة»** (approved 9 Dec): full-bleed reel photo, big liquid-glass lens in the centre, text right on one 96 px margin (brand label, two-tone title, one grey line, nothing else), everything straight, the «ن» complete below with a new pose each time. Rejected: frosted-glass panels, tilted cards, info chips, the static dot background. When NORI says «كفر», the team designs it on these rules without asking step by step.

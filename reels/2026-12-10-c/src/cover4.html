@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;src:url(../../../fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(../../../fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../../fonts/Inter-SemiBold.otf);font-weight:600}
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,GOLD='#E6B84C';
+const IMG=new URLSearchParams(location.search).get('img')||'04.jpg';
+const CARD={x:150,y:300,w:780,h:1060,r:36};
+const P={x:CARD.x+34,y:CARD.y+CARD.h-34-350,w:CARD.w-68,h:350,r:30};
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function cover(c,im,x,y,w,h,ax=.5,ay=.5){const ia=im.width/im.height,ca=w/h;let sw,sh;if(ia>ca){sh=im.height;sw=sh*ca}else{sw=im.width;sh=sw/ca}c.drawImage(im,(im.width-sw)*ax,(im.height-sh)*ay,sw,sh,x,y,w,h);}
+window.run=async()=>{
+ await document.fonts.load('700 100px Plex','م');await document.fonts.load('500 40px Plex','م');await document.fonts.load('600 22px Inter','L');
+ const im=new Image();im.src=IMG;await im.decode();
+ const LX=540,LY=1010,LR=300;           // lens
+ const MR=984;                          // right text margin (96px)
+ // 1) full-bleed photo
+ const bc=document.createElement('canvas');bc.width=W;bc.height=H;const b=bc.getContext('2d');
+ cover(b,im,0,0,W,H,.5,.45);
+ b.fillStyle='rgba(12,12,14,.28)';b.fillRect(0,0,W,H);
+ let g=b.createLinearGradient(0,0,0,760);g.addColorStop(0,'rgba(12,12,14,.96)');g.addColorStop(.72,'rgba(12,12,14,.86)');g.addColorStop(1,'rgba(12,12,14,0)');b.fillStyle=g;b.fillRect(0,0,W,760);
+ g=b.createLinearGradient(0,1300,0,H);g.addColorStop(0,'rgba(12,12,14,0)');g.addColorStop(.5,'rgba(12,12,14,.85)');g.addColorStop(1,'rgba(12,12,14,.97)');b.fillStyle=g;b.fillRect(0,1300,W,H-1300);
+ const vg=b.createRadialGradient(540,1000,420,540,1000,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');b.fillStyle=vg;b.fillRect(0,0,W,H);
+ // 2) text: right-aligned on one margin, baselines on an 8px grid
+ const tc=document.createElement('canvas');tc.width=W;tc.height=H;const t=tc.getContext('2d');
+ t.direction='rtl';t.textAlign='right';
+ t.font='600 26px Plex';t.fillStyle=GOLD;t.fillText('نوري | NORI',MR,328);
+ t.fillStyle='rgba(242,240,235,.18)';t.fillRect(MR-56,352,56,3);
+ t.font='700 124px Plex';t.fillStyle='#F2F0EB';const a1='المستوى ';t.fillText(a1,MR,496);const wa=t.measureText(a1).width;t.fillStyle=GOLD;t.fillText('الثاني',MR-wa,496);
+ t.font='500 42px Plex';t.fillStyle='rgba(242,240,235,.7)';t.fillText('اللي بعد الأساسيات',MR,576);
+ // 3) liquid-glass lens
+ const gl=document.getElementById('gl').getContext('webgl',{preserveDrawingBuffer:true});
+ const vs=`attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}`;
+ const fs=`precision highp float;varying vec2 uv;uniform sampler2D B,T;uniform vec2 res,C;uniform float R;
+ vec3 bgAt(vec2 px){return texture2D(B,clamp(px/res,0.,1.)).rgb;}
+ void main(){vec2 px=vec2(uv.x*res.x,(1.-uv.y)*res.y);vec3 col=bgAt(px);vec2 lp=px-C;float r=length(lp);float d=r-R;
+  // soft contact shadow + gold caustic under the lens
+  col*=1.-.45*exp(-pow(length((px-C-vec2(0.,R*.95))/vec2(R*1.05,R*.22)),2.)) ;
+  col+=vec3(.9,.7,.3)*.22*exp(-pow(length((px-C-vec2(0.,R*1.02))/vec2(R*.45,R*.08)),2.));
+  if(d<0.){vec2 n=lp/max(r,1e-3);float z=sqrt(max(0.,1.-pow(r/R,2.)));
+   float edge=pow(1.-z,1.6);
+   vec2 base=C+lp*.55;                 // magnify the centre
+   vec2 off=-n*edge*R*.55;              // strong bend near the rim
+   vec3 rf;rf.r=bgAt(base+off*1.0).r;rf.g=bgAt(base+off*1.05).g;rf.b=bgAt(base+off*1.11).b;
+   rf*=1.05;
+   vec2 L=normalize(vec2(-.6,-.8));float spec=pow(max(dot(n,L),0.),4.)*pow(edge,1.2);
+   rf+=vec3(1.,.95,.85)*spec*.85;
+   float hl=exp(-pow(length((lp-vec2(-R*.38,-R*.42))/vec2(R*.22,R*.12)),2.));rf+=vec3(1.)*hl*.35;
+   float rim=1.-smoothstep(0.,3.,-d);rf+=vec3(1.,.93,.8)*rim*(.35+.65*max(dot(n,L),0.));
+   rf+=vec3(1.)*pow(edge,3.)*.06;
+   col=rf;}
+  vec4 tx=texture2D(T,px/res);col=mix(col,tx.rgb,tx.a);gl_FragColor=vec4(col,1.);}`;
+ const S=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;};
+ const pr=gl.createProgram();gl.attachShader(pr,S(gl.VERTEX_SHADER,vs));gl.attachShader(pr,S(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,2,gl.FLOAT,false,0,0);
+ const tx=(u,src)=>{const t_=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t_);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);};
+ tx(0,bc);tx(1,tc);const U=n=>gl.getUniformLocation(pr,n);
+ gl.uniform1i(U('B'),0);gl.uniform1i(U('T'),1);gl.uniform2f(U('res'),W,H);gl.uniform2f(U('C'),LX,LY);gl.uniform1f(U('R'),LR);
+ gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;};
+</script></body></html>
