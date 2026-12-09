@@ -15,4 +15,4 @@ Approved by NORI on 9 Dec («خلاص تمام اعتمد»). This reel is the r
 - Expert feedback applied: energetic voice, hook for scrollers, no deep details, script in NORI's own words.
 
 ## Status
-Not on Metricool. NORI may boost it as an ad if it doesn't take off in the first 2 hours.
+Scheduled on Metricool: Thu 10 Dec 15:00 Kuwait (id 460928283). NORI may boost it as an ad if it does not take off in the first 2 hours.
