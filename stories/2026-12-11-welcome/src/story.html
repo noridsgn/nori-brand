@@ -32,7 +32,8 @@ window.run=async()=>{
   two(t,470,104,'هلا والله','');two(t,600,104,'','بالمصممين اليدد');
   t.font='500 42px Plex';t.fillStyle='rgba(242,240,235,.72)';t.fillText('من أمس انضم لنا أكثر من 80 مصمم',MR,690);
   // the number behind the lens
-  b.save();b.textAlign='center';b.font='700 150px Inter';b.fillStyle=GOLD;b.shadowColor='rgba(230,184,76,.6)';b.shadowBlur=50;b.filter='blur(1.5px)';b.fillText('+80',540,1112);b.restore();
+  t.save();t.textAlign='center';t.direction='ltr';t.font='700 176px Inter';t.fillStyle=GOLD;t.fillText('+80',540,1122);t.restore();
+  b.save();b.textAlign='center';b.direction='ltr';b.font='700 176px Inter';b.filter='blur(28px)';b.fillStyle='rgba(230,184,76,.55)';b.fillText('+80',540,1122);b.restore();
   shapes=[[540,1060,270,270,270,1]];
  }
  if(SC==2){
@@ -64,9 +65,9 @@ window.run=async()=>{
    float sh=sdR(lp-vec2(0.,22.),h,r);col*=1.-.38*(1.-smoothstep(-10.,60.,sh))*step(0.,d);
    if(d<0.){float e=1.,bev=min(min(h.x,h.y),110.);
     vec2 eps=vec2(1.,0.);vec2 n=normalize(vec2(sdR(lp+eps.xy,h,r)-sdR(lp-eps.xy,h,r),sdR(lp+eps.yx,h,r)-sdR(lp-eps.yx,h,r))+1e-5);
-    float edge=pow(1.-clamp(-d/bev,0.,1.),2.2);
-    vec2 base=C+lp*mix(1.,.85,mag);
-    vec2 off=-n*edge*bev*(.9+.6*mag);
+    float edge=pow(1.-clamp(-d/bev,0.,1.),mag>.5?3.2:2.2);
+    vec2 base=C+lp*mix(1.,.9,mag);
+    vec2 off=-n*edge*bev*(.9-.45*mag);
     vec3 rf;rf.r=bgAt(base+off).r;rf.g=bgAt(base+off*1.06).g;rf.b=bgAt(base+off*1.12).b;
     rf=rf*1.04+vec3(.02);
     vec2 L=normalize(vec2(-.6,-.8));float sp=max(dot(n,L),0.);
