@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ستوري الترحيب · 11 ديسمبر</title>
+<meta name="claude:search" content="A gallery of three Instagram story frames for the nori.dsgn account, welcoming new followers with liquid glass, gold and black. Each frame has its own download button. Story set, review page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm studio review · IDEA a lightbox of 3 phone stories in order · PICTURE the frames themselves
+   COLOUR #0C0C0E + #E6B84C · TYPE IBM Plex Sans Arabic · LAYOUT title, ordered snap gallery, notes */
+:root{color-scheme:dark;--bg:#0C0C0E;--ink:#F2F0EB;--mute:rgba(242,240,235,.6);--gold:#E6B84C;--line:rgba(242,240,235,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:clamp(28px,4vw,56px) max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.lab{color:var(--gold);font-weight:500;font-size:14px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:6px 0 8px;text-wrap:balance}
+header p{color:var(--mute);margin:0;max-width:62ch}
+</style>
+<header><div class="lab">نوري | NORI · ستوري الجمعة 11 ديسمبر</div><h1>ستوري الترحيب بالمتابعين اليدد</h1>
+<p>3 شاشات بالترتيب، 1080×1920. نزلها بنفس الترتيب، وحط ستيكر التصويت بالشاشة 3 داخل لوح الزجاج.</p></header>
+<style>
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(5vw,16px);max-width:1240px;margin:auto}
+.card{flex:0 0 min(300px,78vw);scroll-snap-align:center;display:flex;flex-direction:column;gap:12px}
+.card img{width:100%;aspect-ratio:9/16;border-radius:22px;border:1px solid var(--line);display:block;background:#000}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.n{color:var(--gold);font-weight:700}.t{font-weight:500}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:#0C0C0E;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.msg{font-size:13px;color:var(--mute);min-height:20px}
+</style>
+<section class="gal" id="gal"></section>
+<style>
+.notes{max-width:1240px;margin:auto;padding:8px max(5vw,16px) 56px;color:var(--mute)}
+.notes b{color:var(--ink)}
+</style>
+<section class="notes">
+<p><b>الشاشة 1:</b> زجاج سائل حقيقي فوق «+80»، والـ«ن» تضحك. <b>الشاشة 2:</b> الوعد والمحاور الـ 3. <b>الشاشة 3:</b> ستيكر التصويت بخياراته الـ 3: تفكيك تصاميم حقيقية · الـ AI بالتصميم · شغل المصمم الحقيقي.</p>
+</section>
+<script>
+{
+const items=[["01","الترحيب","story-01.png"],["02","الوعد","story-02.png"],["03","التصويت","story-03.png"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=items.map(([n,t,f])=>`<div class="card"><img src="${f}" alt="ستوري ${n}"><div class="row"><span><span class="n">${n}</span> <span class="t">${t}</span></span><button data-f="${f}" hidden>تحميل</button></div><div class="msg"></div></div>`).join('');
+let dl=null;
+window.claude?.use?.("downloads").then(d=>{dl=d;if(dl)document.querySelectorAll('button[data-f]').forEach(b=>b.hidden=false);}).catch(()=>{});
+gal.addEventListener('click',async e=>{const b=e.target.closest('button[data-f]');if(!b||!dl)return;const m=b.closest('.card').querySelector('.msg');
+ try{m.textContent='جاري التحميل…';const blob=await (await fetch(b.dataset.f)).blob();await dl.save({filename:'nori-story-'+b.dataset.f,data:blob});m.textContent='تم ✓';}
+ catch(err){m.textContent='ما تم التحميل، جرب مرة ثانية';}});
+}
+</script>
+</body></html>
