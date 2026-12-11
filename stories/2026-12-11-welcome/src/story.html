@@ -19,8 +19,8 @@ window.run=async()=>{
  const im=await load(cfg.img), nn=await load(cfg.nun);
  // ---- background layer
  const bc=document.createElement('canvas');bc.width=W;bc.height=H;const b=bc.getContext('2d');
- cover(b,im,0,0,W,H,.5,cfg.ay);
- b.fillStyle='rgba(12,12,14,.30)';b.fillRect(0,0,W,H);
+ if(SC==2)b.filter='blur(14px)';cover(b,im,-40,-40,W+80,H+80,.5,cfg.ay);b.filter='none';
+ b.fillStyle=SC==2?'rgba(12,12,14,.55)':'rgba(12,12,14,.30)';b.fillRect(0,0,W,H);
  let g=b.createLinearGradient(0,0,0,820);g.addColorStop(0,'rgba(12,12,14,.97)');g.addColorStop(.7,'rgba(12,12,14,.88)');g.addColorStop(1,'rgba(12,12,14,0)');b.fillStyle=g;b.fillRect(0,0,W,820);
  g=b.createLinearGradient(0,1330,0,H);g.addColorStop(0,'rgba(12,12,14,0)');g.addColorStop(.45,'rgba(12,12,14,.88)');g.addColorStop(1,'rgba(12,12,14,.98)');b.fillStyle=g;b.fillRect(0,1330,W,H-1330);
  const vg=b.createRadialGradient(540,1050,420,540,1050,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');b.fillStyle=vg;b.fillRect(0,0,W,H);
