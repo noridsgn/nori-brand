@@ -2,6 +2,14 @@
 
 Read this, `README.md` and `BRAND.md` before designing anything.
 
+## NORI's rules (13 Dec 2026, meetings/2026-12-13-schedule-and-usage.md) — newest, override everything below
+- **Concepts come from NORI only.** The team never proposes a concept post; the Tue concept «طيّة» is dropped.
+- **3 carousels a week: Tue, Thu, Sat at 18:30 Kuwait**, in the stage-2 style with the REAL liquid-glass effect (refracts what is behind it, never frosted). Old-style carousels are not used; the 19 Dec «60 · 30 · 10» draft was rejected.
+- **No repeated ideas:** the scorer compares every idea (its points, not its title) with content-log.md before scoring. A repeat goes back to the researcher with no score.
+- **The dashboard schedules and auto-replies, replacing ManyChat and Metricool.** Finished posts go to the dashboard as drafts (seed.json patches: media, caption, publish_at, status "review") and wait for NORI's approval. Never "schedule": true without his word; no new Metricool drafts (Metricool stays read-only for numbers).
+- Rhythm stays: 1 reel a day (3 full production + 4 lighter), no Claude → Figma reels, no two slots a day. Dashboard slot ids: `<day>_a` = the reel, `tue_b` / `thu_b` / `sat_b` = carousels.
+- Scheduled tasks were re-timed so the weekly usage lasts with a 10% reserve (table in the meeting file): daily analyst cancelled, emergency 3×/night, notes 3×/day, growth watch + reporter Sun & Wed, weekly report Sun 21:43 (after the reset).
+
 ## NORI's rule (30 Nov 2026): seamless carousels with NORI Carousel — the designer prepares, NORI finishes
 
 **NORI Carousel** (`tools/nori-carousel/`) is our Windows app for seamless carousels: one design that runs across all slides, so the swipe feels like one panorama. It runs only on NORI's PC. **The designer cannot open it**: the designer prepares a ready package, NORI opens it in the app, checks it and exports. Full user guide: `docs/nori-carousel-workflow.md`.
