@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;src:url(../../../fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(../../../fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Plex;src:url(../../../fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../../fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../../fonts/InterDisplay-Bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0C0C0E;--gold:#E6B84C;--ivory:#F2F0EB;--paper:#EFEAE0;--ink:#2A2A2E;--bad:#FF5A52}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Plex,Inter,sans-serif;color:var(--ivory)}
+#bg{position:absolute;inset:0;overflow:hidden}
+#tex{position:absolute;left:-60px;top:-110px;width:1200px;height:2140px;background:url(../../../tools/bg/bg-grain-gold.jpg) center/cover;opacity:.16}
+#glow{position:absolute;inset:0;background:radial-gradient(800px 700px at 50% 58%,rgba(230,184,76,.07),transparent 70%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 52%,transparent 40%,rgba(0,0,0,.78))}
+#noise{position:absolute;inset:0;z-index:95;pointer-events:none;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.a{position:absolute;will-change:transform,opacity}
+#lab{position:absolute;top:262px;left:0;width:1080px;text-align:center;font:600 22px Inter;letter-spacing:10px;color:rgba(242,240,235,.42);direction:ltr;z-index:20}
+#lab b{color:var(--gold);font-weight:600}
+#cap{position:absolute;left:0;top:318px;width:1080px;height:220px;z-index:20}
+.cb{position:absolute;left:60px;width:960px;top:0;display:flex;flex-direction:column;align-items:center;direction:rtl}
+.cl{font-weight:700;font-size:64px;line-height:1.5;white-space:nowrap;display:flex;gap:16px;direction:rtl}
+.cl span{display:inline-block}
+.cl .g{color:var(--gold)}
+/* paper */
+.paper{position:absolute;border-radius:14px;background:linear-gradient(170deg,#F4F0E7,#E6E0D3);box-shadow:0 60px 120px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.2);overflow:hidden}
+.paper::after{content:'';position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .36  0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23p)'/></svg>")}
+svg.hd{position:absolute;left:0;top:0;overflow:visible}
+svg.hd path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lbl{position:absolute;white-space:nowrap;direction:rtl;font-weight:700;font-size:38px;color:var(--ivory);text-align:center}
+.chip{position:absolute;white-space:nowrap;direction:rtl;font-weight:700;font-size:34px;padding:10px 30px 16px;border-radius:999px;background:rgba(22,22,26,.92);border:1.5px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.win{position:absolute;border-radius:22px;background:#17171B;box-shadow:0 60px 120px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.09);overflow:hidden}
+.win .bar{height:58px;background:#1F1F24;display:flex;align-items:center;gap:12px;padding:0 24px;direction:ltr;font:600 22px Inter;color:rgba(242,240,235,.55)}
+.win .dot{width:16px;height:16px;border-radius:50%;background:#3A3A40}
+.win .dot.g{background:var(--gold)}
+.win .bar span{margin-left:16px;letter-spacing:1px}
+#cbox{position:absolute;left:140px;top:930px;width:800px;height:118px;border-radius:30px;background:#F2F0EB;color:#0C0C0E;direction:rtl;display:flex;align-items:center;padding:0 44px;font-weight:600;font-size:40px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+#cbox .ph{color:#0C0C0E}
+#cbox .cur{display:inline-block;width:4px;height:46px;background:#0C0C0E;margin-right:6px;vertical-align:middle}
+#fbtn{position:absolute;left:310px;top:1090px;width:460px;height:112px;border-radius:999px;background:linear-gradient(180deg,#F1C964,#D9A73A);color:#0C0C0E;font-weight:700;font-size:44px;display:flex;align-items:center;justify-content:center;direction:rtl;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#nun{position:absolute;left:400px;top:1250px;width:280px;height:280px;background:url(nun-alpha.png) center/contain no-repeat}
+#acc{position:absolute;top:1560px;left:0;width:1080px;text-align:center;font:600 26px Inter;letter-spacing:6px;color:rgba(242,240,235,.5);direction:ltr}
+</style></head><body>
+<div id="bg"><div id="tex"></div><div id="glow"></div><div id="vig"></div></div>
+<div id="noise"></div>
+<div id="lab">NORI <b>·</b> DESIGN</div>
+<div id="cap"></div>
+
+<!-- S1 hook: paper + pencil vs Photoshop window -->
+<div id="s1" class="a" style="left:0;top:0;width:1080px;height:1920px">
+  <div id="ps1" class="win a" style="left:120px;top:700px;width:560px;height:420px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Photoshop · untitled-1.psd</span></div>
+    <div style="position:absolute;left:40px;top:100px;width:480px;height:280px;border:2px dashed rgba(242,240,235,.15);border-radius:10px"></div>
+    <div id="ps1x" style="position:absolute;inset:58px 0 0 0;opacity:0;background:rgba(12,12,14,.55)"></div>
+  </div>
+  <div id="pp1" class="paper a" style="left:400px;top:760px;width:560px;height:420px">
+    <svg class="hd" width="560" height="420"><path id="d1" d="M190 140 L370 142 L368 282 L192 280 Z" stroke="#2A2A2E" stroke-width="5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>
+    <path id="d1b" d="M206 160 L352 160 L352 216 L206 216 Z" stroke="#2A2A2E" stroke-width="3.5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:.75"/>
+    <path id="d1c" d="M206 240 L320 240 M206 260 L290 260" stroke="#2A2A2E" stroke-width="3.5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:.75"/></svg>
+  </div>
+  <div id="cross1" class="chip a" style="left:250px;top:1190px;color:var(--bad)">مو بالفوتوشوب</div>
+</div>
+
+<!-- S2: 5 minutes vs 1 hour -->
+<div id="s2" class="a" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="lbl a" id="b1l" style="left:120px;top:760px;width:840px;text-align:right">ورقة وقلم</div>
+  <div class="a" id="b1t" style="left:120px;top:830px;width:840px;height:64px;border-radius:32px;background:rgba(255,255,255,.06)"></div>
+  <div class="a" id="b1" style="left:120px;top:830px;width:840px;height:64px;border-radius:32px;background:linear-gradient(90deg,#D9A73A,#F1C964);transform-origin:right center"></div>
+  <div class="lbl a" id="b1n" style="left:120px;top:910px;width:840px;text-align:right;color:var(--gold);font-size:56px">5 دقايق</div>
+  <div class="lbl a" id="b2l" style="left:120px;top:1060px;width:840px;text-align:right">على الكمبيوتر بدون تخطيط</div>
+  <div class="a" id="b2t" style="left:120px;top:1130px;width:840px;height:64px;border-radius:32px;background:rgba(255,255,255,.06)"></div>
+  <div class="a" id="b2" style="left:120px;top:1130px;width:840px;height:64px;border-radius:32px;background:linear-gradient(90deg,#55555C,#8D8D93);transform-origin:right center"></div>
+  <div class="lbl a" id="b2n" style="left:120px;top:1210px;width:840px;text-align:right;font-size:56px;color:#B9B9C0">ساعة</div>
+</div>
+
+<!-- S3-S7: the sketch sheet with 3 stamp boxes -->
+<div id="sheet" class="paper a" style="left:90px;top:640px;width:900px;height:640px">
+  <svg class="hd" width="900" height="640" id="sv">
+    <!-- 3 boxes (RTL order: right to left) -->
+    <path class="bx" id="bx0" d="M610 180 L820 182 L818 420 L612 418 Z" stroke="#2A2A2E" stroke-width="5" pathLength="1"/>
+    <path class="bx" id="bx1" d="M345 180 L555 181 L554 420 L346 419 Z" stroke="#2A2A2E" stroke-width="5" pathLength="1"/>
+    <path class="bx" id="bx2" d="M80 181 L290 180 L289 419 L81 420 Z" stroke="#2A2A2E" stroke-width="5" pathLength="1"/>
+    <!-- identical fill (repeat) -->
+    <g id="same">
+      <path class="sm" d="M632 210 L796 210 M632 236 L760 236 M632 300 L796 300 L796 396 L632 396 Z" stroke="#2A2A2E" stroke-width="3.5" pathLength="1"/>
+      <path class="sm" d="M367 210 L531 210 M367 236 L495 236 M367 300 L531 300 L531 396 L367 396 Z" stroke="#2A2A2E" stroke-width="3.5" pathLength="1"/>
+      <path class="sm" d="M102 210 L266 210 M102 236 L230 236 M102 300 L266 300 L266 396 L102 396 Z" stroke="#2A2A2E" stroke-width="3.5" pathLength="1"/>
+    </g>
+    <!-- different layouts -->
+    <g id="diff">
+      <!-- 0: big image -->
+      <path class="df" id="df0" d="M630 200 L800 200 L800 352 L630 352 Z M640 214 L790 340 M680 214 L790 306 M640 254 L744 340 M720 214 L790 272 M640 294 L698 340 M760 214 L790 238 M630 374 L760 374 M630 398 L720 398" stroke="#2A2A2E" stroke-width="3.5" pathLength="1"/>
+      <!-- 1: big text -->
+      <path class="df" id="df1" d="M366 206 L534 206 M366 236 L534 236 M366 266 L500 266 M366 296 L534 296 M366 326 L470 326 M470 352 L534 352 L534 402 L470 402 Z" stroke="#2A2A2E" stroke-width="7" pathLength="1"/>
+      <!-- 2: half / half -->
+      <path class="df" id="df2" d="M185 200 L270 200 L270 400 L185 400 Z M195 214 L262 290 M195 264 L262 340 M100 230 L168 230 M100 258 L160 258 M100 286 L168 286 M100 314 L150 314" stroke="#2A2A2E" stroke-width="3.5" pathLength="1"/>
+    </g>
+    <ellipse id="ring" cx="715" cy="300" rx="150" ry="170" stroke="#E6B84C" stroke-width="9" pathLength="1" style="fill:none"/>
+  </svg>
+  <div id="stamp" class="a" style="left:606px;top:176px;width:220px;height:248px"></div>
+</div>
+<div id="tagS" class="chip a" style="left:0;top:0">بحجم طابع</div>
+<div id="tOK" class="chip a" style="left:0;top:0;color:#45D483">الترتيب ✓</div>
+<div id="tNO" class="chip a" style="left:0;top:0;color:var(--bad)">التفاصيل ✕</div>
+<div id="rep" class="chip a" style="left:0;top:0;color:var(--bad)">نفس الفكرة × 3</div>
+<div id="L0" class="lbl a" style="left:0;top:0">الصورة كبيرة</div>
+<div id="L1" class="lbl a" style="left:0;top:0">الكلام كبير</div>
+<div id="L2" class="lbl a" style="left:0;top:0">نص ونص</div>
+<div id="far" class="chip a" style="left:0;top:0">من بعيد 👀</div>
+
+<!-- pencil -->
+<svg id="pencil" class="a" width="70" height="420" viewBox="0 0 70 420" style="left:0;top:0;transform-origin:0 0">
+  <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#B8862A"/><stop offset=".45" stop-color="#F1C964"/><stop offset="1" stop-color="#C9952F"/></linearGradient>
+  <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#C9A77A"/><stop offset=".5" stop-color="#EBD3AE"/><stop offset="1" stop-color="#C29F72"/></linearGradient></defs>
+  <path d="M35 0 L27 22 L43 22 Z" fill="#2A2A2E"/>
+  <path d="M27 22 L13 70 L57 70 L43 22 Z" fill="url(#wd)"/>
+  <rect x="13" y="70" width="44" height="300" fill="url(#pg)"/>
+  <rect x="13" y="370" width="44" height="22" fill="#9A9AA2"/><rect x="13" y="376" width="44" height="3" fill="#6E6E75"/>
+  <rect x="13" y="392" width="44" height="28" rx="8" fill="#C9706A"/>
+</svg>
+
+<!-- S7b: Photoshop result -->
+<div id="ps2" class="win a" style="left:150px;top:640px;width:780px;height:640px">
+  <div class="bar"><div class="dot g"></div><div class="dot"></div><div class="dot"></div><span>Photoshop · poster.psd</span></div>
+  <div style="position:absolute;left:150px;top:96px;width:480px;height:510px;background:#0C0C0E;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08)">
+    <div id="pimg" style="position:absolute;left:24px;top:24px;width:432px;height:330px;border-radius:6px;background:radial-gradient(240px 200px at 60% 40%,#F1C964,#8A6420 60%,#2A2118)"></div>
+    <div id="pt1" style="position:absolute;right:24px;top:384px;width:300px;height:30px;border-radius:6px;background:#F2F0EB"></div>
+    <div id="pt2" style="position:absolute;right:24px;top:432px;width:200px;height:20px;border-radius:6px;background:#8D8D93"></div>
+    <div id="pt3" style="position:absolute;right:24px;top:466px;width:250px;height:20px;border-radius:6px;background:#8D8D93"></div>
+  </div>
+</div>
+
+<!-- S8 end -->
+<div id="cbox" class="a"><span class="ph" id="ctext"></span><span class="cur" id="ccur"></span></div>
+<div id="fbtn" class="a">متابعة +</div>
+<div id="nun" class="a"></div>
+<div id="acc" class="a">@nori.dsgn</div>
+
+<script>
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,3),ee=x=>x<.5?16*x**5:1-Math.pow(-2*x+2,5)/2;
+const back=x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},lerp=(a,b,x)=>a+(b-a)*x,$=id=>document.getElementById(id);
+function S(id,o){const e=typeof id==='string'?$(id):id;const op=o.o===undefined?1:cl(o.o);e.style.opacity=op;e.style.visibility=op<=.002?'hidden':'visible';
+ e.style.transform=`translate(${(o.x||0).toFixed(2)}px,${(o.y||0).toFixed(2)}px) rotate(${o.r||0}deg) scale(${o.s===undefined?1:o.s})`;e.style.filter=o.blur>.25?`blur(${o.blur.toFixed(1)}px)`:'';}
+// scene presence: enter from below at a, leave upward at b (overlapping, never a hard cut)
+function scene(t,a,b,d=.45){const i=P(t,a,d),u=P(t,b,d);return {o:eo(i)*(1-eo(u)),y:lerp(90,0,eo(i))-110*eo(u),blur:(1-eo(i))*14+eo(u)*14,s:lerp(.96,1,eo(i))};}
+function pop(t,a,b){const i=P(t,a,.4),u=b===undefined?0:P(t,b,.3);return {o:cl(i*2.2)*(1-eo(u)),y:lerp(40,0,back(i))-20*eo(u),s:lerp(.7,1,back(i)),blur:(1-cl(i*1.8))*10+eo(u)*8};}
+function dr(e,t,a,d){const p=ee(P(t,a,d));e.style.strokeDashoffset=1-p;e.style.strokeDasharray='1 2';e.style.strokeLinecap=p<.999?'butt':'round';e.style.opacity=p>0?1:0;return p;}
+
+/* ---- timing: draft until NORI's voice arrives (then rebuilt from ASR word times) ---- */
+const LINES=[
+ {a:0.15,b:2.75,l:[["أسرع تصميم سويته…"]],l2:[["بديته بقلم رصاص","g"],["مو بالفوتوشوب"]]},
+ {a:1.75,b:2.75,l:[["مو بالفوتوشوب"]],skip:1},
+ {a:2.75,b:5.45,l:[["5 دقايق","g"],["على ورقة"]],l2:[["توفر عليك ساعة"]]},
+ {a:5.45,b:7.70,l:[["ارسم 3 مربعات صغار"]],l2:[["بحجم","g"],["طابع","g"]]},
+ {a:7.70,b:9.70,l:[["تفكر","x"],["بالترتيب","g"]],l2:[["مو بالتفاصيل"]]},
+ {a:9.70,b:11.45,l:[["بس لا تكرر"]],l2:[["نفس الفكرة 3 مرات…","g"]]},
+ {a:11.45,b:15.60,l:[["كل مربع"],["ترتيب مختلف","g"]],l2:[["صورة كبيرة · كلام كبير · نص ونص"]]},
+ {a:15.60,b:16.90,l:[["وشلون","g"],["تختار؟"]]},
+ {a:16.90,b:18.60,l:[["بعّد الورقة","g"],["عنك"]]},
+ {a:18.60,b:21.00,l:[["اللي تفهمه من بعيد…"]],l2:[["هو اللي تبديه","g"],["بالفوتوشوب"]]},
+ {a:21.00,b:25.50,l:[["تسكتش","g"],["قبل لا تصمم؟"]]},
+].filter(x=>!x.skip);
+const DUR=25.5;
+// words with evenly spread start times inside each line (by length)
+LINES.forEach(L=>{const rows=[L.l,L.l2].filter(Boolean).map(r=>r.flatMap(([txt,c])=>txt.split(' ').map(w=>({w,c:c||''}))));
+ const all=rows.flat();const tot=all.reduce((s,x)=>s+x.w.length+2,0);let acc=0;const span=(L.b-L.a)*.78;
+ all.forEach(x=>{x.t=L.a+span*acc/tot;acc+=x.w.length+2;});L.rows=rows;});
+function capInit(){$('cap').innerHTML=LINES.map((L,i)=>`<div class="cb" id="c${i}">`+L.rows.map(r=>'<div class="cl">'+r.map(x=>`<span class="${x.c==='g'?'g':''}">${x.w}</span>`).join(' ')+'</div>').join('')+'</div>').join('');}
+function capFrame(t){LINES.forEach((L,i)=>{const e=$('c'+i);const on=t>=L.a-.12&&t<L.b+.02;e.style.visibility=on?'visible':'hidden';if(!on)return;
+ const u=P(t,L.b-.22,.22);e.style.opacity=1-eo(u);e.style.transform=`translateY(${-26*eo(u)}px)`;e.style.filter=u>0?`blur(${(eo(u)*10).toFixed(1)}px)`:'';
+ const sp=e.querySelectorAll('span');let j=0;L.rows.flat().forEach(x=>{const s=sp[j++];const p=P(t,x.t-.08,.26);
+  s.style.opacity=eo(cl(p*1.4));s.style.filter=p<1?`blur(${((1-eo(p))*9).toFixed(1)}px)`:'';s.style.transform=`translateY(${(1-back(p))*24}px)`;});});}
+
+const sm=[...document.querySelectorAll('#same .sm')],bx=[0,1,2].map(i=>$('bx'+i)),df=[0,1,2].map(i=>$('df'+i));
+// pencil tip follows a path: el, length param p
+function tipAt(path,p,ox,oy){const L=path.getTotalLength();const q=path.getPointAtLength(L*cl(p));return [ox+q.x,oy+q.y];}
+function pencilAt(x,y,o,r=24){S('pencil',{o,x:x,y:y,r});}
+
+function frame(t){
+ $('tex').style.transform=`translate(${-20*t/DUR}px,${-40*t/DUR}px) scale(${1.04+.04*t/DUR})`;
+ $('noise').style.backgroundPosition=`${(Math.floor(t*12)*137)%240}px ${(Math.floor(t*12)*89)%240}px`;
+ capFrame(t);
+ /* S1 0–2.9 */
+ const s1=scene(t,-.5,2.55);S('s1',s1);
+ S('ps1',{o:1,x:lerp(0,-40,eo(P(t,1.7,.6))),r:0,s:lerp(1,.94,eo(P(t,1.7,.6)))});
+ $('ps1x').style.opacity=eo(P(t,1.75,.4));
+ S('pp1',{o:1,y:lerp(40,0,eo(P(t,0,.4))),s:lerp(.95,1,eo(P(t,0,.6)))});
+ const p1=dr($('d1'),t,.12,.9);dr($('d1b'),t,1.0,.45);dr($('d1c'),t,1.4,.4);
+ S('cross1',pop(t,1.85,2.5));
+ /* S2 2.75–5.45 */
+ S('s2',scene(t,2.6,5.25));
+ S('b1l',pop(t,2.85));S('b2l',pop(t,3.6));S('b1t',{o:1});S('b2t',{o:1});
+ const g1=eo(P(t,2.95,.7));$('b1').style.transform=`scaleX(${(5/60*g1+.0001).toFixed(4)})`;S('b1n',pop(t,3.1));
+ const g2=ee(P(t,3.8,1.2));$('b2').style.transform=`scaleX(${(g2+.0001).toFixed(4)})`;S('b2n',pop(t,4.4));
+ /* sheet 5.3–21 */
+ const far=eo(P(t,16.9,1.1)), toPs=eo(P(t,19.5,.7));
+ const sh=scene(t,5.25,19.7,.5);
+ S('sheet',{o:sh.o,y:sh.y+lerp(0,-40,far),blur:sh.blur+far*2.2,s:sh.s*lerp(1,.5,far)});
+ // boxes drawn 5.6 / 6.2 / 6.8
+ bx.forEach((b,i)=>dr(b,t,5.7+i*.55,.6));
+ // pencil over the sheet while drawing the boxes
+ const sheetX=90,sheetY=640;let pen=null;
+ for(let i=0;i<3;i++){const a=5.7+i*.55;if(t>=a&&t<a+.62){pen=tipAt(bx[i],ee(P(t,a,.6)),sheetX,sheetY);}}
+ if(t>=.12&&t<1.85){const pp=$('d1'),seg=t<1.02?['d1',.12,.9]:t<1.45?['d1b',1.0,.45]:['d1c',1.4,.4];const el=$(seg[0]);pen=tipAt(el,ee(P(t,seg[1],seg[2])),400,760+lerp(40,0,eo(P(t,0,.4))));}
+ // identical fills (repeat) 9.7–11.45, then different layouts
+ const rep=P(t,9.8,.5),repOut=P(t,11.3,.3);
+ sm.forEach((e,i)=>{const p=dr(e,t,9.85+i*.12,.45);e.style.opacity=p>0?(1-eo(repOut)):0;});
+ const shake=t>10.6&&t<11.1?Math.sin((t-10.6)*60)*8*(1-P(t,10.6,.5)):0;
+ $('sv').style.transform=`translateX(${shake.toFixed(1)}px)`;
+ bx.forEach(b=>{b.style.stroke=t>10.55&&t<11.4?'#D9463F':'#2A2A2E';});
+ S('rep',{...pop(t,10.55,11.35),x:340,y:1300});
+ const da=[11.7,12.9,14.1];df.forEach((e,i)=>dr(e,t,da[i],.75));
+ for(let i=0;i<3;i++){const a=da[i];if(t>=a&&t<a+.78){pen=tipAt(df[i],ee(P(t,a,.75)),sheetX,sheetY);}}
+ // labels under boxes (RTL: right box first)
+ const lx=[90+715,90+450,90+185];['L0','L1','L2'].forEach((id,i)=>{const e=$(id);const w=e.offsetWidth;S(e,{...pop(t,da[i]+.25,16.8),x:lx[i]-w/2,y:1300});});
+ // stamp overlay + chips
+ const st=P(t,6.9,.5),stOut=P(t,7.7,.3);
+ $('stamp').innerHTML='<svg width="220" height="248" viewBox="0 0 220 248"><defs><mask id="m"><rect width="220" height="248" fill="#fff"/>'+[...Array(11)].map((_,k)=>`<circle cx="${10+k*20}" cy="0" r="7" fill="#000"/><circle cx="${10+k*20}" cy="248" r="7" fill="#000"/>`).join('')+[...Array(12)].map((_,k)=>`<circle cx="0" cy="${12+k*20.4}" r="7" fill="#000"/><circle cx="220" cy="${12+k*20.4}" r="7" fill="#000"/>`).join('')+'</mask></defs><rect width="220" height="248" fill="rgba(230,184,76,.28)" stroke="#E6B84C" stroke-width="4" mask="url(#m)"/></svg>';
+ S('stamp',{o:eo(st)*(1-eo(stOut)),s:lerp(1.4,1,eo(st)),r:lerp(-8,0,eo(st))});
+ S('tagS',{...pop(t,6.95,7.75),x:660,y:1300});
+ S('tOK',{...pop(t,8.1,9.6),x:600,y:1300});S('tNO',{...pop(t,8.85,9.6),x:220,y:1300});
+ // choose: gold ring on box 0 when far away
+ dr($('ring'),t,18.1,.6);
+ S('far',{...pop(t,17.4,19.5),x:420,y:1100});
+ // pencil
+ if(pen){const wob=Math.sin(t*38)*1.5,R=28*Math.PI/180;pencilAt(pen[0]-35*Math.cos(R),pen[1]-35*Math.sin(R)+wob,1,28);}else pencilAt(-200,-200,0);
+ /* Photoshop result 19.6–21.2 */
+ const ps=scene(t,19.5,21.0,.55);S('ps2',{...ps,s:ps.s*lerp(.85,1,toPs)});
+ const pi=eo(P(t,19.9,.5));$('pimg').style.transform=`scale(${lerp(.6,1,pi)})`;$('pimg').style.opacity=pi;
+ ['pt1','pt2','pt3'].forEach((id,i)=>{const q=eo(P(t,20.2+i*.12,.4));$(id).style.transform=`scaleX(${q})`;$(id).style.transformOrigin='right';});
+ /* end 21–25.5 */
+ S('cbox',pop(t,21.2));const typ="اكتب آي ولا لا بالتعليقات";const n=Math.floor(cl((t-21.7)/1.4)*typ.length);$('ctext').textContent=typ.slice(0,n);
+ $('ccur').style.opacity=(t>21.3&&Math.floor(t*2.5)%2===0)?1:0;
+ S('fbtn',pop(t,23.0));const fb=P(t,23.5,1.2);$('fbtn').style.boxShadow=`0 24px 60px rgba(0,0,0,.6),0 0 0 ${(fb*22).toFixed(1)}px rgba(230,184,76,${(.35*(1-fb)).toFixed(3)})`;
+ const nn=pop(t,23.6);S('nun',{...nn,y:nn.y+Math.sin(t*2.2)*6,r:Math.sin(t*1.6)*2});
+ S('acc',pop(t,24.0));
+}
+capInit();frame(0);
+</script></body></html>
