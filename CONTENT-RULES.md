@@ -6,7 +6,7 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 - **Concepts come from NORI only.** The team never proposes a concept post; the Tue concept «طيّة» is dropped.
 - **3 carousels a week: Tue, Thu, Sat at 18:30 Kuwait**, in the stage-2 style with the REAL liquid-glass effect (refracts what is behind it, never frosted). Old-style carousels are not used; the 19 Dec «60 · 30 · 10» draft was rejected.
 - **No repeated ideas:** the scorer compares every idea (its points, not its title) with content-log.md before scoring. A repeat goes back to the researcher with no score.
-- **The dashboard schedules and auto-replies, replacing ManyChat and Metricool.** Finished posts go to the dashboard as drafts (seed.json patches: media, caption, publish_at, status "review") and wait for NORI's approval. Never "schedule": true without his word; no new Metricool drafts (Metricool stays read-only for numbers).
+- **The dashboard schedules and auto-replies, replacing ManyChat and Metricool (Metricool was dropped completely on 14 Dec: nobody uses it, for scheduling or for numbers).** Finished posts go to the dashboard as drafts (seed.json patches: media, caption, publish_at, status "review") and wait for NORI's approval. Never "schedule": true without his word. Numbers come from the dashboard («مين جاب شنو»), which agents read from `numbers.json` on the `numbers` branch of nori-dash (see its TEAM.md).
 - Rhythm stays: 1 reel a day (3 full production + 4 lighter), no Claude → Figma reels, no two slots a day. Dashboard slot ids: `<day>_a` = the reel, `tue_b` / `thu_b` / `sat_b` = carousels.
 - Scheduled tasks were re-timed so the weekly usage lasts with a 10% reserve (table in the meeting file): daily analyst cancelled, emergency 3×/night, notes 3×/day, growth watch + reporter Sun & Wed, weekly report Sun 21:43 (after the reset).
 
@@ -43,7 +43,7 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 
 **After NORI approves and exports**
 - Archive the final exported files in `posts/<date>/<id>/` next to the package, and add the content-log row.
-- Never schedule on Metricool before NORI approves the final files. Never say a carousel was "exported with NORI Carousel" unless NORI did it.
+- Never schedule anything before NORI approves the final files. Never say a carousel was "exported with NORI Carousel" unless NORI did it.
 - Don't change the tool's code as part of content work. Never commit `node_modules`, `out` or `release`.
 
 ## NORI's rules (29 Nov 2026, after the Sun reels) — override everything below
@@ -71,7 +71,7 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 A. **Educational shift (Kuwait Decree Law 10/2026 on digital commerce).** Until 31 Jan 2027 the account leans **educational** (about 70% teaching / 30% his work), not the old 70/30 marketing split. From **1 Feb 2027** it is **100% educational** until NORI has an official licence: no selling, no prices, no «أرسل لي … بالدايركت» offers, no service pitches. Showing his concept work as a lesson is fine. NORI still takes client work privately until February (his decision); never advertise it publicly.
 B. **Friday and Saturday carousels are 100% educational**, even before February: the last slide asks to save/follow/comment, never a DM offer.
 C. **Light weekly plan (start 8 Nov 2026):** Sun reel, Mon reel, Tue concept, Wed reel, Thu reel, Fri carousel, Sat carousel (see Schedule). Move to the full plan (Sun 1 reel, Mon 2 reels, Tue concept, Wed 2 reels, Thu 1 reel, Fri + Sat carousels) only after the scorer's reel scores are 70+ two weeks in a row, and only when NORI says go.
-D. **Every reel is scored** with noridsgn/nori-dash scoring/rubric.md before recording (script) and before Metricool (video). Under 70 goes back to the writer/designer.
+D. **Every reel is scored** with noridsgn/nori-dash scoring/rubric.md before recording (script) and before the dashboard draft (video). Under 70 goes back to the writer/designer.
 E. **Spontaneity is allowed.** At most one reel a week may be a «عفوي» reel: NORI films it on his phone, no edit, no on-screen text. The writer gives him only a hook line and 3 talking points.
 F. **The Mishref concept post gets its own reel** (NORI agreed after the 6 Nov meeting; his earlier "it's old" was wrong).
 G. **Tuesday concept:** a concept project of NORI's (nori-brand/concepts/ or the site). Never post a concept of a real brand that NORI hasn't approved for public posting; a concept still being pitched privately to that brand stays private. Concept posts carry no DM/price call.
@@ -90,7 +90,7 @@ H. **Week of 8 Nov 2026 (NORI's note, 6 Nov):** Sunday 8 Nov and Monday 9 Nov re
 11. **Stay on our dark theme and keep improving it.** A light «UI-demo» style (Pause 1.0 Flash test, reels/2026-11-02/rejected-experiment-ui-style) was rejected: "مو جونا". Don't switch styles; evolve the dark cinematic one.
 10. **No location.** NORI works with clients everywhere, not only Kuwait: never write «بالكويت»/Kuwait in bios, captions, CTAs or as a hashtag (#الكويت). Kuwaiti dialect stays; the market is open.
 8. **Archive everything in GitHub as you go:** nori-brand/posts/<date>/ (PNGs + HTML), reels in nori-brand/reels/<date>/.
-5. **The site is for concept projects only.** Weekly post media may sit on noridsgn.com/content/<date>/ only as a temporary, unlinked host for Metricool (NORI OK'd this until a better host is found). Never link it from any page.
+5. **The site is for concept projects only.** Weekly post media may sit on noridsgn.com/content/<date>/ only as a temporary, unlinked host for publishing (NORI OK'd this until a better host is found). Never link it from any page.
 
 
 ## Schedule (Asia/Kuwait) — light plan from 8 Nov 2026
@@ -145,7 +145,7 @@ Caption: hook line, «اسحب…», question for comments, DM line, one English
 
 ## Approval
 
-Nothing publishes without NORI's approval. Carousels go to Metricool as posts for review.
+Nothing publishes without NORI's approval. Carousels go to the dashboard as drafts for review.
 
 - Kuwaiti words only, no Saudi words: «تلفون» not «جوال».
 
@@ -153,5 +153,5 @@ Nothing publishes without NORI's approval. Carousels go to Metricool as posts fo
 - **Daily reel method** (approved 9 Dec, reference reels/2026-12-10-c): script in NORI's words on «reel 8 blocks» (hook for scrollers, clear open loops, no deep details) → NORI records standing, energetic → one Gemini photo per line (copy-ready prompts, shared style suffix) used as the **backdrop**, while the hero is 3D motion that **reacts to each key word** → real refractive glass, glass «ن» in the ending → smooth overlapping transitions (no hard cuts) → white/gold word-timed captions, dark text inside light boxes → code SFX, −14 LUFS. Photos alone = rejected (v3).
 - **Stage-2 cover «العدسة»** (approved 9 Dec): full-bleed reel photo, big liquid-glass lens in the centre, text right on one 96 px margin (brand label, two-tone title, one grey line, nothing else), everything straight, the «ن» complete below with a new pose each time. Rejected: frosted-glass panels, tilted cards, info chips, the static dot background. When NORI says «كفر», the team designs it on these rules without asking step by step.
 - **Stage-2 rhythm (NORI, monthly meeting 11 Dec 2026, meetings/2026-12-11-stage-2-plan.md) — overrides the 4-reels-a-day plan of 7 Dec:** **1 reel every day** (7 a week). **3 a week in full production** (the daily reel method above) **+ 4 lighter reels** (a real design broken down on screen, or a spontaneous phone reel). All 7 go through «reel 8 blocks» and the scorer; a strong reel = a strong hook and idea, not heavier production. Pillars to start with: **real design breakdowns · AI in design · real designer work** (the client-project series is promised in the 10 Dec caption and comes back later, when NORI decides). Daily engagement comes from **one Story a day** (poll, question, behind the scenes), not from extra reels.
-- **Captions: never #الكويت** (rule 10). Slipped through on 30 Nov and 10 Dec: the reviewer checks every caption's hashtags before Metricool.
-- **Numbers for a boosted reel come from Instagram Insights, not Metricool** (11 Dec: Metricool showed 338 organic views for «المستوى الثاني»; Instagram showed 19,263 views, 81 follows with the ad).
+- **Captions: never #الكويت** (rule 10). Slipped through on 30 Nov and 10 Dec: the reviewer checks every caption's hashtags before the dashboard draft.
+- **Numbers for a boosted reel come from Insights inside the Instagram app**: exports like the dashboard's can count organic only (11 Dec: «المستوى الثاني» showed 338 organic views; the app showed 19,263 views, 81 follows with the ad).
