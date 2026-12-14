@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0C0C0E;font-family:Plex,sans-serif;color:#F2F0EB}
+#bg{position:absolute;inset:0;background:url(lens.png) center/cover}
+#noise{position:absolute;inset:0;opacity:.06;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+#txt{position:absolute;right:96px;top:300px;direction:rtl;text-align:right}
+.brand{font-weight:700;font-size:32px;color:#E6B84C;letter-spacing:1px}
+.rule{width:64px;height:4px;border-radius:2px;background:#E6B84C;margin:18px 0 26px auto}
+h1{font-weight:700;font-size:96px;line-height:1.22}
+h1 .g{color:#E6B84C}
+.sub{font-weight:500;font-size:38px;color:#9A9AA2;margin-top:18px}
+#nun{position:absolute;left:405px;top:1390px;width:270px;height:270px;background:url(nun-alpha.png) center/contain no-repeat;transform:rotate(8deg) scaleX(-1)}
+</style></head><body>
+<div id="bg"></div><div id="noise"></div>
+<div id="txt"><div class="brand">نوري | NORI</div><div class="rule"></div>
+<h1>علب <span class="g">الجمعية</span></h1>
+<div class="sub">ليش تشيل علبة وحدة من 40؟</div></div>
+<div id="nun"></div>
+</body></html>

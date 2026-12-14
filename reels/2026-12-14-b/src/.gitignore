@@ -1,0 +1,5 @@
+frames/
+stills/
+node_modules/
+*.wav
+package-lock.json

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/IBMPlexSansArabic-Regular.ttf)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/IBMPlexSansArabic-SemiBold.ttf)}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/IBMPlexSansArabic-Bold.ttf)}
+html,body{margin:0;background:#000}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script src="ph.js"></script>
+<script src="decals.js"></script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+// «علب الجمعية» — first stage-2 reel (Mon 14 Dec 2026). Daily reel method: NORI's voice, word-timed captions,
+// 3D hero objects reacting to the key words, real refractive glass, glass «ن» ending, smooth overlapping transitions.
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const W=1080,H=1920,GOLD='#E6B84C',INK='#0C0C0E',END=57.1;
+const T=i=>WT[i][0];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const eOut=x=>1-Math.pow(1-x,4), eOut6=x=>1-Math.pow(1-x,6), eIn=x=>x*x*x;
+const eIO=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2;
+const spring=(x,k=7,w=10)=>x<=0?0:x>=1.6?1:1-Math.exp(-k*x)*Math.cos(w*x);
+const sp=(t,a,d=.6,k=7,w=10)=>spring(seg(t,a,a+d)*1.4,k,w);
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+
+// scene windows (start, end) — content changes on NORI's sentences
+const SC={shelf:[0,6.66],design:[6.66,11.55],color:[11.55,18.33],word:[18.33,23.83],name:[23.83,30.55],proof:[30.55,36.0],test:[36.0,45.16],guide:[45.16,50.63],cta:[50.63,END]};
+const HITS=[T(7),T(19),T(33),T(62),T(79),T(93),T(108)];
+
+// ================= three setup =================
+const gc=document.createElement('canvas');gc.width=W;gc.height=H;
+const R=new THREE.WebGLRenderer({canvas:gc,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.03).texture;
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,100);cam.position.set(0,0,20);scene.add(cam);
+const key=new THREE.DirectionalLight(0xfff1d6,2.2);key.position.set(-4,6,8);scene.add(key);
+const rimL=new THREE.DirectionalLight(0xE6B84C,2.5);rimL.position.set(5,-2,-3);scene.add(rimL);
+const bgc=document.createElement('canvas');bgc.width=W;bgc.height=H;const bg=bgc.getContext('2d');
+const bgTex=new THREE.CanvasTexture(bgc);bgTex.colorSpace=THREE.SRGBColorSpace;
+const bgH=2*26*Math.tan(THREE.MathUtils.degToRad(15))*1.22,bgW=bgH*W/H;
+const bgPlane=new THREE.Mesh(new THREE.PlaneGeometry(bgW,bgH),new THREE.MeshBasicMaterial({map:bgTex,toneMapped:false}));
+bgPlane.position.z=-6;bgPlane.scale.set(1.02,1.02,1);scene.add(bgPlane);
+
+// ================= helpers =================
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function tex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];}
+const plane=(t,w,h)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthWrite:false}));
+const clearGlass=()=>new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,transmission:1,thickness:1.2,ior:1.55,clearcoat:1,attenuationColor:new THREE.Color('#fff0cf'),attenuationDistance:5,envMapIntensity:1.4});
+const goldMat=()=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(GOLD),metalness:1,roughness:.18,clearcoat:.6,envMapIntensity:1.6,transparent:true});
+function setOpacity(o,a){o.traverse(m=>{if(m.material){if(m.material.transmission>0){m.material.transparent=false;}else{m.material.opacity=a;m.material.transparent=true;}}});o.visible=a>0.003;}
+const boxMat=c=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(c),roughness:.42,clearcoat:.5,clearcoatRoughness:.3,transparent:true});
+
+const lens=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,.36,64,1),clearGlass());lens.rotation.x=Math.PI/2;
+const lensRim=new THREE.Mesh(new THREE.TorusGeometry(1.02,.07,20,80),goldMat());
+// ================= «ن» mascot (same character, real refractive glass) =================
+const nun=new THREE.Group();scene.add(nun);
+const NU=1/179, A0=265*NU, B0=245*NU, W0=80*NU;
+function nunPath(tipL,tipR,a=1,b=1){const pts=[],rad=[];const th0=-tipR,th1=180+tipL,n=90;
+  for(let i=0;i<=n;i++){const th=th0+(th1-th0)*i/n,r=th*Math.PI/180;let x=A0*a*Math.cos(r),y=B0*b*Math.sin(r);
+    if(th<0)x-=(Math.abs(th)/50)**2*.10*A0*a; if(th>180)x+=((th-180)/50)**2*.10*A0*a;
+    const prof=Math.max(Math.sin(Math.min(Math.max(th,0),180)*Math.PI/180),0),tf=Math.min(1,(i/n)/.08,(1-i/n)/.08);
+    pts.push(new THREE.Vector3(x,-y,0));rad.push(W0*1.45*(.36+.64*prof**.8)*(.6+.4*tf)/2);}
+  return [pts,rad];}
+function tubeGeo(pts,rad,sg=20){const curve=new THREE.CatmullRomCurve3(pts);const n=pts.length-1;const fr=curve.computeFrenetFrames(n,false);
+  const pos=[],idx=[];for(let i=0;i<=n;i++){const P=curve.getPointAt(i/n),N=fr.normals[i],B=fr.binormals[i],r=rad[i];
+    for(let j=0;j<=sg;j++){const v=j/sg*Math.PI*2;pos.push(P.x+r*(Math.cos(v)*N.x+Math.sin(v)*B.x),P.y+r*(Math.cos(v)*N.y+Math.sin(v)*B.y),P.z+r*(Math.cos(v)*N.z+Math.sin(v)*B.z));}}
+  for(let i=0;i<n;i++)for(let j=0;j<sg;j++){const a=i*(sg+1)+j,b=a+sg+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
+const nunGlass=new THREE.MeshPhysicalMaterial({color:new THREE.Color('#b9b6b0'),roughness:.04,transmission:1,thickness:.5,ior:1.5,clearcoat:1,clearcoatRoughness:.02,attenuationColor:new THREE.Color('#3a3530'),attenuationDistance:.9,envMapIntensity:1.5,specularIntensity:1});
+const filMat=new THREE.MeshStandardMaterial({color:GOLD,emissive:GOLD,emissiveIntensity:2.2,transparent:true});
+const eyeMat=new THREE.MeshStandardMaterial({color:'#fff6e2',emissive:'#fff1d0',emissiveIntensity:1.6,transparent:true});
+let nunBody=null,nunFil=null,nunKey='';
+function buildNun(tipL,tipR,a,b){const k=[tipL,tipR,a,b].map(v=>v.toFixed(2)).join();if(k==nunKey)return;nunKey=k;
+  if(nunBody){nun.remove(nunBody,nunFil);nunBody.geometry.dispose();nunFil.geometry.dispose();}
+  const [p,r]=nunPath(tipL,tipR,a,b);nunBody=new THREE.Mesh(tubeGeo(p,r),nunGlass);nunFil=new THREE.Mesh(tubeGeo(p,r.map(x=>Math.max(.012,x*.16)),10),filMat);nun.add(nunBody,nunFil);}
+const eyes=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.1,24,16),eyeMat);nun.add(m);return m;});
+const nunDot=new THREE.Group();nun.add(nunDot);
+{const bead=new THREE.Mesh(new THREE.SphereGeometry(W0*.56,40,28),new THREE.MeshPhysicalMaterial({color:'#d8d4cc',roughness:.02,transmission:1,thickness:.4,ior:1.5,clearcoat:1,attenuationColor:new THREE.Color('#4a4238'),attenuationDistance:.8,envMapIntensity:1.6}));
+ const coreD=new THREE.Mesh(new THREE.SphereGeometry(W0*.2,20,14),filMat);nunDot.add(bead,coreD);}
+const nunLight=new THREE.PointLight(0xE6B84C,3,4);nun.add(nunLight);
+function nunPose(t){let tipL=14,tipR=14,a=1,b=1,lx=0,ly=0,eh=1,cres=0,dotY=0,rot=0;
+  const pop=sp(t,T(112)-.15,.9,6,10);
+  if(t<T(114)){const k=1-seg(t,T(112)+.3,T(113)+.2);a=1-.1*k;b=1+.12*k;eh=lerp(1,1.4,k);dotY=.45*k;} // excited on «وتابعني»
+  if(t>=T(114)){ly=-.8;tipL=tipR=30;} // looks up at the follow button
+  if(t>=T(117)){const k=seg(t,T(117),T(117)+.3);cres=k;tipL=tipR=lerp(30,42,k);a=1+.05*Math.sin(t*14)*k;b=1-.05*Math.sin(t*14)*k;dotY=Math.abs(Math.sin((t-T(117))*7))*.22*k;} // happy
+  let bl=1;for(const x of [T(113)+.1,T(116)+.2]){const d=Math.abs(t-x);if(d<.09)bl=.1+.9*(d/.09)**1.5;}
+  return {tipL,tipR,a,b,lx,ly,eh:eh*bl,cres,dotY,rot,pop};}
+// ================= S9: comment bar + follow button =================
+const cta=new THREE.Group();scene.add(cta);
+const barGlass=new THREE.Mesh(new RoundedBoxGeometry(5.0,.95,.22,6,.4),new THREE.MeshPhysicalMaterial({color:'#F2EEE6',roughness:.25,clearcoat:1,transparent:true}));cta.add(barGlass);
+const barTxtC=cv(900,170);const barTxt=plane(tex(barTxtC[0]),4.6,.87);barTxt.position.z=.13;cta.add(barTxt);
+const btn=new THREE.Group();cta.add(btn);
+const [btC,BT]=cv(560,170);
+{const b=new THREE.Mesh(new RoundedBoxGeometry(3.0,.95,.25,6,.42),new THREE.MeshPhysicalMaterial({color:GOLD,metalness:.4,roughness:.22,clearcoat:1,transparent:true}));
+ const t=plane(tex(btC),2.8,.85);t.position.z=.14;btn.add(b,t);}
+function drawBtn(){BT.clearRect(0,0,560,170);BT.font='700 64px Plex';BT.fillStyle=INK;BT.textAlign='center';BT.direction='rtl';BT.fillText('متابعة +',280,112);btn.children[1].material.map.needsUpdate=true;}
+const dm=new THREE.Group();cta.add(dm);const [dmC,DM]=cv(700,200);
+function drawDM(){DM.clearRect(0,0,700,200);rr(DM,0,0,700,200,40);DM.fillStyle='#1d1d21';DM.fill();DM.strokeStyle='rgba(230,184,76,.6)';DM.lineWidth=3;DM.stroke();
+  DM.fillStyle=GOLD;rr(DM,560,40,100,120,14);DM.fill();DM.fillStyle=INK;DM.font='700 30px Plex';DM.textAlign='center';DM.fillText('PDF',610,112);
+  DM.direction='rtl';DM.textAlign='right';DM.fillStyle='#F2EEE6';DM.font='700 42px Plex';DM.fillText('دليل علب الجمعية',530,90);DM.fillStyle='rgba(242,238,230,.6)';DM.font='600 28px Plex';DM.fillText('وصلك بالخاص ✓',530,145);
+  dm.children[0]&&(dm.children[0].material.map.needsUpdate=true);}
+dm.add(plane(tex(dmC),4.4,1.26));
+
+// ================= transitions: overlapping drift + fade =================
+const ROOTS=[];
+function mkRoot(objs,a,b){const r=new THREE.Group();scene.add(r);objs.forEach(o=>{scene.remove(o);r.add(o);});ROOTS.push({r,a,b,objs});return r;}
+function env(t,a,b){const i=a<=0?1:eOut(seg(t,a-.12,a+.45)),o=b>=END?0:eIn(seg(t,b-.42,b+.06));return {e:i*(1-o),y:(1-i)*-1.4+o*1.4};}
+function applyRoots(t){for(const Q of ROOTS){const v=env(t,Q.a,Q.b);Q.r.position.y=v.y;Q.r.scale.setScalar(lerp(.9,1,v.e));Q.r.visible=v.e>.003;
+  Q.r.traverse(m=>{if(m.material){if(m.userData.opaque){if(v.e<.35)m.visible=false;}else if(m.material.transmission>0){if(v.e<.35)m.visible=false;}else{m.material.transparent=true;m.material.opacity*=v.e;}}});}}
+function resetRoots(){for(const Q of ROOTS)Q.r.traverse(m=>{if(m.isMesh)m.visible=true;if(m.material&&!(m.material.transmission>0)&&!m.userData.opaque)m.material.opacity=1;});}
+
+// ================= text overlay =================
+const out=document.getElementById('out');const O=out.getContext('2d');
+const [tc,X]=cv(W,H);const [nz,nzc]=cv(512,512);const nzI=nzc.createImageData(512,512);
+function word(txt,x,y,t0,t,{size=96,color='#fff',weight=700,outT=99}={}){
+  const p=seg(t,t0,t0+.3),q=seg(t,outT,outT+.22);if(p<=0||q>=1)return;
+  X.save();X.font=`${weight} ${size}px Plex`;X.direction='rtl';X.textAlign='center';
+  const e=eOut6(p);X.globalAlpha=cl(p*2)*(1-q);X.filter=`blur(${(1-e)*10+q*8}px)`;X.fillStyle=color;
+  X.fillText(txt,x,y+(1-e)*size*.45-eIn(q)*size*.4);X.restore();}
+function line(ws,cy,t,size,outT,weight=700){
+  X.font=`${weight} ${size}px Plex`;X.direction='rtl';
+  {const tw=ws.reduce((a,w)=>a+X.measureText(w[0]).width,0)+size*.28*(ws.length-1);if(tw>920){size=Math.floor(size*920/tw);X.font=`${weight} ${size}px Plex`;}}
+  const gap=size*.28;const wd=ws.map(w=>X.measureText(w[0]).width);
+  const total=wd.reduce((a,b)=>a+b,0)+gap*(ws.length-1);let x=W/2+total/2;
+  ws.forEach((w,i)=>{word(w[0],x-wd[i]/2,cy,w[1],t,{size,color:w[2]?GOLD:'#fff',outT,weight});x-=wd[i]+gap;});}
+function chip(txt,x,y,a,col,bgc='rgba(20,20,24,.92)'){if(a<=0)return;X.save();X.globalAlpha=a;X.font='700 48px Plex';X.direction='rtl';const w=X.measureText(txt).width+72;
+  X.fillStyle=bgc;rr(X,x-w/2,y-48,w,92,46);X.fill();X.strokeStyle='rgba(255,255,255,.12)';X.lineWidth=2;X.stroke();X.fillStyle=col;X.textAlign='center';X.fillText(txt,x,y+15);X.restore();}
+function drawText(t){X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
+  for(const p of PH){if(t<p.a-.1||t>p.b+.4)continue;
+    line(p.l1,420,t,96,p.b);if(p.l2)line(p.l2,545,t,p.l2.length>5?80:92,p.b);if(p.l3)line(p.l3,660,t,72,p.b,600);}
+  X.save();X.globalAlpha=.4*eOut(seg(t,.3,.9));X.font='600 24px Plex';X.letterSpacing='10px';X.fillStyle='#fff';X.direction='ltr';X.textAlign='center';X.fillText('NORI DESIGN · تفكيك',W/2,262);X.restore();
+  // 40 counter
+  if(t>T(7)-.05&&t<SC.shelf[1]+.3){const a=eOut(seg(t,T(7),T(7)+.3))*(1-seg(t,SC.shelf[1]-.3,SC.shelf[1]));X.save();X.globalAlpha=a;X.font='700 34px Plex';X.fillStyle='rgba(255,255,255,.7)';X.textAlign='center';X.direction='rtl';
+    X.fillText(`${Math.round(40*eOut(seg(t,T(7),T(7)+1.1)))} علبة`,W/2,1540);X.restore();}
+}
+function drawBar(t){const [c,g]=barTxtC;g.clearRect(0,0,900,170);g.direction='rtl';g.textAlign='right';
+  const s='علبة';const n=Math.floor(s.length*seg(t,T(108),T(108)+.5));g.font='700 66px Plex';g.fillStyle=n?INK:'rgba(12,12,14,.45)';
+  g.fillText(n?s.slice(0,n):'اكتب تعليق…',860,108);if(Math.floor(t*2.4)%2==0){g.fillStyle=INK;const w=g.measureText(n?s.slice(0,n):'').width;g.fillRect(860-w-10,62,5,58);}
+  g.fillStyle=GOLD;g.beginPath();g.arc(70,85,42,0,7);g.fill();g.fillStyle=INK;g.beginPath();g.moveTo(52,85);g.lineTo(90,65);g.lineTo(80,85);g.lineTo(90,105);g.closePath();g.fill();
+  barTxt.material.map.needsUpdate=true;}
+
+// ================= per-frame =================
+const C3=new THREE.Color('#C9583F');
+function setScene(t){
+  cam.position.set(Math.sin(t*.6)*.15,Math.cos(t*.5)*.1,20);cam.rotation.z=Math.sin(t*.4)*.006;
+  let sh=0;for(const a of HITS)sh+=t>a?Math.exp(-(t-a)*9)*.07:0;cam.position.x+=Math.sin(t*90)*sh;cam.position.y+=Math.cos(t*77)*sh;
+  bgPlane.position.set(cam.position.x,cam.position.y*.92,-6);
+  // ---- proof: a real glass lens sweeps over the printed sheet in NORI's photo (refracts the photo itself)
+  {const lp=seg(t,T(69)-.2,T(76));lens.position.set(lerp(-1.3,.9,eIO(lp)),lerp(-.4,-1.9,eIO(lp)),2.2);lensRim.position.copy(lens.position);}
+  // ---- S9 CTA
+  cta.position.set(0,-.4,0);cta.rotation.set(-.08,Math.sin(t*.6)*.08,0);
+  {const p=sp(t,SC.cta[0]+.05,.6);barGlass.scale.setScalar(Math.max(.001,p));barTxt.scale.setScalar(Math.max(.001,p));barGlass.position.y=barTxt.position.y=1.7;
+   const d=sp(t,T(110),.6);dm.position.set(0,.45,.2);dm.scale.setScalar(Math.max(.001,d));dm.visible=d>.01;
+   const up=eOut6(seg(t,T(112)-.2,T(112)+.3));barGlass.position.y=barTxt.position.y=lerp(1.7,3.2,up);dm.position.y=lerp(.45,2.1,up);barGlass.scale.multiplyScalar(1-up*.999);barTxt.scale.multiplyScalar(1-up*.999);dm.scale.multiplyScalar(1-up*.4);
+   const b=sp(t,T(112),.6);const press=t>T(114)?1-.12*Math.sin(seg(t,T(114),T(114)+.3)*Math.PI):1;btn.scale.setScalar(Math.max(.001,b)*press);btn.position.set(0,-.15,.2);}
+  drawBar(t);
+  {const P=nunPose(t);nun.visible=t>T(112)-.2;buildNun(P.tipL,P.tipR,P.a,P.b);
+   nun.scale.setScalar(.42*Math.max(.001,P.pop));nun.position.set(0,-2.25+Math.sin(t*1.6)*.04,.8);nun.rotation.set(.06,Math.sin(t*.9)*.18,0);
+   eyes.forEach((e,i)=>{const side=i?1:-1;e.position.set(side*.33*A0*P.a+P.lx*.12*A0,-(.36*B0*P.b+P.ly*.12*B0),.05);e.scale.set(1,Math.max(.08,P.eh*(1-.55*P.cres)),1);e.position.y+=P.cres*.04;});
+   nunDot.position.set(0,B0*P.b*.42+.05+P.dotY,0);nunLight.position.set(0,-.3,.6);}
+}
+function grain(t){let s=Math.floor(t*30)*7919+1;const d=nzI.data;for(let i=0;i<d.length;i+=4){s=(s*16807)%2147483647;const v=(s/2147483647)*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}nzc.putImageData(nzI,0,0);}
+function drawBG(t){window.composite(bg,t,PH,WT);bgTex.needsUpdate=true;}
+function renderOnce(t){drawBG(t);resetRoots();setScene(t);applyRoots(t);R.render(scene,cam);}
+function isFast(t){for(const k in SC){const a=SC[k][0];if(a>0&&t>a-.35&&t<a+.45)return true;}for(const h of HITS)if(t>h-.05&&t<h+.4)return true;return false;}
+window.renderFrame=function(t,sub=1,dt=1/30){
+  O.globalAlpha=1;O.globalCompositeOperation='source-over';
+  const n=isFast(t)?sub:1;
+  for(let i=0;i<n;i++){const ts=t-dt*.5*(i/Math.max(1,n-1));renderOnce(n>1?ts:t);O.globalAlpha=1/(i+1);O.drawImage(gc,0,0);}
+  O.globalAlpha=1;
+  const sg=O.createLinearGradient(0,200,0,820);sg.addColorStop(0,'rgba(12,12,14,.8)');sg.addColorStop(.7,'rgba(12,12,14,.45)');sg.addColorStop(1,'rgba(12,12,14,0)');O.fillStyle=sg;O.fillRect(0,0,W,820);
+  drawText(t);O.drawImage(tc,0,0);
+  const vg=O.createRadialGradient(W/2,H*.48,H*.25,W/2,H*.48,H*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.55)');O.fillStyle=vg;O.fillRect(0,0,W,H);
+  for(const a of HITS){const fl=t>a?Math.exp(-(t-a)*12):0;if(fl>.01){O.fillStyle=`rgba(255,236,190,${fl*.14})`;O.fillRect(0,0,W,H);}}
+  grain(t);O.globalAlpha=.07;O.globalCompositeOperation='overlay';for(let y=0;y<H;y+=512)for(let x=0;x<W;x+=512)O.drawImage(nz,x,y);
+  O.globalAlpha=1;O.globalCompositeOperation='source-over';
+  const fi=seg(t,END-.4,END);if(fi>0){O.fillStyle=`rgba(0,0,0,${cl(fi)})`;O.fillRect(0,0,W,H);}
+  return true;};
+const lensG=new THREE.Group();lensG.add(lens,lensRim);scene.add(lensG);mkRoot([lensG],SC.proof[0],SC.proof[1]);mkRoot([cta,nun],SC.cta[0],END);
+window.ready=(async()=>{
+  await Promise.all([document.fonts.load('700 100px Plex','تصميم'),document.fonts.load('600 24px Plex','NORI'),document.fonts.load('400 26px Plex','م')]);
+  await window.decalsReady;
+  drawBtn();drawDM();
+})();
+</script></body></html>
