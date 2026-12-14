@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>دليل علب الجمعية · نوري | NORI</title>
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(IBMPlexSansArabic-Regular.ttf)}
+@font-face{font-family:Plex;font-weight:600;src:url(IBMPlexSansArabic-SemiBold.ttf)}
+@font-face{font-family:Plex;font-weight:700;src:url(IBMPlexSansArabic-Bold.ttf)}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0C0C0E;--gold:#E6B84C;--iv:#F2EEE6;--mut:rgba(242,238,230,.62);--card:#16161a;--line:rgba(242,238,230,.12);--good:#45D483;--bad:#FF6B5F}
+html,body{background:var(--ink);font-family:Plex,sans-serif;color:var(--iv)}
+.pg{width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;padding:96px 96px 0}
+.pg:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:22px;color:var(--mut);letter-spacing:.5px}
+.top b{color:var(--gold)}
+.num{direction:ltr;font-size:22px;letter-spacing:6px}
+.kick{margin-top:70px;font-weight:600;font-size:28px;color:var(--gold)}
+h1{font-weight:700;font-size:84px;line-height:1.18;margin-top:14px}
+h1 .g{color:var(--gold)}
+h2{font-weight:700;font-size:64px;line-height:1.2;margin-top:12px}
+h2 .g{color:var(--gold)}
+.lead{font-weight:400;font-size:34px;line-height:1.7;color:var(--mut);margin-top:28px;max-width:880px}
+.lead b{color:var(--iv);font-weight:600}
+.foot{position:absolute;bottom:56px;right:96px;left:96px;display:flex;justify-content:space-between;font-size:20px;color:rgba(242,238,230,.38);font-weight:600}
+.foot .h{direction:ltr}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,14,.92) 0%,rgba(12,12,14,.55) 45%,rgba(12,12,14,.95) 100%)}
+.z{position:relative}
+.steps{margin-top:54px;display:grid;gap:22px}
+.st{display:flex;gap:28px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:30px 34px}
+.st .n{flex:none;width:72px;height:72px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center}
+.st h3{font-weight:700;font-size:36px;line-height:1.3}
+.st p{font-size:28px;line-height:1.65;color:var(--mut);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.ex{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;align-items:center}
+.tag{align-self:stretch;text-align:center;font-weight:700;font-size:30px;padding:8px 0 22px}
+.tag.ok{color:var(--good)}.tag.no{color:var(--bad)}
+.ex p{font-size:26px;line-height:1.6;color:var(--mut);margin-top:22px;text-align:center}
+/* fictional boxes */
+.box{width:250px;height:360px;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:34px;text-align:center}
+.box .br{font-weight:700}
+.box .pr{font-weight:700;line-height:1}
+.box .wt{font-size:15px;opacity:.75;margin-top:8px}
+.bowl{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:150px;height:75px;border-radius:0 0 75px 75px;background:#E8D6AE}
+.bowl::before{content:'';position:absolute;top:-16px;left:14px;right:14px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 60%,#C59E5A 0 9px,transparent 10px),radial-gradient(circle at 55% 40%,#D8B271 0 9px,transparent 10px),radial-gradient(circle at 75% 65%,#C59E5A 0 9px,transparent 10px),radial-gradient(circle at 45% 70%,#D8B271 0 9px,transparent 10px)}
+.win{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:150px;height:110px;border-radius:55px 55px 14px 14px;background:radial-gradient(circle at 30% 40%,#D8B271 0 12px,transparent 13px),radial-gradient(circle at 60% 55%,#C59E5A 0 12px,transparent 13px),radial-gradient(circle at 45% 75%,#D8B271 0 12px,transparent 13px),radial-gradient(circle at 75% 30%,#C59E5A 0 12px,transparent 13px),radial-gradient(circle at 20% 75%,#C59E5A 0 12px,transparent 13px),#E9DBB9;border:5px solid rgba(255,255,255,.75)}
+.shelf{margin-top:56px;background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:40px 30px 30px}
+.row{display:flex;gap:10px;justify-content:center;align-items:flex-end;border-bottom:10px solid #2a2a30;padding-bottom:0}
+.mini{width:70px;height:110px;border-radius:6px;flex:0 0 auto}
+.cap{font-size:24px;color:var(--mut);text-align:center;margin-top:20px;line-height:1.6}
+.levels{margin-top:50px;display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:center}
+.lv{display:grid;gap:20px}
+.lv div{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 28px;font-size:28px;line-height:1.5;color:var(--mut)}
+.lv b{display:block;font-size:34px;color:var(--iv)}
+.lv .g b{color:var(--gold)}
+.list{margin-top:46px;display:grid;gap:18px}
+.li{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:24px 30px}
+.li .x{flex:0 0 52px;height:52px;border-radius:50%;background:rgba(255,107,95,.14);color:var(--bad);font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center}
+.li h3{font-weight:700;font-size:32px;line-height:1.35}
+.li p{font-size:26px;line-height:1.6;color:var(--mut);margin-top:4px}
+.check{margin-top:44px;display:grid;gap:14px}
+.ck{display:flex;gap:22px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px 28px;font-size:29px;line-height:1.45}
+.ck i{flex:0 0 40px;height:40px;border-radius:10px;border:3px solid var(--gold)}
+.note{margin-top:34px;font-size:24px;color:rgba(242,238,230,.45);line-height:1.6}
+.cover h1{font-size:132px;line-height:1.1;margin-top:26px}
+.cover .rule{width:80px;height:6px;border-radius:3px;background:var(--gold);margin-top:22px}
+.cover .lead{font-size:40px}
+.pill{display:inline-block;margin-top:44px;padding:14px 34px;border-radius:999px;border:2px solid var(--gold);color:var(--gold);font-weight:600;font-size:28px}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="pg cover"><div class="bg" style="background-image:url(img/01.jpg)"></div>
+<div class="z"><div class="top"><span><b>نوري | NORI</b></span><span class="num">NORI · GUIDE 01</span></div>
+<div style="margin-top:330px"><div class="kick">تفكيك تصميم حقيقي</div>
+<h1>دليل<br><span class="g">علب الجمعية</span></h1><div class="rule"></div>
+<p class="lead">ليش تشيل علبة وحدة من بين 40… وتترك الباقي؟<br>شنو اللي يشد، وشنو اللي يطيّح العلبة.</p>
+<span class="pill">للمصممين وأصحاب المنتجات</span></div></div>
+<div class="foot"><span>دليل مجاني من نوري</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 2 why -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">02</span></div>
+<div class="kick">قبل لا نبدي</div>
+<h2>العلبة <span class="g">ما تنقرا…</span><br>العلبة تنشاف</h2>
+<p class="lead">اللي يمشي بين رفوف الجمعية ما يقرا. يمسح الرف بعينه بسرعة، ويوقف عند الشي اللي <b>يبين له</b>. والقرار يصير قبل لا يقرا أي كلمة.</p>
+<p class="lead">يعني شغلك كمصمم مو بس «علبة حلوة». شغلك علبة <b>تنلقى بسرعة</b> من بعيد، و<b>تنفهم بنظرة</b> من قريب، و<b>تنصدّق</b> لما تنمسك باليد.</p>
+<div class="steps" style="grid-template-columns:1fr 1fr 1fr;display:grid">
+ <div class="st" style="flex-direction:column;align-items:center;text-align:center"><div class="n">1</div><h3>تنلقى</h3><p>من مترين</p></div>
+ <div class="st" style="flex-direction:column;align-items:center;text-align:center"><div class="n">2</div><h3>تنفهم</h3><p>بنظرة وحدة</p></div>
+ <div class="st" style="flex-direction:column;align-items:center;text-align:center"><div class="n">3</div><h3>تنصدّق</h3><p>لما تنمسك</p></div>
+</div>
+<p class="note">هالدليل مبني على اللي نشوفه بالرفوف وعلى أساسيات التصميم. ما فيه أرقام أو نسب ما نقدر نثبتها.</p>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 3 shelf test -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">03</span></div>
+<div class="kick">أهم اختبار</div>
+<h2>اختبار <span class="g">الرف</span></h2>
+<p class="lead">قبل لا تطبع، جرّب علبتك بنفس المكان اللي بتنحط فيه.</p>
+<div class="steps">
+ <div class="st"><div class="n">1</div><div><h3>اطبعها بمقاسها الحقيقي</h3><p>مو على الشاشة. ركّبها كعلبة، أو على الأقل الوجه الأمامي بمقاسه.</p></div></div>
+ <div class="st"><div class="n">2</div><div><h3>حطها بين 10 علب منافسة</h3><p>من نفس الفئة بالجمعية: علب حقيقية، أو صور مطبوعة لها بنفس الحجم.</p></div></div>
+ <div class="st"><div class="n">3</div><div><h3>بعّد مترين</h3><p>هذي تقريباً المسافة اللي يشوف منها الزبون الرف وهو يمشي.</p></div></div>
+ <div class="st"><div class="n">4</div><div><h3>3 ثواني: لقيتها؟</h3><p>خل أحد ما يعرف التصميم يدوّرها. إذا ما لقاها بسرعة، المشكلة بالتصميم، مو فيه.</p></div></div>
+</div>
+<p class="note">اختبار زيادة: صوّر الرف بالتلفون وحوّل الصورة أبيض وأسود. إذا علبتك ضاعت، يعني التباين ضعيف.</p>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 4 colour -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">04</span></div>
+<div class="kick">يشد ✓</div>
+<h2>لون واحد <span class="g">يمسك الرف</span></h2>
+<p class="lead">العلبة اللي تنلقى بسرعة غالباً لها <b>لون واحد كبير</b> يغطي أغلب الوجه، مو خمس ألوان متساوية. اللون هو أول شي يوصل للعين من بعيد.</p>
+<div class="shelf"><div class="row">
+ <div class="mini" style="background:#8a8a90"></div><div class="mini" style="background:#9b9188"></div><div class="mini" style="background:#7d8a86"></div><div class="mini" style="background:#a09a92"></div>
+ <div class="mini" style="background:#1E3A33;height:122px;box-shadow:0 0 0 4px var(--gold)"></div>
+ <div class="mini" style="background:#93918c"></div><div class="mini" style="background:#888e94"></div><div class="mini" style="background:#a3a098"></div><div class="mini" style="background:#8f8a84"></div><div class="mini" style="background:#9a9690"></div></div>
+ <p class="cap">نفس الرف، بس علبة وحدة لونها يفرق عن الفئة كلها.</p></div>
+<div class="steps">
+ <div class="st"><div class="n">1</div><div><h3>شوف لون الفئة أول</h3><p>روح الجمعية وشوف شنو اللون اللي مسيطر على رف منتجك. إذا الكل نفس اللون، لونك يضيع.</p></div></div>
+ <div class="st"><div class="n">2</div><div><h3>فرّق… بس لا تخوّف</h3><p>اختار لون يبين بين المنافسين، ويظل يناسب المنتج. لون غريب على الأكل ممكن يخوّف الزبون بدال ما يجذبه.</p></div></div>
+</div>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 5 product name -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">05</span></div>
+<div class="kick">يشد ✓</div>
+<h2>اسم المنتج <span class="g">أكبر</span><br>من اسم الشركة</h2>
+<p class="lead">الزبون ما يدوّر اسم الشركة، يدوّر <b>«حمص»</b>. فخل أول شي يُقرا هو شنو المنتج.</p>
+<div class="levels">
+ <div class="box" style="background:#1E3A33;color:var(--iv)"><div class="br" style="font-size:24px;opacity:.85">الدولية</div><div class="pr" style="font-size:86px;color:var(--gold);margin-top:16px">حمص</div><div class="wt">حبوب مختارة · 400 غ</div><div class="bowl"></div></div>
+ <div class="lv">
+  <div class="g"><b>1 · شنو هو؟</b>اسم المنتج. أكبر شي على العلبة.</div>
+  <div><b>2 · منو سواه؟</b>اسم الشركة. واضح، بس أصغر.</div>
+  <div><b>3 · التفاصيل</b>الوزن، النكهة، النوع. صغيرة ومرتبة.</div>
+ </div>
+</div>
+<p class="note">«الدولية» براند وهمي سويته للتوضيح.</p>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 6 real food -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">06</span></div>
+<div class="kick">يشد ✓</div>
+<h2>خل الناس <span class="g">تشوف الأكل</span></h2>
+<p class="lead">لما الزبون يشوف المنتج الحقيقي، يصدّق العلبة أسرع. عندك طريقتين:</p>
+<div class="two">
+ <div class="ex"><div class="tag ok">شباك بالعلبة</div><div class="box" style="background:#2F5D8A;color:var(--iv)"><div class="br" style="font-size:22px;opacity:.85">الدولية</div><div class="pr" style="font-size:72px;margin-top:14px">حمص</div><div class="wt">400 غ</div><div class="win"></div></div>
+  <p>فتحة صغيرة تبين الحبوب نفسها. تنفع للأكل اللي شكله حلو مثل ما هو.</p></div>
+ <div class="ex"><div class="tag ok">صورة حقيقية</div><div class="box" style="background:#1E3A33;color:var(--iv)"><div class="br" style="font-size:22px;opacity:.85">الدولية</div><div class="pr" style="font-size:72px;color:var(--gold);margin-top:14px">حمص</div><div class="wt">400 غ</div><div class="bowl"></div></div>
+  <p>صورة أو رسمة صادقة للمنتج. لا تبالغ فيها لين تصير غير اللي داخل العلبة.</p></div>
+</div>
+<p class="lead" style="font-size:30px">القاعدة: اللي بالصورة لازم يشبه اللي داخل. إذا الزبون انخدع مرة، ما يرجع للعلبة.</p>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 7 arabic + english -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">07</span></div>
+<div class="kick">يشد ✓</div>
+<h2>العربي والإنجليزي<br><span class="g">على نفس العلبة</span></h2>
+<p class="lead">أغلب علب الجمعية فيها لغتين. المشكلة لما يتزاحمون ويصير ما في شي واضح.</p>
+<div class="steps">
+ <div class="st"><div class="n">1</div><div><h3>حدد لغة أساسية</h3><p>لزبون الجمعية، العربي غالباً هو الأساسي. خله الأوضح، والإنجليزي تحته أو جنبه.</p></div></div>
+ <div class="st"><div class="n">2</div><div><h3>نفس المكان كل مرة</h3><p>إذا الإنجليزي تحت العربي باسم المنتج، خله تحته بالوزن والتفاصيل بعد. الترتيب الثابت يريّح العين.</p></div></div>
+ <div class="st"><div class="n">3</div><div><h3>خطين يركبون على بعض</h3><p>اختار خط عربي وخط إنجليزي قريبين بالوزن والشكل، عشان العلبة تطلع هوية وحدة مو قطعتين.</p></div></div>
+</div>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 8 mistakes -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">08</span></div>
+<div class="kick" style="color:var(--bad)">يطيّح ✕</div>
+<h2>5 أغلاط <span class="g">تطيّح العلبة</span></h2>
+<div class="list">
+ <div class="li"><div class="x">✕</div><div><h3>اسم الشركة أكبر من المنتج</h3><p>الزبون يشوف شعار كبير وما يعرف شنو داخل العلبة.</p></div></div>
+ <div class="li"><div class="x">✕</div><div><h3>نفس لون المنافسين</h3><p>العلبة تذوب بالرف، حتى لو تصميمها حلو من قريب.</p></div></div>
+ <div class="li"><div class="x">✕</div><div><h3>كلام وايد وشعارات وايد</h3><p>«طبيعي»، «جديد»، «بدون»… كل شي يصرخ، فما في شي يوصل.</p></div></div>
+ <div class="li"><div class="x">✕</div><div><h3>كلام فوق صورة زحمة</h3><p>النص يضيع. حطه على مساحة صافية أو خلفية لونها واحد.</p></div></div>
+ <div class="li"><div class="x">✕</div><div><h3>التصميم انجرب على الشاشة بس</h3><p>الشاشة تكذب بالحجم والألوان. اطبعها وجربها بالرف قبل الطباعة النهائية.</p></div></div>
+</div>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 9 checklist -->
+<section class="pg"><div class="top"><span><b>نوري | NORI</b> · دليل علب الجمعية</span><span class="num">09</span></div>
+<div class="kick">احفظها</div>
+<h2>ورقة تشيك <span class="g">قبل الطباعة</span></h2>
+<div class="check">
+ <div class="ck"><i></i>العلبة انلقت بـ 3 ثواني من مترين بين 10 علب.</div>
+ <div class="ck"><i></i>لون واحد يمسك أغلب الوجه، ويفرق عن لون الفئة.</div>
+ <div class="ck"><i></i>اسم المنتج أكبر شي على العلبة.</div>
+ <div class="ck"><i></i>اسم الشركة واضح، بس أصغر من المنتج.</div>
+ <div class="ck"><i></i>التفاصيل (الوزن، النوع) صغيرة ومرتبة بمكان واحد.</div>
+ <div class="ck"><i></i>الصورة أو الشباك يبين المنتج بصدق.</div>
+ <div class="ck"><i></i>العربي أساسي، والإنجليزي بمكان ثابت.</div>
+ <div class="ck"><i></i>ما في نص فوق صورة زحمة.</div>
+ <div class="ck"><i></i>انطبعت تجربة بالمقاس الحقيقي، مو بس على الشاشة.</div>
+</div>
+<div class="foot"><span>دليل علب الجمعية</span><span class="h">@nori.dsgn</span></div></section>
+
+<!-- 10 end -->
+<section class="pg cover"><div class="bg" style="background-image:url(img/07.jpg)"></div>
+<div class="z"><div class="top"><span><b>نوري | NORI</b></span><span class="num">10</span></div>
+<div style="margin-top:360px"><div class="kick">الخلاصة</div>
+<h1 style="font-size:96px">العلبة اللي تنباع<br><span class="g">تنشاف قبل لا تنقرا</span></h1>
+<p class="lead">جرّب اختبار الرف على تصميمك الجاي، وقول لي بالتعليقات شنو طلع معاك.</p>
+<p class="lead">كل أسبوع نفجج تصميم حقيقي. تابع <b>@nori.dsgn</b>.</p></div></div>
+<div class="foot"><span>دليل علب الجمعية · نوري | NORI</span><span class="h">@nori.dsgn</span></div></section>
+</body></html>
