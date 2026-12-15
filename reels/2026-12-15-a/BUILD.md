@@ -1,4 +1,4 @@
-# «Layer 37» · Tue 15 Dec 2026 · v1, waits for NORI's review (not scheduled)
+# «Layer 37» · Tue 15 Dec 2026 · v1, approved by NORI, scheduled Tue 15 Dec 15:30 Kuwait
 - `reel-layer37.mp4` 1080×1920, 30 fps, 37.3 s · `cover.png` («العدسة») · `caption.md` · guide in `guide/`.
 - Voice: NORI's recording (58.5 s), no retakes; cleaned, long pauses cut, ×1.06, about −13 LUFS. Music is NORI's to add.
 - He said beyond the script: «شنو **بـ**يصير؟» and «التعديل صار بثواني». On-screen text follows him.
