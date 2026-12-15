@@ -66,6 +66,11 @@ NORI has repeated this several times and it kept being missed. A script that bre
 - Competitor research ranks a reel by views ÷ that account's own median (3x or more = study it). Take the idea and structure, never the words or look.
 - Our own numbers: separate organic from ad views (Insights → Ad) before calling a reel a hit.
 
+## NORI's rules (15 Dec 2026, later the same day)
+
+- **Every script is delivered in the «سكربتات الأسبوع» page format**, never as plain text in chat. Template: templates/scripts-page.html (keep the layout, change the words).
+- **One Instagram trial reel every day**, on top of the daily reel: simple, one fixed template, no paid generation. It tests the hook of the next day's reel. Source: reels/trials/2026-12-15-18/src/trial.html.
+
 ## NORI's rule (29 Nov 2026): reel scripts must be strong and easy to say — overrides everything below
 
 - **No more «شوف…» / «شفت…» hooks.** NORI: the same «شوف هذا» opener has repeated since the account started. Never open a reel with شوف/شفت/هالبوست, and don't reuse the «X… بس Y» shape every time.
