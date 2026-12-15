@@ -1,3 +1,54 @@
+# APPROVED script (NORI, 15 Dec 2026) — replaces the script, VO table and caption CTA below
+
+Gist only; the details are in guide/دليل-ترتيب-الطبقات.pdf. Comment keyword: «ترتيب». One numbered line = one cut.
+
+**الهوك**
+
+1. ملفك فيه **لير 37 كوبي**؟ (وقفة)
+   - screen: `Layer 37 copy`
+2. مبروك… (وقفة)
+3. محد يقدر يفتحه غيرك.
+
+**التمهيد**
+
+4. وبعد شهر؟ (وقفة)
+5. **حتى انت** ما راح تعرفه.
+
+**المعلومة**
+
+6. أسرع حل: **كنترول جي**. (سريع)
+   - screen: `Ctrl + G`
+7. كل جزء بالتصميم بقروب، وله اسم. (سريع)
+
+**التشويق**
+
+8. بس اللي يوفر عليك الوقت صج…
+9. مو القروب. (وقفة)
+
+**المعلومة**
+
+10. **اللون**. (وقفة)
+11. كليك يمين على القروب:
+12. أحمر للكلام، وأخضر للصور.
+
+**التشويق**
+
+13. والعميل قال لك: «كبّر العنوان». (وقفة)
+14. شنو يصير؟
+
+**الخلاصة**
+
+15. تلقاه **بثانية**… (وقفة)
+16. بدال ما تفتح 37 طبقة.
+
+**الختام**
+
+17. ملف الترتيب كامل مع الاختصارات جاهز.
+18. علّق **«ترتيب»** ويوصلك بالخاص. (وقفة)
+19. وتابعني.
+
+---
+
 # Reel · Tue 15 Dec 2026 · Layer 37  (lighter: Photoshop screen · pillar: real designer work)
 
 > **Scorer: 74 / 100** · hook 20/25 · watch time 18/25 · sends 16/20 · saves 12/15 · call to action 8/10 · every designer has the messy layers panel (self-recognition = sends); CTA is an easy number.

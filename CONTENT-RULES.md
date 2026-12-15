@@ -61,6 +61,7 @@ NORI has repeated this several times and it kept being missed. A script that bre
 - The same word is in the voice, on screen, in the first caption line and in the dashboard auto-reply rule. The file is ready before publishing.
 - **Hook = a result or situation anyone understands**, not a tool name or a term. Write 3 hooks of 3 different types, pick the strongest; no repeated hook type in the same week.
 - 25–35 s, 60–85 words. Still on «reel 8 blocks».
+- **Script layout:** one numbered line per cut, Arabic block names, and no English word inside an Arabic line (it scrambles the reading order). Write it as it is said («كنترول جي»); on-screen English goes in its own separate line.
 - Honest: no «جربت» and no number unless it really happened; the file holds exactly what was promised.
 - Competitor research ranks a reel by views ÷ that account's own median (3x or more = study it). Take the idea and structure, never the words or look.
 - Our own numbers: separate organic from ad views (Insights → Ad) before calling a reel a hit.
