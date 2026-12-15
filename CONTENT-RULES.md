@@ -52,12 +52,25 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 - **New background from now on (the concrete wall + light pools of 26 Nov is retired).** Modern, with a glass effect, blur and light noise. NORI is sending exact examples: follow them.
 - **Animation must level up, not repeat.** NORI is sending Instagram reels whose animation he likes; study them and merge what fits our dark theme and identity before the next build. Don't reuse the same pop/whip/fade set reel after reel.
 
+## NORI's rule (15 Dec 2026): «الزبدة والملف» — mandatory for every reel script, overrides everything below
+
+NORI has repeated this several times and it kept being missed. A script that breaks it goes back to the writer before NORI sees it.
+
+- **The gist only:** one complete, useful idea per reel. Never walk through all «3 خطوات». Steps, details and prompts live in the guide file.
+- **Every reel ends with «علّق «كلمة» ويوصلك [the exact file] بالخاص».** One easy word, and say what is in the file. Never end on a question («آي ولا لا», «اكتب الرقم») instead.
+- The same word is in the voice, on screen, in the first caption line and in the dashboard auto-reply rule. The file is ready before publishing.
+- **Hook = a result or situation anyone understands**, not a tool name or a term. Write 3 hooks of 3 different types, pick the strongest; no repeated hook type in the same week.
+- 25–35 s, 60–85 words. Still on «reel 8 blocks».
+- Honest: no «جربت» and no number unless it really happened; the file holds exactly what was promised.
+- Competitor research ranks a reel by views ÷ that account's own median (3x or more = study it). Take the idea and structure, never the words or look.
+- Our own numbers: separate organic from ad views (Insights → Ad) before calling a reel a hit.
+
 ## NORI's rule (29 Nov 2026): reel scripts must be strong and easy to say — overrides everything below
 
 - **No more «شوف…» / «شفت…» hooks.** NORI: the same «شوف هذا» opener has repeated since the account started. Never open a reel with شوف/شفت/هالبوست, and don't reuse the «X… بس Y» shape every time.
 - **The hook is a reason to stay**, said in the first 2 seconds: what it costs him (his ad looks cheap, the client picks the wrong logo), a surprising claim, a number, or a question about his own work. Change the hook type every reel; check the last 2 weeks of hooks in reels/*/plan.md before writing.
 - **Plain spoken Kuwaiti that a designer says out loud.** No technical or medical words that are heavy on the tongue («رسغ»، «مفصل»), no phrases that tangle («النص نص»). Read every line out loud before saving it; if you stumble, rewrite it.
-- **Each line earns the next:** a small open loop (e.g. «والثالث، اللي محد يسويه…») keeps people watching. The CTA asks for something easy to comment (a number, a yes/no).
+- **Each line earns the next:** a small open loop (e.g. «والثالث، اللي محد يسويه…») keeps people watching. ~~The CTA asks for something easy to comment (a number, a yes/no).~~ Replaced 15 Dec 2026: the CTA is always a comment keyword that delivers a guide file (see below).
 
 ## NORI's rule (23 Nov 2026): our work supports the DESIGNER, not the marketer or the merchant — overrides everything below
 
