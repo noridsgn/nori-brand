@@ -52,6 +52,13 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 - **New background from now on (the concrete wall + light pools of 26 Nov is retired).** Modern, with a glass effect, blur and light noise. NORI is sending exact examples: follow them.
 - **Animation must level up, not repeat.** NORI is sending Instagram reels whose animation he likes; study them and merge what fits our dark theme and identity before the next build. Don't reuse the same pop/whip/fade set reel after reel.
 
+## NORI's rule (15 Dec 2026): carousel style, inspired by @saoudalajme, in our identity
+
+- One strong, realistic image fills every slide (real 3D or a real photo), never flat boxes. Each slide shows the example working, not only words.
+- Our touch: 3D objects, real liquid glass, black + gold, IBM Plex Sans Arabic, the glass «ن» on the last slide. Never his orange, his layouts or his words.
+- Short: headline of 2 to 4 words, 2 lines of text at most, 5 slides max. The last slide is worth saving and ends with the comment keyword + file.
+- References: posts/2026-12-15/damj · posts/2026-12-17/idaa · posts/2026-12-19/tibaa (generator: posts/_generator/stage2-3d).
+
 ## NORI's rule (15 Dec 2026): «الزبدة والملف» — mandatory for every reel script, overrides everything below
 
 NORI has repeated this several times and it kept being missed. A script that breaks it goes back to the writer before NORI sees it.

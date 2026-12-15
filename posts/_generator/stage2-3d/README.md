@@ -1,0 +1,4 @@
+# Stage-2 carousels: real 3D (Blender) + liquid glass
+NORI (15 Dec 2026): carousels in the spirit of @saoudalajme's (one strong image per slide, a working example, keyword + file), with our own touch: path-traced 3D objects, real refracting glass, gold, the «ن» on the last slide.
+- `bl.py` helpers · `mub.py` incense burner · `kraft.py` box · `jar.py` honey jar in 5 lights · `card.py` business cards (foil, emboss, spot UV, gilded edge). Need `pip install bpy` (Python 3.13). ~2 min per 1080×1440 render on 2 cores; finals are in `renders/`.
+- `comp.py`: smoke, the Photoshop blend-mode formulas (the examples are computed, not faked), liquid glass. `slides.py` layout · `tue.py` / `thu.py` / `sat.py` slides · `pdf*.py` keyword guides. Paths inside point at the build folder; change them before running.
