@@ -1,0 +1,17 @@
+const{chromium}=require('playwright');const fs=require('fs'),{spawn,execSync}=require('child_process');const TM=require('./vo/timing.json');
+(async()=>{const s=spawn('python3',['-m','http.server','8811'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,800));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));
+if(!process.argv[2]){await p.goto('http://localhost:8811/nunsrc/index.html');await p.waitForFunction(()=>window.ready);await p.evaluate(()=>window.ready);
+const N={a:{b:[14,14,1,1],r:[.06,.2,.05],gap:.33,lx:0,ly:-.1,ew:1.35,eh:[1.5,1.5],dx:0,dy:.34},b:{b:[10,26,1,1],r:[.06,.3,-.12],gap:.32,lx:.2,ly:-.3,ew:1.1,eh:[1.1,1.1],dx:.1,dy:.12},c:{b:[26,8,1,1],r:[.06,-.15,.16],gap:.34,lx:-.06,ly:-.34,ew:1.15,eh:[1.15,.4],dx:-.1,dy:.1},d:{b:[18,18,1.04,.94],r:[.06,-.25,0],gap:.32,lx:-.14,ly:-.28,ew:1.25,eh:[.5,.5],dx:0,dy:.1}};
+for(const k in N)fs.writeFileSync(`nun_${k}.png`,Buffer.from((await p.evaluate(o=>renderNun(o),N[k])).split(',')[1],'base64'))}
+const shot=async(i,t,f,fn)=>{await p.goto('http://localhost:8811/trial.html?id='+i);await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>init());await p.evaluate(t=>{frame(t);for(const q of['txt','end','nm','noise'])document.getElementById(q).style.display='none'},t);await p.evaluate(fn);await p.waitForTimeout(150);await p.screenshot({path:f})};
+const z=(s,x,y)=>`document.getElementById('v').style.cssText+=';transform-origin:${x}px ${y}px;transform:translate(${540-x}px,${1020-y}px) scale(${s})'`;
+await shot('a',TM.a.B[2]+.6,'bg_a.png',z(2.05,540,1000)+";document.querySelector('.ps>rect').style.stroke='none';document.querySelector('#box').style.opacity=0;document.querySelector('#car').style.opacity=0");
+await shot('b',TM.b.dur-.2,'bg_b.png',z(1.75,535,966));
+await shot('c',2.2,'bg_c.png',`document.querySelectorAll('.m').forEach((e,i)=>{const r=i%2;e.style.cssText+=';opacity:.9;top:'+(690+i*128)+'px;transform:scale(1.35);transform-origin:'+(r?'left':'right')+' top;'+(r?'right:auto;left:70px':'right:70px')});const c=document.getElementById('cnt');c.style.cssText+=';z-index:9;opacity:1;left:350px;top:830px;width:380px;height:380px;font-size:250px;line-height:350px;transform:none'`);
+await shot('c',2.2,'gl_c.png',`document.querySelectorAll('.m').forEach(e=>e.style.display='none');const c=document.getElementById('cnt');c.style.cssText+=';opacity:1;left:350px;top:830px;width:380px;height:380px;font-size:250px;line-height:350px;transform:none'`);
+await shot('d',0,'bg_d.png',z(2.1,540,990)+";for(const q of['tex','dim'])document.getElementById(q).style.display='none';document.body.style.background='#F2F0EB';document.getElementById('cv').style.cssText+=';box-shadow:none;border-radius:0';document.getElementById('zm').style.display='none'");
+await shot('d',TM.d.B[2]-.1,'gl_d.png',z(1.25,540,990)+";document.getElementById('zm').style.display='none'");
+execSync('python3 lens.py bg_a.png lens_a.png bg_a.png .8 1.25;python3 lens.py bg_b.png lens_b.png bg_b.png .6 1.2;python3 lens.py bg_c.png lens_c.png gl_c.png .6 1.0;python3 lens.py bg_d.png lens_d.png gl_d.png .6 1.1');
+for(const i of 'abcd'){await p.goto(`http://localhost:8811/cover_${i}.html`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:`cov_${i}.png`})}
+await b.close();s.kill()})();
