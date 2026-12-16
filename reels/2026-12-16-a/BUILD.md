@@ -6,3 +6,4 @@
 - Idea: ONE poster is the hero. AI look → a wall of twins → lens finds no brand → title struck out → prompt bar → the headline has no place → new picture forms with empty space → you / anyone else → brand font, one margin, guides → layers come apart and lock → guide pages → comment bar.
 - Pictures: rendered by us in Blender (`candle.py`), not by an AI tool; the reel says «البوسترات سويناها للتوضيح». Fictional brand «شمعة».
 - Rebuild: `npm i`, `voice.py`, `cut.py`, `build.py` (scene.js + parts of 2026-12-15-a), `node render.js`, `sfx.py sfx.wav`, `mix.sh`, `cov2.py`.
+- **Cover v2 (NORI, 16 Dec: «قبل احس واقعية اكثر»):** `cover-v2.png`. v1 was a 2D warp with a blurry milky rim. v2 is a solid glass lens path-traced in Blender (`src/glass.py`) in front of the real poster wall (`comp.py`, `cov3.py`): thin dark rim, bent edges, real colour split, one window reflection. Use this glass for the next «العدسة» covers.
