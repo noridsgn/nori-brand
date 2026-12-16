@@ -1,0 +1,2 @@
+ffmpeg -y -v error -i voice.wav -i sfx.wav -filter_complex "[0]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=-0.2dB[v];[1]volume=-10.5dB[s];[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8:attack=3:release=60:level=false[a]" -map "[a]" -t 38.6 mix.wav
+ffmpeg -y -v error -framerate 30 -i frames/%04d.jpg -i mix.wav -c:v libx264 -preset slow -crf 19 -maxrate 4400k -bufsize 9M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -shortest -movflags +faststart reel-poster.mp4
