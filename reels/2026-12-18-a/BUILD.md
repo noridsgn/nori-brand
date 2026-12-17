@@ -1,4 +1,4 @@
-# «تعديل رقم 9» · Fri 18 Dec 2026 · v1, draft for 10:00 Kuwait, waits for NORI's approval (NOT scheduled)
+# «تعديل رقم 9» · Fri 18 Dec 2026 · v1, approved by NORI, scheduled Fri 18 Dec 10:00 Kuwait on Instagram, TikTok and YouTube
 - `reel-tadeel9.mp4` 1080×1920, 30 fps, 36.2 s · `cover.png/.jpg` («العدسة», title «العميل مو غلطان») · `caption.md` · `guide/` (6-page PDF + layered PSD template).
 - Script: the 15 Dec rewrite (gist + keyword «تعديل»); `plan.md` is the old plan, kept as archive.
 - Voice: NORI's recording (58.6 s), no words cut; cleaned, pauses cut, ×1.08, about −13 LUFS. Music is NORI's to add.
