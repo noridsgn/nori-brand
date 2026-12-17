@@ -1,4 +1,4 @@
-// «قالب العرض ينب بعض»: a 1920×1080 layered PSD (+ PNG). Each design box is a clip base, so a pasted design takes its shape with Ctrl+Alt+G.
+// «قالب العرض يم بعض»: a 1920×1080 layered PSD (+ PNG). Each design box is a clip base, so a pasted design takes its shape with Ctrl+Alt+G.
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');const {writePsdBuffer,readPsd}=require('ag-psd');const fs=require('fs');const {PNG}=require('pngjs');
 const F=`<style>@font-face{font-family:Plex;font-weight:700;src:url(../../src/fonts/IBMPlexSansArabic-Bold.ttf)}@font-face{font-family:Plex;font-weight:500;src:url(../../src/fonts/IBMPlexSansArabic-Regular.ttf)}*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;font-family:Plex;direction:rtl;overflow:hidden;color:#0C0C0E}div{position:absolute}</style>`;
 const box=(x,c,t)=>`<div style="left:${x}px;top:132px;width:600px;height:800px;background:${c};border-radius:6px"></div>`;
