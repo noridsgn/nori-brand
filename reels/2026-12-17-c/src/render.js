@@ -2,7 +2,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const fs = require('fs');
 const { spawn } = require('child_process');
 const times = process.argv[2] ? process.argv[2].split(',').map(Number) : null;
-const FPS = 30, DUR = 15.3, SUB = 1;
+const FPS = 30, DUR = 15.55, SUB = 1;
 (async () => {
   const srv = spawn('python3', ['-m', 'http.server', String(process.env.PORT||8772)], { cwd: __dirname, stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 800));
