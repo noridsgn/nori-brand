@@ -1,0 +1,5 @@
+# «قصيته بـ 7 ثواني», real version · Thu 17 Dec 2026 · waits for NORI's approval in the dashboard (thu_a)
+- From NORI's 4-min screen recording (20261217-1118-31, 590×938, his voice): best takes only — hook 15.15–18.35 s, «وهذا سبع ثواني بس» 24.85–27.35, «ثلاث ضغطات» 48.35–49.4 (2nd take), «شوف الشعر شعرة شعرة» 51.85–55.0 (zoom), CTA 236.45–241.8 (his last take, the one that worked: «شعر» typed right). `cut.sh` → base.mov + voice.wav (−14 LUFS). Raw file not kept in git (76 MB): it's on NORI's side.
+- Screen window 844×1500 at y 350 with rounded corners on the grain ground; captions in the top band, word-timed (Plex, gold key words), red 15:00 timer on the pen cut, gold 00:07 on the clean one, «ن» under «وتابعني». `overlay.html` + `render.js` (transparent PNGs) → `mix.sh`.
+- Cover: his layout (frame at 36 s) + magnifier lens on the clean hair edge (`lens.py`, upright ×1.7), `cover.html`.
+- Guide «دليل قص الشعر» + auto-reply «شعر»: same as 2026-12-17-b. Hosted: noridsgn.com/content/2026-12-17/reel-shaar-real.mp4 · reel-shaar-real-cover.jpg.
