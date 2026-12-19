@@ -55,6 +55,9 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 - **New background from now on (the concrete wall + light pools of 26 Nov is retired).** Modern, with a glass effect, blur and light noise. NORI is sending exact examples: follow them.
 - **Animation must level up, not repeat.** NORI is sending Instagram reels whose animation he likes; study them and merge what fits our dark theme and identity before the next build. Don't reuse the same pop/whip/fade set reel after reel.
 
+## NORI's rule (19 Dec 2026): no light streaks on printed products
+- Any 3D product with printed words (can, bag, box, label) is rendered **matte with soft, broad light**. No hard white streaks or strip reflections crossing the print: they hurt the eye and cut the text (NORI on the «ملصق» can: «مؤذية»). Check every slide for this before sending.
+
 ## NORI's rule (15 Dec 2026): carousel style, inspired by @saoudalajme, in our identity
 
 - One strong, realistic image fills every slide (real 3D or a real photo), never flat boxes. Each slide shows the example working, not only words.
