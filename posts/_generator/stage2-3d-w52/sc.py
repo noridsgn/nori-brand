@@ -63,9 +63,9 @@ elif mode in('box','boxbag'):
         if o.type=='MESH' and o.name.startswith('box'):pass
     area((-5,-5,6),(0,0,1.2),3,800,w,5);area((5,2.5,3.4),(0,0,1.4),.8,320,(1,.68,.34),5);glow((0,6.8,2.2),(0,0,2),11,6,(1,.55,.3),(.3,.08,.04),1.4,2)
 elif mode.startswith('can'):
-    room();al=mat('al',(.85,.86,.88),.22,1)
+    room();al=mat('al',(.85,.86,.88),.42,1)
     lathe([(0,0),(.82,0),(.92,.06),(.99,.22),(1,.3),(1,2.55),(.95,2.72),(.84,2.82),(.84,2.86),(.78,2.86),(.76,2.8),(0,2.8)],al)
-    lm=imat('lab','can_bad.png' if mode in('can_bad','can_side') else 'can_good.png',.35,coat=.8);N=128;v=[];f=[];uv=[]
+    lm=imat('lab','can_bad.png' if mode in('can_bad','can_side') else 'can_good.png',.78,coat=0);N=128;v=[];f=[];uv=[]
     for i in range(N+1):
         a=-math.pi/2+(i/N-.5)*2*math.pi
         for k,z in enumerate((.32,2.53)):v.append((1.004*math.cos(a),1.004*math.sin(a),z));uv.append((i/N,k))
@@ -75,7 +75,7 @@ elif mode.startswith('can'):
     rz={'can_back':180,'can_good':-8,'can_bad':0,'can_side':38}[mode]
     for ob in bpy.data.objects:
         if ob.type=='MESH' and ob.name in('lathe','label'):ob.rotation_euler=(0,0,math.radians(rz))
-    area((-4.4,-3,3.4),(0,0,1.4),.9,360,w,5);area((4,-1.5,3),(0,0,1.4),.6,200,(1,.8,.6),5);area((0,-7,2.5),(0,0,1.3),3,40,w);glow((0,6.4,1.8),(0,0,1.6),8,6,(1,.62,.25),(.3,.1,.02),1.6,2)
+    area((-4.4,-4,3.4),(0,0,1.4),4.5,520,w);area((4.4,-3,3),(0,0,1.4),4,170,(1,.8,.6));area((0,-7,2.5),(0,0,1.3),5,60,w);glow((0,6.4,1.8),(0,0,1.6),8,6,(1,.62,.25),(.3,.1,.02),1.6,2)
     cam((0,-9.2,2.3),(0,0,1.45),58,5,(0,-1,1.4))
 for o in bpy.data.objects:
     if o.type=='LIGHT':o.visible_transmission=False

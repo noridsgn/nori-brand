@@ -89,11 +89,11 @@ nori-dash was not attached to the 19 Dec weekly run, so the week plan and the 3 
    "title": "ملصقك ينقرا؟",
    "status": "review",
    "media": [
-    "https://noridsgn.com/content/2026-12-26/mulsaq-1.jpg",
-    "https://noridsgn.com/content/2026-12-26/mulsaq-2.jpg",
-    "https://noridsgn.com/content/2026-12-26/mulsaq-3.jpg",
-    "https://noridsgn.com/content/2026-12-26/mulsaq-4.jpg",
-    "https://noridsgn.com/content/2026-12-26/mulsaq-5.jpg"
+    "https://noridsgn.com/content/2026-12-26/mulsaq-v2-1.jpg",
+    "https://noridsgn.com/content/2026-12-26/mulsaq-v2-2.jpg",
+    "https://noridsgn.com/content/2026-12-26/mulsaq-v2-3.jpg",
+    "https://noridsgn.com/content/2026-12-26/mulsaq-v2-4.jpg",
+    "https://noridsgn.com/content/2026-12-26/mulsaq-v2-5.jpg"
    ],
    "caption": "علّق «ملصق» ويوصلك بالخاص ملف تجهيز ملصق العلبة: المقاسات والمناطق الآمنة 📩\n\nعلى العلبة المدورة، العين تشوف ثلث التصميم بس. اسحب ←\n• الاسم وسطر واحد بالثلث الأمامي\n• أي كلام قريب من الحافة يلتوي ويختفي\n• الباركود والمكونات ورا\n\nآخر علبة صممتها، كان كلامها بالنص؟ قول بالتعليقات 👇🏻\nاحفظه قبل لا تطبع أي ملصق، وتابعنا لدروس التصميم كل أسبوع.\n\n«نبع» براند وهمي سويته للتوضيح.\n\n#تصميم #تغليف #ملصقات #مصمم_جرافيك #تصميم_جرافيك #labeldesign",
    "publish_at": "2026-12-26T15:30:00Z"
