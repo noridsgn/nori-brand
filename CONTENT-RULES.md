@@ -1,14 +1,17 @@
 # @nori.dsgn — weekly content rules
 
+## FINAL DECISION (19 Dec 2026): there is no team
+The «team» idea is cancelled: no agents, employees, roles, office or meetings. It is just NORI and Claude, plus a few scheduled tasks Claude runs (see meetings/2026-12-19-no-team.md). **No quality rule changes**: stage-2 style, real liquid glass, the reel 8-blocks method, the daily reel method, «العدسة» cover rules, the no-repeat check against content-log.md, every reel scored with nori-dash scoring/rubric.md (under 70 = rewrite), the full rules check before archiving, and all educational/dialect/banned-word rules stay exactly as written below. Wherever an older line below says a role (scorer, writer, reviewer, researcher…) does something, read it as «every piece goes through that check».
+
 Read this, `README.md` and `BRAND.md` before designing anything.
 
 ## NORI's rules (13 Dec 2026, meetings/2026-12-13-schedule-and-usage.md) — newest, override everything below
-- **Concepts come from NORI only.** The team never proposes a concept post; the Tue concept «طيّة» is dropped.
+- **Concepts come from NORI only.** Claude never proposes a concept post; the Tue concept «طيّة» is dropped.
 - **3 carousels a week: Tue, Thu, Sat at 18:30 Kuwait**, in the stage-2 style with the REAL liquid-glass effect (refracts what is behind it, never frosted). Old-style carousels are not used; the 19 Dec «60 · 30 · 10» draft was rejected.
-- **No repeated ideas:** the scorer compares every idea (its points, not its title) with content-log.md before scoring. A repeat goes back to the researcher with no score.
-- **The dashboard schedules and auto-replies, replacing ManyChat and Metricool (Metricool was dropped completely on 14 Dec: nobody uses it, for scheduling or for numbers).** Finished posts go to the dashboard as drafts (seed.json patches: media, caption, publish_at, status "review") and wait for NORI's approval. Never "schedule": true without his word. Numbers come from the dashboard («مين جاب شنو»), which agents read from `numbers.json` on the `numbers` branch of nori-dash (see its TEAM.md).
+- **No repeated ideas:** every idea is compared (its points, not its title) with content-log.md before it is scored. A repeat is rewritten as a new idea and gets no score.
+- **The dashboard schedules and auto-replies, replacing ManyChat and Metricool (Metricool was dropped completely on 14 Dec: nobody uses it, for scheduling or for numbers).** Finished posts go to the dashboard as drafts (seed.json patches: media, caption, publish_at, status "review") and wait for NORI's approval. Never "schedule": true without his word. Numbers come from the dashboard («مين جاب شنو»), which Claude reads from `numbers.json` on the `numbers` branch of nori-dash (see its README.md).
 - Rhythm stays: 1 reel a day (3 full production + 4 lighter), no Claude → Figma reels, no two slots a day. Dashboard slot ids: `<day>_a` = the reel, `tue_b` / `thu_b` / `sat_b` = carousels.
-- Scheduled tasks were re-timed so the weekly usage lasts with a 10% reserve (table in the meeting file): daily analyst cancelled, emergency 3×/night, notes 3×/day, growth watch + reporter Sun & Wed, weekly report Sun 21:43 (after the reset).
+- Scheduled tasks were re-timed so the weekly usage lasts with a 10% reserve (table in the meeting file): (superseded on 19 Dec 2026: only the scheduled tasks listed in the decision above remain).
 
 ## NORI's rule (30 Nov 2026): seamless carousels with NORI Carousel — the designer prepares, NORI finishes
 
@@ -61,7 +64,7 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 
 ## NORI's rule (15 Dec 2026): «الزبدة والملف» — mandatory for every reel script, overrides everything below
 
-NORI has repeated this several times and it kept being missed. A script that breaks it goes back to the writer before NORI sees it.
+NORI has repeated this several times and it kept being missed. A script that breaks it is rewritten before NORI sees it.
 
 - **The gist only:** one complete, useful idea per reel. Never walk through all «3 خطوات». Steps, details and prompts live in the guide file.
 - **Every reel ends with «علّق «كلمة» ويوصلك [the exact file] بالخاص».** One easy word, and say what is in the file. Never end on a question («آي ولا لا», «اكتب الرقم») instead.
@@ -97,8 +100,8 @@ NORI has repeated this several times and it kept being missed. A script that bre
 A. **Educational shift (Kuwait Decree Law 10/2026 on digital commerce).** Until 31 Jan 2027 the account leans **educational** (about 70% teaching / 30% his work), not the old 70/30 marketing split. From **1 Feb 2027** it is **100% educational** until NORI has an official licence: no selling, no prices, no «أرسل لي … بالدايركت» offers, no service pitches. Showing his concept work as a lesson is fine. NORI still takes client work privately until February (his decision); never advertise it publicly.
 B. **Friday and Saturday carousels are 100% educational**, even before February: the last slide asks to save/follow/comment, never a DM offer.
 C. **Light weekly plan (start 8 Nov 2026):** Sun reel, Mon reel, Tue concept, Wed reel, Thu reel, Fri carousel, Sat carousel (see Schedule). Move to the full plan (Sun 1 reel, Mon 2 reels, Tue concept, Wed 2 reels, Thu 1 reel, Fri + Sat carousels) only after the scorer's reel scores are 70+ two weeks in a row, and only when NORI says go.
-D. **Every reel is scored** with noridsgn/nori-dash scoring/rubric.md before recording (script) and before the dashboard draft (video). Under 70 goes back to the writer/designer.
-E. **Spontaneity is allowed.** At most one reel a week may be a «عفوي» reel: NORI films it on his phone, no edit, no on-screen text. The writer gives him only a hook line and 3 talking points.
+D. **Every reel is scored** with noridsgn/nori-dash scoring/rubric.md before recording (script) and before the dashboard draft (video). Under 70 is rewritten.
+E. **Spontaneity is allowed.** At most one reel a week may be a «عفوي» reel: NORI films it on his phone, no edit, no on-screen text. Claude gives him only a hook line and 3 talking points.
 F. **The Mishref concept post gets its own reel** (NORI agreed after the 6 Nov meeting; his earlier "it's old" was wrong).
 G. **Tuesday concept:** a concept project of NORI's (nori-brand/concepts/ or the site). Never post a concept of a real brand that NORI hasn't approved for public posting; a concept still being pitched privately to that brand stays private. Concept posts carry no DM/price call.
 H. **Week of 8 Nov 2026 (NORI's note, 6 Nov):** Sunday 8 Nov and Monday 9 Nov reels are both about the **Mishref Co-op concept** (concept post 3 Nov, reels/2026-11-03-mishref-coin): two different angles, no repeated points. Tuesday 10 Nov concept post = **Broasted Al Sham** (concepts/2026-11-05-broasted-alsham). The private call/pitch to the restaurant is **cancelled**, so NORI approved this concept for public posting (keep «مفهوم غير رسمي… مو تابع لبروستد الشام», no DM/price call).
@@ -128,7 +131,7 @@ H. **Week of 8 Nov 2026 (NORI's note, 6 Nov):** Sunday 8 Nov and Monday 9 Nov re
 | Monday | Reel 2 |
 | Tuesday | Concept post |
 | Wednesday | Reel 3 |
-| Thursday | Reel 4 · team meeting report at night (dashboard) |
+| Thursday | Reel 4 |
 | Friday | Carousel (100% educational) |
 | Saturday | Carousel (100% educational) |
 
@@ -179,5 +182,5 @@ Nothing publishes without NORI's approval. Carousels go to the dashboard as draf
 - **Daily reel method** (approved 9 Dec, reference reels/2026-12-10-c): script in NORI's words on «reel 8 blocks» (hook for scrollers, clear open loops, no deep details) → NORI records standing, energetic → one Gemini photo per line (copy-ready prompts, shared style suffix) used as the **backdrop**, while the hero is 3D motion that **reacts to each key word** → real refractive glass, glass «ن» in the ending → smooth overlapping transitions (no hard cuts) → white/gold word-timed captions, dark text inside light boxes → code SFX, −14 LUFS. Photos alone = rejected (v3).
 - **Stage-2 cover «العدسة»** (approved 9 Dec): full-bleed reel photo, big liquid-glass lens in the centre, text right on one 96 px margin (brand label, two-tone title, one grey line, nothing else), everything straight, the «ن» complete below with a new pose each time. Rejected: frosted-glass panels, tilted cards, info chips, the static dot background. When NORI says «كفر», the team designs it on these rules without asking step by step.
 - **Stage-2 rhythm (NORI, monthly meeting 11 Dec 2026, meetings/2026-12-11-stage-2-plan.md) — overrides the 4-reels-a-day plan of 7 Dec:** **1 reel every day** (7 a week). **3 a week in full production** (the daily reel method above) **+ 4 lighter reels** (a real design broken down on screen, or a spontaneous phone reel). All 7 go through «reel 8 blocks» and the scorer; a strong reel = a strong hook and idea, not heavier production. Pillars to start with: **real design breakdowns · AI in design · real designer work** (the client-project series is promised in the 10 Dec caption and comes back later, when NORI decides). Daily engagement comes from **one Story a day** (poll, question, behind the scenes), not from extra reels.
-- **Captions: never #الكويت** (rule 10). Slipped through on 30 Nov and 10 Dec: the reviewer checks every caption's hashtags before the dashboard draft.
+- **Captions: never #الكويت** (rule 10). Slipped through on 30 Nov and 10 Dec: every caption's hashtags are checked before the dashboard draft.
 - **Numbers for a boosted reel come from Insights inside the Instagram app**: exports like the dashboard's can count organic only (11 Dec: «المستوى الثاني» showed 338 organic views; the app showed 19,263 views, 81 follows with the ad).
