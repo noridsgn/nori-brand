@@ -18,5 +18,9 @@ Every carousel/reel, archived as soon as it is made: PNGs + the HTML each slide 
 - `2026-12-05/L` – «سلّمت اللوقو… بس شنو سلّمت؟» the logo delivery package: formats, 6 versions, one-page guide (Sat 5 Dec 18:30, educational) · fictional perfume shop «عنبر».
 - `2026-12-12/M` – «مسافاتك عشوائية؟» a spacing scale 8·16·24·32·48·64, same relation = same gap, applied to a post (Sat 12 Dec 18:30, educational) · fictional manakish shop «زعتر».
 - `2026-12-19/N` – «ألوانك وايد؟» the 60 · 30 · 10 colour rule: calm base, support colour, one strong accent for one thing only (Sat 19 Dec 18:30, educational) · fictional juice shop «رمّانة».
+- `2026-12-22/waraq` – «نفس الملف… 3 نتايج» paper changes colour: coated, uncoated, kraft (Tue 22 Dec 18:30, stage-2 3D + liquid glass) · fictional coffee roaster «طين» · keyword «ورق».
+- `2026-12-24/batrn` – «باترن من لوقوك» one piece of the mark, offset rows, two sizes + two colours (Thu 24 Dec 18:30) · fictional sweets shop «قند» · keyword «باترن».
+- `2026-12-26/mulsaq` – «ملصقك ينقرا؟» label on a round can: front third, edges run away, back for info (Sat 26 Dec 18:30) · fictional juice «نبع» · keyword «ملصق».
 - `2026-11-01/rejected-v1` – first attempt, rejected by NORI (black/grey only, 8 slides, Black Friday). Kept as what NOT to do.
 - `_generator/` – Node + Playwright scripts that render the slides (`node a2.js`, `node e-f.js`, `node concept-alf.js`, `node g-h.js`, `node i-j.js`, `node k.js`, `node l.js`, `node m.js`, `node n.js`; needs fonts from `../fonts`).
+- `_generator/stage2-3d-w52/` – Blender + Playwright build of the 22–26 Dec carousels (see its README).
