@@ -1,7 +1,7 @@
 # Reel · 2026-12-20 · أشهر سهم بالعالم  (full production (daily reel method) · تفكيك تصميم حقيقي)
 
 > **Score: 81 / 100** · hook 22/25 · watch time 21/25 · sends 17/20 · saves 12/15 · call to action 9/10 · Hook concrete and surprising; real breakdown people forward to friends; file is clear. Watch-time risk: lines 3–4 must show the arrow on screen at once.
-> nori-dash scoring/rubric.md was not reachable in this run (repo not attached): scored on the earlier rubric categories. Re-check with the real rubric.
+> Re-scored 20 Dec on the built reel with nori-dash scoring/rubric.md: **77/100** (hook 22, watch 19, sends 16, value 11, CTA 9). See BUILD.md.
 > Comment keyword «فراغ» · the dashboard auto-reply rule and the file must exist before publishing.
 
 ## 3 hooks (3 types)
