@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ar"><meta charset="utf-8"><link rel="stylesheet" href="eng.css">
+<style>
+#win{left:120px;top:600px;width:840px;height:900px}
+#pst{position:absolute;left:120px;top:90px;width:600px;height:780px;background:#EFE4CF;border-radius:6px;overflow:hidden;color:#24170c;direction:rtl}
+#blk{position:absolute;left:0;top:0;width:290px;height:780px;background:linear-gradient(170deg,#2f4a2a,#1a2a18)}
+#palm{position:absolute;left:40px;top:250px;width:210px;height:420px}
+#ttl{position:absolute;right:40px;top:70px;font:700 120px Plex}
+#ln{position:absolute;right:40px;top:250px;width:230px;height:6px;background:#24170c;transform:rotate(2.2deg);transform-origin:right}
+#tx{position:absolute;right:70px;top:300px;width:200px;font:400 30px/1.6 Plex}
+#bt{position:absolute;right:40px;bottom:60px;font:700 34px Plex;background:#24170c;color:#EFE4CF;padding:10px 26px;border-radius:30px}
+.rr{position:absolute;border:5px solid var(--bad);border-radius:50%}
+#bal{left:290px;top:1560px;width:500px;height:120px}
+#chip{left:270px;top:1540px}
+#arr{left:560px;top:700px;font:700 90px Plex;color:var(--gold)}
+#mini{left:380px;top:1540px;width:150px;height:195px;background:#EFE4CF;border-radius:6px;overflow:hidden}
+#nx{left:560px;top:1580px;font:700 44px Plex;color:var(--bad);direction:rtl}
+</style>
+<div id="bg"><div id="glow"></div></div><div id="noise"></div>
+<div id="capbg"></div><div id="cap"></div>
+<div id="win" class="a win"><div class="bar"><i></i><i></i><i></i><span style="margin-left:14px">nakhla-poster.psd</span></div>
+ <div id="pst"><div id="blk"><svg id="palm" viewBox="0 0 210 420"><path d="M100 420 L112 160" stroke="#c9a45c" stroke-width="16" stroke-linecap="round"/><g fill="#7fa36a"><path d="M110 160 C60 120 20 140 0 180 C40 150 80 150 110 165z"/><path d="M110 160 C160 120 200 140 210 185 C175 150 140 150 110 165z"/><path d="M110 158 C90 90 50 70 20 80 C60 95 90 120 110 165z"/><path d="M110 158 C130 90 170 70 200 82 C160 95 130 120 110 165z"/><path d="M112 160 C112 90 100 40 85 20 C120 50 125 110 115 165z"/></g><g fill="#8a4a1c"><circle cx="100" cy="182" r="11"/><circle cx="120" cy="186" r="11"/><circle cx="110" cy="200" r="11"/></g></svg></div>
+  <div id="ttl">نخلة</div><div id="ln"></div><div id="tx">تمر خلاص من مزارعنا، كل يوم طازج.</div><div id="bt">اطلب الحين</div>
+  <div class="rr a" id="e1" style="right:20px;top:205px;width:270px;height:100px"></div><div class="rr a" id="e2" style="right:255px;top:290px;width:90px;height:200px"></div>
+ </div></div>
+<div id="chip" class="a chip">Flip Canvas Horizontal</div>
+<svg id="bal" class="a" viewBox="0 0 500 120"><path d="M250 110 L230 60 L270 60z" fill="#8d8d93"/><g id="beam"><rect x="40" y="50" width="420" height="10" rx="5" fill="#E6B84C"/><circle cx="60" cy="40" r="22" fill="#2f4a2a"/><circle cx="440" cy="40" r="14" fill="#EFE4CF"/></g></svg>
+<div id="arr" class="a">←</div>
+<div id="mini" class="a"></div><div id="nx" class="a">لا تسلّمه مقلوب ✕</div>
+<div id="end"></div>
+<script src="w26.js"></script><script src="eng.js"></script>
+<script>
+const T=i=>TW[i];
+function init(){const c=$('pst').cloneNode(true);c.style.cssText='left:150px;top:0;transform:scale(-.25,.25);transform-origin:0 0';$('mini').appendChild(c);}
+function scene(t){const e=END.t;
+ const wi=P(t,-.6,.5),wo=P(t,e-.3,.6);
+ // flips: teaser on «يقلبون», real on «اقلب», back on «القلبة»
+ const f1=Math.sin(Math.PI*P(t,T(6),1.2));const f2=eio(P(t,T(28),.7))*(1-eio(P(t,T(58)+.2,.7)));const fl=Math.max(f1,f2);
+ S('win',{o:cl(wi*2)*(1-wo),y:lerp(80,0,back(wi))-120*eo(wo),s:lerp(.94,1,eo(wi))*lerp(1,.9,eo(wo)),blur:wo*14});
+ $('pst').style.transform=`scaleX(${(1-2*fl).toFixed(3)})`;
+ S('chip',io(t,T(28),T(38),{dy:30}));
+ // errors: tilt + uneven gap, seen on the mirrored poster
+ const er=Math.max(P(t,T(12),.3)*(1-P(t,T(17),.3)),P(t,T(32)+.4,.3)*(1-P(t,T(38),.3)));S('e1',{o:er,s:lerp(1.3,1,eo(er))});S('e2',{o:er,s:lerp(1.3,1,eo(er))});
+ // weight: balance tips to the heavy side (the dark block is on the right while flipped)
+ const b=P(t,T(42),.4);S('bal',io(t,T(42)-.1,T(52),{dy:40}));document.getElementById('beam').setAttribute('transform',`rotate(${(9*eo(P(t,T(43),.8))).toFixed(2)} 250 55) scale(-1 1) translate(-500 0)`);
+ $('pst').style.boxShadow=t>T(55)&&t<T(58)?'0 0 0 8px #FF5A5288':'none';
+ S('arr',{o:P(t,T(67),.3)*(1-P(t,T(73),.3)),x:-120*eo(P(t,T(70),.8))});
+ S('mini',io(t,T(73),e-.2,{dy:40,s0:.8}));S('nx',io(t,T(74),e-.2,{dy:30}));
+}
+boot('/home/claude/nori-brand/characters/nun/nun-glass-still.png');
+</script></html>

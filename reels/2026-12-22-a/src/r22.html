@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ar"><meta charset="utf-8"><link rel="stylesheet" href="eng.css">
+<style>
+#board{left:120px;top:640px;width:840px;height:840px;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{border-radius:18px;position:relative;overflow:hidden}
+#pr{left:120px;top:560px;width:840px;height:64px;border-radius:32px;background:#202026;border:1px solid #3a3a42;display:flex;align-items:center;gap:14px;padding:0 26px;font:600 34px Plex;color:#cfcac0;direction:rtl;white-space:nowrap}
+#st{left:640px;top:1380px;font:700 46px Plex;color:var(--ok);border:5px solid var(--ok);border-radius:20px;padding:6px 26px;direction:rtl;background:#0c1f15cc}
+.sw{width:120px;height:120px;border-radius:50%;border:4px solid #F4F1EA}
+#sws{left:150px;top:1520px;display:flex;gap:26px;align-items:center}
+#fnt{left:620px;top:1530px;width:320px;height:100px;border-radius:24px;background:#F4F1EA;color:#0C0C0E;display:flex;align-items:center;justify-content:center;font:700 44px Plex;direction:rtl}
+#ring{left:130px;top:1500px;width:820px;height:160px;border:4px solid var(--gold);border-radius:30px}
+.rc{background:#3a1715;color:#FF8A84;border-radius:16px;padding:10px 24px;font:700 38px Plex;direction:rtl;white-space:nowrap}
+#arw{left:300px;top:1040px;width:480px;height:300px}
+#drop{width:70px;height:70px}
+</style>
+<div id="bg"><div id="glow"></div></div><div id="noise"></div>
+<div id="capbg"></div><div id="cap"></div>
+<div id="pr" class="a">✦ <span>جو هادي، شاي، خشب، ضو دافي، بدون كلام</span></div>
+<div id="board" class="a win"></div>
+<div id="b0" class="a bub" style="left:0;right:0;margin:auto;width:max-content;top:820px">«أبيه فخم… بس مو وايد»</div>
+<div id="c1" class="a rc" style="left:150px;top:1520px">تعديل 1</div><div id="c2" class="a rc" style="left:420px;top:1520px">تعديل 2</div><div id="c3" class="a rc" style="left:690px;top:1520px">تعديل 3</div>
+<div id="st" class="a">موافق ✓</div>
+<div id="sws" class="a"><div class="sw" id="s1" style="background:#2E3B2A"></div><div class="sw" id="s2" style="background:#B07A3A"></div><div class="sw" id="s3" style="background:#E9DCC4"></div></div>
+<div id="fnt" class="a">خط واحد</div><div id="ring" class="a"></div>
+<div id="b1" class="a bub" style="left:0;right:0;margin:auto;width:max-content;top:1680px;background:#FFE3E0">«نبي ألوان نيون؟»</div>
+<svg id="drop" class="a" viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-2 2-1-1-8 8H6v-3.5l8-8-1-1z" fill="#F4F1EA" stroke="#000" stroke-width="1"/></svg>
+<div id="end"></div>
+<script src="w22.js"></script><script src="eng.js"></script>
+<script>
+const TL=[
+'radial-gradient(60% 50% at 40% 35%,#d39a52,#3a2414 70%,#140d08)',
+'linear-gradient(160deg,#20301d,#0d140c),radial-gradient(30% 20% at 50% 60%,#e7c98d44,transparent)',
+'repeating-linear-gradient(90deg,#4a2f1a 0 14px,#5b3a20 14px 30px,#3e2716 30px 40px)',
+'radial-gradient(35% 35% at 50% 55%,#efe6d4,#c9b796 60%,#2b2016 62%,#120c07)',
+'linear-gradient(200deg,#e6c27a33,transparent 40%),linear-gradient(#1a1410,#2b1f15)',
+'radial-gradient(70% 60% at 30% 70%,#4b6b3e,#1c2a17 60%,#0b1109)',
+'linear-gradient(135deg,#efe6d4,#cdbb9a)',
+'radial-gradient(40% 30% at 60% 40%,#f3d391,#8a5a24 50%,#1c120a)',
+'repeating-radial-gradient(circle at 50% 120%,#2e3b2a 0 18px,#34452f 18px 34px)'];
+function init(){$('board').innerHTML=TL.map((g,i)=>`<div class="tile a" id="t${i}" style="background:${g}"></div>`).join('');
+ // a cup on two tiles, steam on one: tiny drawn objects
+ $('t0').innerHTML='<div style="position:absolute;left:30%;top:46%;width:40%;height:26%;background:#efe6d4;border-radius:0 0 40px 40px"></div>';
+ $('t4').innerHTML='<div style="position:absolute;left:44%;top:18%;width:10px;height:60%;border-radius:8px;background:linear-gradient(#ffffff00,#ffffff55,#ffffff00);filter:blur(4px)"></div>';}
+const T=i=>TW[i];
+function K(t,KK){if(t<=KK[0][0])return KK[0].slice(1);for(let i=1;i<KK.length;i++)if(t<=KK[i][0]){const a=KK[i-1],b=KK[i],x=eio(P(t,a[0],b[0]-a[0]));return a.slice(1).map((v,j)=>lerp(v,b[j+1],x))}return KK[KK.length-1].slice(1)}
+function scene(t){const e=END.t;
+ S('b0',io(t,-.6,T(6),{dy:40}));
+ const bo=P(t,T(6)-.2,.6),bout=P(t,e-.3,.6);S('board',{o:cl(bo*2)*(1-bout),y:lerp(90,0,back(bo))-120*eo(bout),s:lerp(.9,1,eo(bo))*lerp(1,.9,eo(bout)),blur:bout*14});
+ // tiles: quick preview on «ورّه», dim on «تعديلات», fill one by one on «تسع صور»
+ for(let i=0;i<9;i++){const pv=P(t,T(6)+i*.05,.3)*(1-P(t,T(8),.5));const f=P(t,T(23)+i*.17,.4);const v=Math.max(pv,f);S('t'+i,{o:.15+.85*v,s:lerp(.8,1,back(v))});}
+ [1,2,3].forEach((k,j)=>S('c'+k,io(t,T(9)+j*.25,T(18),{dy:40})));
+ S('pr',io(t,T(18),e-.4,{dy:30}));
+ const st=P(t,T(27),.4);S('st',{o:st*(1-P(t,e-.4,.4)),s:lerp(2,1,eo(st))*(1+.08*Math.sin(Math.PI*P(t,T(59)+.3,.6))),r:-8});
+ // eyedropper picks 3 colours + one font
+ const dp=K(t,[[T(38)-.2,820,1300],[T(39),560,780],[T(40),300,1060],[T(41),860,1180],[T(42),560,1400]]);S('drop',{o:P(t,T(38)-.2,.3)*(1-P(t,T(43),.3)),x:dp[0],y:dp[1]});
+ S('s1',{o:P(t,T(39),.3),s:lerp(.3,1,back(P(t,T(39),.4)))});S('s2',{o:P(t,T(40),.3),s:lerp(.3,1,back(P(t,T(40),.4)))});S('s3',{o:P(t,T(41),.3),s:lerp(.3,1,back(P(t,T(41),.4)))});
+ S('sws',{o:1-P(t,e-.4,.4)});S('fnt',io(t,T(42),e-.4,{dy:40}));S('ring',io(t,T(46),T(49),{dy:0,s0:.95}));
+ // a note far from the board → back to what was approved
+ const nb=io(t,T(53),e-.4,{dy:40});S('b1',nb);$('b1').style.textDecoration=t>T(59)+.2?'line-through':'none';$('b1').style.opacity=nb.o*(t>T(59)+.2?.55:1);
+}
+boot('/home/claude/nori-brand/characters/nun/nun-glass-still.png');
+</script></html>
