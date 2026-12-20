@@ -220,3 +220,5 @@
 | 2026-12-20 | Reel (full production) | «أشهر سهم بالعالم» built (41.4 s, score 77): https://noridsgn.com/content/2026-12-20/reel-sahm.mp4 · cover https://noridsgn.com/content/2026-12-20/reel-sahm-cover.jpg | reels/2026-12-20-a · draft in the dashboard (sun_a), waiting for NORI · keyword «فراغ» file + rule still to make |
 | 2026-12-20 | site | «الملفات» section is live on noridsgn.com home page (branch files-section merged, NORI said publish) | 11 files from the dashboard feed |
 | 2026-12-20 | Post (announcement, 1 image) | «كل الملفات صارت بالموقع»: the files section on noridsgn.com; fan of our real guide covers (Blender) + liquid-glass address bar · https://noridsgn.com/content/2026-12-20/files-site-1.jpg | posts/2026-12-20/files-site · NORI said «انشره الحين»: scheduled in the dashboard for 19:36 (slot sun_m) |
+| 2026-12-20 | Reel (published) | «أشهر سهم بالعالم» v2 out 19:00: https://www.instagram.com/reel/DhLQpIVhKMZ/ · keyword «فراغ» file on Drive + rule on (≈19:50, 50 min late) | reels/2026-12-20-a |
+| 2026-12-20 | Post (published) | «كل الملفات صارت بالموقع» out 19:36: https://www.instagram.com/p/DhLVV5VDZSL/ | posts/2026-12-20/files-site |
