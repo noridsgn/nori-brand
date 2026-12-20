@@ -128,7 +128,7 @@ H. **Week of 8 Nov 2026 (NORI's note, 6 Nov):** Sunday 8 Nov and Monday 9 Nov re
 11. **Stay on our dark theme and keep improving it.** A light «UI-demo» style (Pause 1.0 Flash test, reels/2026-11-02/rejected-experiment-ui-style) was rejected: "مو جونا". Don't switch styles; evolve the dark cinematic one.
 10. **No location.** NORI works with clients everywhere, not only Kuwait: never write «بالكويت»/Kuwait in bios, captions, CTAs or as a hashtag (#الكويت). Kuwaiti dialect stays; the market is open.
 8. **Archive everything in GitHub as you go:** nori-brand/posts/<date>/ (PNGs + HTML), reels in nori-brand/reels/<date>/.
-5. **The site is for concept projects only.** Weekly post media may sit on noridsgn.com/content/<date>/ only as a temporary, unlinked host for publishing (NORI OK'd this until a better host is found). Never link it from any page.
+5. **The site is for concept projects only.** Weekly post media may sit on noridsgn.com/content/<date>/ only as a temporary, unlinked host for publishing (NORI OK'd this until a better host is found). Never link it from any page. **Exception (NORI, 20 Dec 2026):** the home page also carries the «الملفات» section: every comment-keyword file, in sections NORI defines, each tied to the video it came from (its cover and link), shown as soon as that video is out. Managed from the dashboard (dash → «الموقع»); see meetings/2026-12-20-files-library.md.
 
 
 ## Schedule (Asia/Kuwait) — light plan from 8 Nov 2026
