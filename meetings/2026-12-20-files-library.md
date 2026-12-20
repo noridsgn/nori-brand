@@ -11,7 +11,7 @@ Followers kept asking where to find the old files (the ones sent by comment keyw
 
 ## What was built
 - nori-dash: view «الموقع» (globe button): sections, files, add/edit/hide/pin, link each file to its video, upload a PDF/ZIP. Files come in by themselves from the auto-reply rules. Public feed: dash.noridsgn.com/pub/files.json. Details: nori-dash README «أدمن الموقع».
-- nori-site: home page section «الملفات» (`#files`) reading that feed, on branch `files-section` until NORI says to put it live.
+- nori-site: home page section «الملفات» (`#files`) reading that feed, built on branch `files-section`; **live on main since 20 Dec 18:55** (NORI said «انشره الحين»; checked on the live page: 11 files, covers load).
 
 ## Rules that follow
 - Every comment-keyword file prepared with a rule also gets its section and one-line note (nori-dash seed `patches.files`).

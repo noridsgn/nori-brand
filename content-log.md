@@ -218,3 +218,4 @@
 | 2026-12-20 | carousels | «ورق» Sun 20, «باترن» Tue 22, «ملصق» v2 Thu 24, 18:30 — scheduled in nori-dash (NORI said «جدول»); keyword files on Drive (NORI · ملفات كلمات التعليق), rules switched on by Claude |
 | 2026-12-20 | reels (lighter) | «لير» Mon 21, «لوحة» Tue 22, «علامات» Thu 24, «مراية» Sat 26 — drafts in nori-dash (review), awaiting NORI |
 | 2026-12-20 | Reel (full production) | «أشهر سهم بالعالم» built (41.4 s, score 77): https://noridsgn.com/content/2026-12-20/reel-sahm.mp4 · cover https://noridsgn.com/content/2026-12-20/reel-sahm-cover.jpg | reels/2026-12-20-a · draft in the dashboard (sun_a), waiting for NORI · keyword «فراغ» file + rule still to make |
+| 2026-12-20 | site | «الملفات» section is live on noridsgn.com home page (branch files-section merged, NORI said publish) | 11 files from the dashboard feed |
