@@ -2,7 +2,7 @@
 # «لا لا، مو هذا… هذا هذا» is his own idea (20 Dec): «سهم» first reads as a stock, then the real arrow shows. «انت بس» at the end is cut (he agreed).
 import json,numpy as np
 from scipy.io import wavfile
-sr,x=wavfile.read('voice.wav');x=x.astype(np.float32)/32768
+sr,x=wavfile.read('voice-108.wav');x=x.astype(np.float32)/32768
 h=480;n=len(x)//h;e=20*np.log10(np.sqrt((x[:n*h].reshape(n,h)**2).mean(1))+1e-9);on=e>-42;S=[];i=0
 while i<n:
     if on[i]:
@@ -18,5 +18,5 @@ W=[];last=0
 for (s,e_),t in zip(A,TXT):
     m=(s+e_)/2;k=max(S,key=lambda g:min(e_,g[1])-max(s,g[0]));v=max(s,k[0]) if min(e_,k[1])-max(s,k[0])>0 else s
     v=max(v,last+.08);last=v;W.append((round(v,2),t))
-json.dump(W,open('words.json','w'),ensure_ascii=False);open('wt.js','w').write('window.WT='+json.dumps(W,ensure_ascii=False)+';')
+json.dump(W,open('words-108.json','w'),ensure_ascii=False)
 print(' '.join(f'{i}:{t}' for i,(t,_) in enumerate(W)))

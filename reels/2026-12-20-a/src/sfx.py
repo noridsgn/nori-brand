@@ -2,7 +2,7 @@
 import sys,json,glob,os,numpy as np
 from scipy.io import wavfile
 from scipy.signal import resample_poly
-SR=48000;END=41.4;SFX=os.environ.get('SFX','/home/claude/nori-brand/sfx')
+SR=48000;END=34.0;SFX=os.environ.get('SFX','/home/claude/nori-brand/sfx')
 W=json.load(open('words.json'));T=lambda i:W[i][0];out=np.zeros((int(SR*END)+SR*3,2))
 def load(p):
     sr,x=wavfile.read(sorted(glob.glob(os.path.join(SFX,'*',p)))[0]);x=x.astype(float)
@@ -24,7 +24,7 @@ put(wh,T(27)-.2,.22);put(pop,T(29)-.05,.26)
 put(wh,T(31)-.05,.2);put(wh,T(34)-.12,.24);put(hit,T(34)+.13,.46,1.0);put(tick,T(34)+.13,.3,.3);put(ding,T(35),.24)
 put(wh,T(38)-.3,.2);put(pop,T(42)-.08,.3)
 put(wh,T(45)-.1,.26);put(hit,T(48)-.05,.24,.7);put(pop,T(50)-.1,.32)
-put(wh,T(53)-.06,.44);put(wh,T(54)+.05,.3);put(hit,T(54)+.5,.3,.8)
+put(wh,T(53)-.06,.44)
 put(wh,T(55)-.3,.3);put(pop,T(59)-.08,.28);put(tick,T(61),.34,.3);put(hit,T(61),.26,.7)
 put(wh,T(64)-.15,.22);put(wh,T(66)+.05,.24);put(ding,T(67),.28);put(pop,T(67)-.02,.24)
 put(wh,T(68)-.3,.26)

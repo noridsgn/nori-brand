@@ -106,7 +106,7 @@ function line(ws,cy,t,size,outT,weight=700){
   const total=wd.reduce((a,b)=>a+b,0)+gap*(ws.length-1);let x=W/2+total/2;
   ws.forEach((w,i)=>{word(w[0],x-wd[i]/2,cy,w[1],t,{size,color:w[2]||'#fff',outT,weight});x-=wd[i]+gap;});}
 // «أشهر سهم بالعالم» (Sun 20 Dec 2026). «سهم» first reads as a stock (NORI's idea), then the real arrow: the gap between two letters.
-const END=41.4,T=i=>WT[i][0];
+const END=34.0,T=i=>WT[i][0];
 const CT=T(68)-.12;
 const SC={trade:[0,T(7)-.12],logo:[T(7)-.12,T(55)-.1],cmp:[T(55)-.1,CT],cta:[CT,END]};
 const HITS=[T(5)+.1,T(8),T(21),T(34)+.14,T(48),T(53)+.05,T(61),T(67),T(69)];
@@ -226,7 +226,7 @@ function setScene(t){
  bgPlane.position.set(cam.position.x,cam.position.y*.92,-6);
  // ===== 1 stock card
  if(t<SC.trade[1]+.3){drawTrade(t);
-  const inn=eOut(seg(t,-.35,.35)),no=t>T(3)?Math.sin((t-T(3))*42)*Math.exp(-(t-T(3))*6)*.09:0,fall=eIn(seg(t,T(6)+.12,T(6)+.85));
+  const inn=eOut(seg(t,-.35,.35)),no=t>T(3)?Math.sin((t-T(3))*42)*Math.exp(-(t-T(3))*6)*.09:0,fall=eIn(seg(t,T(6)+.05,T(6)+.62));
   TR.position.set(0,-.7,0);trCard.position.set(no*1.2,-fall*7.5,fall*1.5);trCard.rotation.set(-.05+fall*.9,lerp(.55,0,inn)+.1*Math.sin(t*1.1),no*.5-fall*.7);trCard.scale.setScalar(lerp(.86,1,inn));
   const u=sp(t,T(1)-.12,.55)*(1-seg(t,T(3)-.05,T(3)+.18));pop(upC,u);upC.position.set(1.55,1.55+.06*Math.sin(t*4),.5);upC.rotation.y=(1-Math.min(1,u))*3+.2*Math.sin(t*2.4);
   const x=sp(t,T(5)-.04,.5)*(1-seg(t,T(6)+.3,T(6)+.6));pop(xC,x);xC.position.set(0,-.1,.9);xC.rotation.y=(1-Math.min(1,x))*-3;}
@@ -255,7 +255,7 @@ function setScene(t){
   const on=Math.max(a1,a2,a3,Math.min(1,a4));const white=a2>.01&&a2>=a1&&a3<.01&&a4<=0;
   arrM.color.set(white?'#ffffff':'#B07A14');arrM.emissive.set(white?'#ffffff':'#3A2A08');arrM.emissiveIntensity=white?1:1+1.2*pulse(t,T(8),.5)+1.2*pulse(t,T(35),.5);
   const lift=a2*.9+pulse(t,T(35)-.05,.5)*.35;
-  const fx=(()=>{const z=seg(t,T(53)-.02,T(53)+.42),back=seg(t,T(54)+.05,T(54)+.6);if(z<=0)return 0;if(z<1)return eIn(z)*9;if(back<=0)return 9;return -9*(1-eOut6(back))+Math.sin(back*Math.PI)*.25;})();
+  const fx=(()=>{const z=seg(t,T(53)-.02,T(53)+.4);return eIn(z)*9;})();
   const bob=mean*.05*Math.sin(t*3);
   arr.visible=on>.01||a4>.01;arr.scale.setScalar(LS*lerp(1,1.5,mean)*(a4>0?Math.max(.6,Math.min(1.15,a4)):lerp(.92,1,on)));
   arr.position.set(lerp(AH[0],.1,mean)+fx,lerp(AH[1],-.15,mean)+bob,.1+lift+mean*1.55);arr.rotation.set(0,mean?.12*Math.sin(t*1.6):a2*.25*Math.sin(t*3),0);
@@ -270,7 +270,7 @@ function setScene(t){
   // «سهم لشركة توصيل»: a parcel under the arrow. «حركة سريعة»: both shoot off and come back
   const bx=sp(t,T(50)-.1,.6,6,9);pop(box,bx);box.position.set(.1+fx,-.35+bob,.35);box.rotation.set(.12,-.38+.06*Math.sin(t*1.4),0);
   if(bx>.01){arr.position.set(.1+fx-.04,-.3+bob,1.32);arr.rotation.set(.12*0,-.38+.06*Math.sin(t*1.4),0);arr.position.x+=-.28;arr.position.z=.35+.78;arr.scale.setScalar(LS*lerp(1.5,1.12,Math.min(1,bx)));}
-  const zz=seg(t,T(53)-.05,T(54)+.5);streaks.forEach((s,i)=>{s.visible=zz>0&&zz<1;const p=(zz*2.2+i*.37)%1;s.position.set(3.4-p*7,-1.5+i*.44,.2+i*.1);s.scale.set(1.6+1.4*((i*7)%3),1,1);s.material.opacity=Math.sin(p*Math.PI)*.8*Math.sin(zz*Math.PI);});}
+  const zz=seg(t,T(53)-.05,T(53)+.7);streaks.forEach((s,i)=>{s.visible=zz>0&&zz<1;const p=(zz*2.2+i*.37)%1;s.position.set(3.4-p*7,-1.5+i*.44,.2+i*.1);s.scale.set(1.6+1.4*((i*7)%3),1,1);s.material.opacity=Math.sin(p*Math.PI)*.8*Math.sin(zz*Math.PI);});}
  {const p=seg(t,T(38)-.35,T(45)+.1);lensA.visible=p>0&&p<1;const q=path(t,[[T(38)-.35,4.4,.3],[T(39),AH[0]+.15,AH[1]-.62],[T(44)+.2,AH[0]+.1,AH[1]-.62],[T(45)+.1,-4.6,0]]);lensA.position.set(q[0],q[1]+.04*Math.sin(t*2),2.3);lensA.scale.setScalar(.95);}
  // ===== 3 clever vs tired
  if(t>SC.cmp[0]-.3&&t<SC.cmp[1]+.3){
