@@ -101,3 +101,47 @@ nori-dash was not attached to the 19 Dec weekly run, so the week plan and the 3 
  }
 }
 ```
+
+## Reel drafts (20 Dec, built from NORI's voices)
+publish_at is a placeholder (18:00 Kuwait): NORI picks the time. Merge into the same slots, status "review", no "schedule".
+
+```json
+{
+ "mon_a": {
+  "status": "review",
+  "media": [
+   "https://noridsgn.com/content/2026-12-21/reel-lir.mp4"
+  ],
+  "cover_url": "https://noridsgn.com/content/2026-12-21/reel-lir-cover.jpg",
+  "caption": "علّق «لير» ويوصلك بالخاص ملف فيه أهم 6 لير تعديل بالفوتوشوب، وشنو يسوي كل واحد 📩\n\n«رجّعها مثل أول»… وانت مسوي حفظ فوقها؟\nلا تعدّل على الصورة نفسها. كل تعديل يكون لير فوقها، والماسك بدال الممحاة.\nوإذا رجع العميل: تطفي العين، والأصل سليم.\n\nاحفظه لأول عميل يغيّر رايه.\n\n«صندل» براند وهمي سويته للتوضيح.\n\n#فوتوشوب #تصميم #مصمم_جرافيك #تصميم_جرافيك #photoshoptips",
+  "publish_at": "2026-12-21T15:00:00Z"
+ },
+ "tue_a": {
+  "status": "review",
+  "media": [
+   "https://noridsgn.com/content/2026-12-22/reel-lawha.mp4"
+  ],
+  "cover_url": "https://noridsgn.com/content/2026-12-22/reel-lawha-cover.jpg",
+  "caption": "علّق «لوحة» ويوصلك بالخاص برومبتات لوحة الجو جاهزة، تنسخها وتغيّر اسم البراند بس 📩\n\nبدال ما تشرح للعميل الجو بالكلام… ورّه إياه بالصور.\n9 صور بنفس الإحساس، يوافق عليها قبل لا تبدي، وتطلّع منها 3 ألوان وخط واحد.\n\nتابعنا: كل أسبوع طريقة نستخدم فيها الذكاء الاصطناعي صح بالتصميم.\n\n«ورقة شاي» براند وهمي سويته للتوضيح.\n\n#تصميم #ذكاء_اصطناعي #مصمم_جرافيك #تصميم_جرافيك #moodboard",
+  "publish_at": "2026-12-22T15:00:00Z"
+ },
+ "thu_a": {
+  "status": "review",
+  "media": [
+   "https://noridsgn.com/content/2026-12-24/reel-alamat.mp4"
+  ],
+  "cover_url": "https://noridsgn.com/content/2026-12-24/reel-alamat-cover.jpg",
+  "caption": "علّق «علامات» ويوصلك بالخاص جدول كل علامات الترقيم العربي، وشلون تكتب كل وحدة بالكيبورد 📩\n\nلا تحط فاصلة إنجليزية بجملة عربية.\nالعربي له علاماته: ، ؟ «»\nغيّر الكيبورد للعربي حتى وانت تكتب العلامة، ودوّر عليها قبل لا تسلّم.\n\nاحفظه للمنيو الجاي.\n\n«فنجان» براند وهمي سويته للتوضيح.\n\n#تايبوغرافي #خط_عربي #تصميم #مصمم_جرافيك #arabictypography",
+  "publish_at": "2026-12-24T15:00:00Z"
+ },
+ "sat_a": {
+  "status": "review",
+  "media": [
+   "https://noridsgn.com/content/2026-12-26/reel-mraya.mp4"
+  ],
+  "cover_url": "https://noridsgn.com/content/2026-12-26/reel-mraya-cover.jpg",
+  "caption": "علّق «مراية» ويوصلك بالخاص 5 فحوصات سريعة قبل لا تسلّم أي تصميم، مع الاختصارات 📩\n\nاقلب تصميمك مثل المراية… وتطلع لك أخطاء كانت قدامك طول الوقت.\nأول شي يبين: الثقل. وقبل الحفظ رجّعه، العربي ينقرا من اليمين.\n\nاحفظه وجربه بالتصميم الجاي.\n\n«نخلة» براند وهمي سويته للتوضيح.\n\n#تصميم #فوتوشوب #مصمم_جرافيك #تصميم_جرافيك #designtips",
+  "publish_at": "2026-12-26T15:00:00Z"
+ }
+}
+```
