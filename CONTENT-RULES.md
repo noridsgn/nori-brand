@@ -5,6 +5,12 @@ The «team» idea is cancelled: no agents, employees, roles, office or meetings.
 
 Read this, `README.md` and `BRAND.md` before designing anything.
 
+## NORI's rule (20 Dec 2026): comment-keyword files go to Google Drive automatically — newest
+- Google Drive (nori.dsgn@gmail.com) is connected. For every comment keyword, Claude uploads the file itself: one folder per file inside «NORI · ملفات كلمات التعليق», named `<publish date> · <keyword> · <file name>`, folder shared «anyone with the link» (viewer).
+- Claude puts that folder link in the dashboard auto-reply rule (seed.json patches.dm_rules: `link_url` + `"active": true`) and switches it on. Everything is automatic; NORI no longer adds links or turns rules on (replaces the 14 Dec rule «NORI makes the PDF reply rule himself»).
+- Before switching on: open the folder link signed out and check the file is there.
+- Never delete anything from Drive.
+
 ## NORI's rules (13 Dec 2026, decision note meetings/2026-12-13-schedule-and-usage.md) — newest, override everything below
 - **Concepts come from NORI only.** Claude never proposes a concept post; the Tue concept «طيّة» is dropped.
 - **3 carousels a week: Tue, Thu, Sat at 18:30 Kuwait**, in the stage-2 style with the REAL liquid-glass effect (refracts what is behind it, never frosted). Old-style carousels are not used; the 19 Dec «60 · 30 · 10» draft was rejected.
