@@ -1,0 +1,31 @@
+﻿برومبتات لوحة الجو · @nori.dsgn
+غيّر كل شي بين [ ]
+
+===== 1) اللوحة كاملة =====
+Create one square mood board: a clean 3×3 grid of 9 photos with thin, equal gaps. Brand: [BRAND NAME], [WHAT IT SELLS]. Feeling: [FEELING]. Main colors: [COLOR 1] and [COLOR 2]. All 9 photos share the same light, the same color grading and the same mood, as if shot on one day by one photographer.
+
+Photos: 1) the product alone, 2) close-up of a material or texture, 3) a hand using the product, no face, 4) the place where it is sold, 5) packaging without any writing, 6) a detail of light and shadow, 7) ingredients or raw materials, 8) a wide calm scene, 9) a flat surface in the main color.
+
+Realistic photography. No text, no letters, no logos, no watermarks.
+
+===== 2) 3 ألوان وخط =====
+Look at this mood board. Give me: 1) the 3 main colors as HEX codes, one dark, one light and one accent, and where to use each one, 2) one type style that fits this mood, for Arabic and for English, with 2 free font suggestions, 3) the mood in 3 words.
+
+===== 3) غيّر صورة وحدة =====
+Keep the same grid, light and colors. Replace only photo number [NUMBER] with [NEW IDEA]. Do not change the other 8 photos. No text, no logos.
+
+===== أحاسيس جاهزة =====
+فخم وهادي
+quiet luxury, dark and minimal | deep black + warm gold
+
+طبيعي ودافي
+natural, warm and handmade | sand beige + olive green
+
+شبابي ومليان طاقة
+young, bold and playful | bright orange + electric blue
+
+نظيف وعصري
+clean, modern and airy | soft white + cool grey
+
+تراثي بلمسة يديدة
+heritage with a modern touch | burgundy + cream
