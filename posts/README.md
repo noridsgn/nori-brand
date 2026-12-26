@@ -24,3 +24,7 @@ Every carousel/reel, archived as soon as it is made: PNGs + the HTML each slide 
 - `2026-11-01/rejected-v1` – first attempt, rejected by NORI (black/grey only, 8 slides, Black Friday). Kept as what NOT to do.
 - `_generator/` – Node + Playwright scripts that render the slides (`node a2.js`, `node e-f.js`, `node concept-alf.js`, `node g-h.js`, `node i-j.js`, `node k.js`, `node l.js`, `node m.js`, `node n.js`; needs fonts from `../fonts`).
 - `_generator/stage2-3d-w52/` – Blender + Playwright build of the 22–26 Dec carousels (see its README).
+- `2026-12-29/thahabi` – «الذهبي طلع أصفر؟» gold = 3 tones, a dark surround, a sharp thin highlight (Tue 29 Dec 18:30, stage-2 3D + liquid glass) · fictional jeweller «عقيق» · keyword «لمعة».
+- `2026-12-31/neon` – «لوقوك نيون؟» neon is a line not a fill, wide gaps, a backboard for daylight (Thu 31 Dec 18:30, real glass tubes) · fictional café «سَهَر» · keyword «نيون».
+- `2027-01-02/stiker` – «ستيكرك ينقص غلط؟» one white border joins the pieces, no spikes or notches, cut line on its own layer (Sat 2 Jan 18:30) · fictional coffee cart «مُرّ» · keyword «ستيكر».
+- `_generator/stage2-3d-w53/` – Blender + Playwright build of the 29 Dec – 2 Jan carousels (gold.py, neon.py, sticker.py renders; sl_*.py slides; finish.py archive + site + dashboard handoff).
