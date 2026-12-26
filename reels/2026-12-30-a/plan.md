@@ -87,7 +87,7 @@ a magnifying glass hovering over a printed photo, the lens edge catching gold li
 ```
 **8.**
 ```
-close-up of a printed face area under a loupe, half blurred and half sharp, monochrome, the person not recognisable, cinematic photo, vertical 9:16, dark moody black background, desaturated monochrome with a single warm gold accent light (#E6B84C), high contrast, soft film grain, minimal composition, no text, no letters, no logos, no people
+close-up of large printed shapes under a print loupe, one half blurred and blocky, the other half crisp, gold rim light, cinematic photo, vertical 9:16, dark moody black background, desaturated monochrome with a single warm gold accent light (#E6B84C), high contrast, soft film grain, minimal composition, no text, no letters, no logos, no people
 ```
 **9.**
 ```

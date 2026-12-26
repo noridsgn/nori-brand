@@ -86,7 +86,7 @@ dict(id='wed',date='2026-12-30',day='الأربعاء 30',title='الصورة ص
       'a closed vault door with a small gold keyhole glowing',
       'a small photo print slowly growing inside a dark frame, edges sharp, gold light sweep',
       'a magnifying glass hovering over a printed photo, the lens edge catching gold light',
-      'close-up of a printed face area under a loupe, half blurred and half sharp, monochrome, the person not recognisable',
+      'close-up of large printed shapes under a print loupe, one half blurred and blocky, the other half crisp, gold rim light',
       'a rolled banner tube standing on a dark floor, gold light from the side',
       'an empty comment box made of frosted light, waiting, gold glow behind'],
  motion=[('800 بكسل','مربع صغير بالنص والرقم يعد لين 800'),('مبكسلة','البنر يكبر وتتفكك الصورة لمربعات'),('المقاس الحقيقي','مسطرة ذهبية تنسحب على عرض البنر، والدقة تطلع تحتها'),('داخل الفوتوشوب','الصورة تكبر بنعومة، والمربعات تذوب'),('100%','عدسة زجاج حقيقي تنزل على الوجه وتكسر اللي تحتها'),('بنر','خانة التعليق تنكتب «بنر»، والـ«ن» الزجاجية تحتها')],
