@@ -76,7 +76,8 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;grid-templa
   .up input{position:absolute;opacity:0;width:1px;height:1px}.up label:focus-within{outline:3px solid var(--gold);outline-offset:3px}
   .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;padding:4px;background:var(--panel)}
   .seg button{border:0;background:none;border-radius:10px;line-height:1.3;padding:8px}.seg button[aria-pressed=true]{background:var(--ivory);color:var(--black);font-weight:700}
-  .row{display:grid;grid-template-columns:6.2em minmax(0,1fr);align-items:center;gap:0 12px}
+  .row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.4em;align-items:center;gap:0 12px}.row output{font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+  .big{border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px;background:var(--panel)}.big div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.big output{font-size:28px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.big output small{font-size:16px;color:var(--gold);margin-inline:10px}.big .ends{color:var(--ash);font-size:14px}
   .ctl{display:grid;gap:8px}
   .sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .sw input[type=color]{width:46px;height:46px;border:2px solid var(--line);border-radius:12px;padding:3px;background:none;cursor:pointer}
@@ -87,11 +88,13 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;grid-templa
   <aside>
     <div class="up"><label class="btn gold">ارفع رسمتك<input type="file" id="file" accept="image/*"></label><button type="button" id="cropbtn">قص الورقة</button></div>
     <div class="seg" role="group" aria-label="نوع الصورة"><button type="button" id="mInk" aria-pressed="true">رسمة أو خط</button><button type="button" id="mFlat" aria-pressed="false">أيقونة ملونة</button></div>
+    <div class="big"><div><label for="detail">نقاط الفيكتور</label><output id="oDetail" for="detail">0</output></div>
+      <input type="range" id="detail" min="0" max="100" value="55" aria-describedby="ends"><div class="ends" id="ends"><span id="eMin"></span><span id="eMax"></span></div></div>
     <div class="ctl">
-      <div class="row"><label for="smooth">النعومة</label><input type="range" id="smooth" min="0" max="100" value="35"></div>
-      <div class="row"><label for="weight">سماكة الخط</label><input type="range" id="weight" min="-100" max="100" value="0"></div>
-      <div class="row"><label for="clean">شيل النقط</label><input type="range" id="clean" min="0" max="100" value="25"></div>
-      <div class="row" id="kRow" hidden><label for="colors">عدد الألوان</label><input type="range" id="colors" min="2" max="12" value="5"></div>
+      <div class="row" id="kRow" hidden><label for="colors">عدد الألوان</label><input type="range" id="colors" min="2" max="16" value="5"><output id="oColors" for="colors">5</output></div>
+      <div class="row"><label for="smooth">النعومة</label><input type="range" id="smooth" min="0" max="100" value="35"><output id="oSmooth" for="smooth">35</output></div>
+      <div class="row"><label for="weight">سماكة الخط</label><input type="range" id="weight" min="-100" max="100" value="0"><output id="oWeight" for="weight">0</output></div>
+      <div class="row"><label for="clean">شيل البقع</label><input type="range" id="clean" min="0" max="100" value="45"><output id="oClean" for="clean">45</output></div>
     </div>
     <div class="ctl"><div class="sw"><span id="swl">اللون</span><span id="sws" class="sw"></span></div>
       <label class="chk" id="edgeRow"><input type="checkbox" id="edges" checked>شيل اللي لازق بطرف الصورة</label>
@@ -105,19 +108,24 @@ __ENGINE__
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),world=$('world'),before=$('before'),after=$('after'),split=$('split'),MAX=1500;
-let src=null,orig=null,res=null,mode='ink',inkColor='#111111',flatColors={},cut=.5,view={s:1,x:0,y:0,fit:1},name='nori-vector',sample=true,job=0,showPts=false;
+let src=null,orig=null,res=null,mode='ink',inkColor='#111111',flatColors={},cut=.5,view={s:1,x:0,y:0,fit:1},name='nori-vector',sample=true,showPts=false;
 const say=t=>$('msg').textContent=t,ctx=c=>c.getContext('2d',{willReadFrequently:true}),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const nf=n=>n.toLocaleString('en');
 
 /* التحويل بخيط ثاني عشان الصفحة ما توقف */
-let W=null;try{W=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{img,o,id}=e.data;try{postMessage({id,r:trace(img,o)})}catch(x){postMessage({id,err:String(x)})}}'],{type:'text/javascript'})))}catch{}
-let timer=0;const later=()=>{clearTimeout(timer);timer=setTimeout(run,90)};
-function run(){if(!src)return;const id=++job,v=i=>+$(i).value/100,o={colors:mode==='ink'?1:+$('colors').value,smooth:v('smooth'),weight:v('weight'),clean:v('clean'),edges:$('edges').checked,keepBg:$('keepBg').checked,color:inkColor};
- const im=ctx(src).getImageData(0,0,src.width,src.height),img={data:im.data,width:im.width,height:im.height};$('busy').hidden=false;
- if(W){W.onmessage=e=>{if(e.data.id===job)done(e.data)};W.onerror=()=>{W=null;run()};W.postMessage({img,o,id})}else setTimeout(()=>{try{done({r:trace(img,o)})}catch(x){done({err:x})}},20)}
-function done({r,err}){$('busy').hidden=true;if(err){say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();
- const bad=!r.layers.length;for(const i of['svg','png','copy','play','pts'])$(i).disabled=bad;
- if(bad)say('ما لقيت خطوط. زيد «سماكة الخط»، أو شيل علامة «شيل اللي لازق بطرف الصورة».');else say((sample?'هذي رسمة مثال سويناها احنا، وصارت ':'صارت ')+nf(r.nodes)+' نقطة بس، وتكبر لأي مقاس.')}
+let W=null;try{W=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{img,o}=e.data;try{postMessage({r:trace(img,o)})}catch(x){postMessage({err:String(x)})}}'],{type:'text/javascript'})))}catch{}
+let timer=0,flying=false,want=null;const later=()=>{clearTimeout(timer);timer=setTimeout(run,90)};
+const opts=()=>{const v=i=>+$(i).value/100;return{colors:mode==='ink'?1:+$('colors').value,smooth:v('smooth'),weight:v('weight'),clean:v('clean'),detail:v('detail'),edges:$('edges').checked,keepBg:$('keepBg').checked,color:inkColor}};
+function run(refit){if(!src)return;refit=refit===true&&res&&want!=='full';want=refit?'refit':'full';if(!flying)send()}
+function send(){const kind=want;want=null;flying=true;const o=opts();let img=null;if(kind==='refit')o.refit=true;else{const im=ctx(src).getImageData(0,0,src.width,src.height);img={data:im.data,width:im.width,height:im.height};$('busy').hidden=false}
+ if(W){W.onmessage=e=>done(e.data);W.onerror=()=>{W=null;want='full';send()};W.postMessage({img,o})}else setTimeout(()=>{try{done({r:trace(img,o)})}catch(x){done({err:x})}},10)}
+function done({r,err}){flying=false;if(want){send();if(want==='full')return}else $('busy').hidden=true;if(err){res=null;say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();count();
+ const bad=!r.layers.length;for(const i of['svg','png','copy','play','pts','detail'])$(i).disabled=bad;
+ if(bad)say(mode==='ink'?'ما لقيت رسمة واضحة. قرّب الصورة، أو زيد «سماكة الخط»، أو شيل علامة «شيل اللي لازق بطرف الصورة».':'ما لقيت ألوان غير الخلفية. زيد «عدد الألوان».');
+ else say([sample?'هذي رسمة مثال سويناها احنا.':'جاهزة.',mode==='flat'&&r.found+($('keepBg').checked?0:1)<+$('colors').value?'لقيت بالصورة '+nf(r.found+($('keepBg').checked?0:1))+' ألوان بس، مع الخلفية.':'',r.specks?'شلت '+(r.specks===1?'بقعة وحدة':r.specks===2?'بقعتين':nf(r.specks)+(r.specks<11?' بقع':' بقعة'))+'.':''].filter(Boolean).join(' '))}
+let base=null;function count(){const o=$('oDetail');o.textContent=nf(res.nodes);if(base!==null&&res.nodes!==base){const s=document.createElement('small');s.dir='ltr';s.textContent=(res.nodes>base?'+':'−')+nf(Math.abs(res.nodes-base));o.append(s)}$('eMin').textContent='أقل شي '+nf(res.min);$('eMax').textContent='أدق شي '+nf(res.max)}
+$('detail').addEventListener('pointerdown',()=>{base=res?.nodes??null});$('detail').addEventListener('keydown',()=>{base??=res?.nodes??null});$('detail').oninput=()=>run(true);$('detail').addEventListener('blur',()=>{base=null});
+const nums=()=>{for(const[i,o]of[['colors','oColors'],['smooth','oSmooth'],['weight','oWeight'],['clean','oClean']]){const v=+$(i).value;$(o).textContent=i==='weight'&&v>0?'+'+v:v<0?'−'+-v:v}};
 
 const paths=()=>res.layers.map(l=>`<path fill="${l.color}" fill-rule="evenodd" d="${l.d}"/>`).join('');
 const svgText=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${res.w} ${res.h}" width="${res.w}" height="${res.h}">${paths()}</svg>`;
@@ -149,7 +157,7 @@ $('pts').onclick=()=>{showPts=!showPts;$('pts').setAttribute('aria-pressed',show
 
 /* الصورة */
 async function load(blob,n){try{let im;try{im=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{im=await new Promise((y,x)=>{const i=new Image;i.onload=()=>y(i);i.onerror=x;i.src=URL.createObjectURL(blob)})}
- const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,k=Math.min(1,2600/Math.max(w,h)),c=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));ctx(c).drawImage(im,0,0,c.width,c.height);sample=false;name=(n||'nori-vector').replace(/\.[^.]*$/,'').slice(0,60)||'nori-vector';orig=c;flatColors={};use(c);cut=.5;fit()}catch{say('ما قدرت أفتح هالملف. جرّب صورة JPG أو PNG.')}}
+ const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,k=Math.min(1,2600/Math.max(w,h)),c=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));ctx(c).drawImage(im,0,0,c.width,c.height);sample=false;name=(n||'nori-vector').replace(/\.[^.]*$/,'').slice(0,60)||'nori-vector';orig=c;C=[];base=null;flatColors={};use(c);cut=.5;fit()}catch{say('ما قدرت أفتح هالملف. جرّب صورة JPG أو PNG.')}}
 function use(c){let w=c.width,h=c.height,k=MAX/Math.max(w,h);if(k>1)k=Math.min(k,2.5);src=mk(Math.round(w*k),Math.round(h*k));const x=ctx(src);x.imageSmoothingQuality='high';x.drawImage(c,0,0,src.width,src.height);before.width=src.width;before.height=src.height;ctx(before).fillStyle='#fff';ctx(before).fillRect(0,0,src.width,src.height);ctx(before).drawImage(src,0,0);fit();run()}
 $('file').onchange=e=>{const f=e.target.files[0];if(f)load(f,f.name);e.target.value=''};
 addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(f)load(f)});
@@ -169,7 +177,7 @@ $('cropok').onclick=()=>{const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=Math.m
  ctx(out).putImageData(O,0,0);endCrop();use(out)};
 
 /* الإعدادات */
-for(const i of['smooth','weight','clean','colors'])$(i).oninput=later;for(const i of['edges','keepBg'])$(i).onchange=run;
+for(const i of['smooth','weight','clean','colors'])$(i).oninput=()=>{nums();base=null;later()};for(const i of['edges','keepBg'])$(i).onchange=()=>run();
 function setMode(m){mode=m;$('mInk').setAttribute('aria-pressed',m==='ink');$('mFlat').setAttribute('aria-pressed',m==='flat');$('kRow').hidden=$('bgRow').hidden=m==='ink';$('edgeRow').hidden=m!=='ink';$('swl').textContent=m==='ink'?'اللون':'الألوان';$('sws').textContent='';run()}
 $('mInk').onclick=()=>setMode('ink');$('mFlat').onclick=()=>setMode('flat');
 
@@ -186,8 +194,9 @@ function demo(){const w=1500,h=1120,c=mk(w,h),x=ctx(c);let s=7;const rnd=()=>(s=
  pen([[440,430],[455,600],[500,760],[590,850],[750,872],[905,848],[992,756],[1032,596],[1046,428]],24);pen([[440,430],[560,468],[745,482],[930,466],[1046,428],[925,392],[745,378],[560,392],[440,430]],20);pen([[1036,500],[1130,478],[1204,530],[1190,640],[1100,714],[1000,724]],22);pen([[330,900],[480,952],[750,972],[1020,950],[1170,896]],20);
  pen([[600,320],[560,262],[626,214],[590,150]],17);pen([[748,312],[706,244],[778,196],[738,118]],17);pen([[894,320],[854,262],[920,214],[884,150]],17);
  pen([[610,640],[604,712],[668,762],[748,768],[828,758],[884,708],[876,636]],34);x.save();x.translate(744,618);x.rotate(.78);x.fillRect(-21,-21,42,42);x.restore();
+ for(let i=0;i<34;i++){x.beginPath();x.arc(60+rnd()*1380,60+rnd()*1000,1.5+rnd()*rnd()*6,0,7);x.fill()}
  const im=x.getImageData(0,0,w,h),d=im.data;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,L=(.97-.34*(i/w)*(.4+.6*j/h)-.16*Math.max(0,1-Math.hypot(i-1340,j-980)/620))*(1+(rnd()-.5)*.055);for(let q=0;q<3;q++)d[k+q]=Math.min(255,(d[k+q]*.93+8)*L*[1,.965,.885][q])}x.putImageData(im,0,0);return c}
-orig=demo();use(orig);
+nums();orig=demo();use(orig);
 window.__v={load,get res(){return res},svgText,setMode};
 }
 </script>

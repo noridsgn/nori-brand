@@ -1,7 +1,9 @@
 // محرك «رسمتك فيكتور» — كل الشغل بجهاز المستخدم، بدون أي مكتبة.
 // trace({data,width,height}, opts) → {w,h,layers:[{color,d,nodes}],nodes}
+let KEEP = null; // آخر أشكال طلعناها: تغيير عدد النقاط يعيد الرسم منها بدون ما يعيد كل الشغل
 function trace(img, o) {
-  const W = img.width, H = img.height, N = W * H, px = img.data;
+  if (!img) img = KEEP.img;
+  const W = img.width, H = img.height, N = W * H; let px = img.data;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
   // ---------- أدوات الصورة ----------
@@ -109,10 +111,10 @@ function trace(img, o) {
     fit(p.slice(0, at + 1), t1, c, tol, out, depth + 1); fit(p.slice(at), [-c[0], -c[1]], t2, tol, out, depth + 1);
   }
   const f1 = v => { const s = v.toFixed(1); return s.endsWith('.0') ? s.slice(0, -2) : s; };
-  function toPath(P, smooth) {
+  function toPath(P, smooth, tol) {
     let Q = resample(P, 1.5); const per = Q.length * 1.5;
     const reach = clamp(Math.round(per / 90), 3, 6), C = corners(Q, reach, 46 + smooth * 16); Q = soften(Q, C, 0.8 + smooth * 3.2);
-    const n = Q.length, cuts = C.length ? C : [0], tol = 0.45 + smooth * 0.9; let d = '', nodes = 0;
+    const n = Q.length, cuts = C.length ? C : [0]; let d = '', nodes = 0;
     for (let i = 0; i < cuts.length; i++) {
       const a = cuts[i], z = i + 1 < cuts.length ? cuts[i + 1] : cuts[0] + n, seg = []; for (let k = a; k <= z; k++) seg.push(Q[k % n]);
       let t1, t2; const m = Math.min(3, seg.length - 1);
@@ -127,24 +129,62 @@ function trace(img, o) {
     }
     return { d: d + 'Z', nodes };
   }
-  const minArea = Math.max(6, (o.clean * o.clean) * 0.0022 * N * 0.12 + 5);
-  function shape(f, color, dropEdge) {
-    let d = '', nodes = 0, count = 0; const E = 1.6;
-    for (const P of contours(f)) {
-      const A = Math.abs(area(P)); if (A < minArea) continue;
-      if (dropEdge) { let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let i = 0; i < P.length; i += 2) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); y0 = Math.min(y0, P[i + 1]); y1 = Math.max(y1, P[i + 1]); } if (x0 < E || y0 < E || x1 > W - E || y1 > H - E) continue; }
-      const r = toPath(P, o.smooth); d += r.d; nodes += r.nodes; count++;
-    }
-    return d ? { color, d, nodes, count } : null;
+  const minArea = 6 + o.clean * o.clean * N * 0.0002; let specks = 0;
+  function shape(f, color) {
+    let L = []; for (const P of contours(f)) { const A = Math.abs(area(P)); if (A < minArea) { if (A > 1.5) specks++; continue; } L.push([A, P]); }
+    if (L.length > 3000) { L.sort((a, b) => b[0] - a[0]); specks += L.length - 3000; L = L.slice(0, 3000); } // صورة مو رسمة: ما نخلي الجهاز يعلّق
+    return L.length ? { color, loops: L.map(x => x[1]) } : null;
+  }
+  // أي شي أسود لازق بطرف الصورة (طاولة، ظل، صبع) ينشال كامل، مع اللي داخله
+  function dropEdges(f) {
+    const st = [], hit = i => { if (f[i] > 0) { f[i] = -1e-3; st.push(i); } };
+    for (let x = 0; x < W; x++) { hit(x); hit((H - 1) * W + x); } for (let y = 0; y < H; y++) { hit(y * W); hit(y * W + W - 1); }
+    while (st.length) { const i = st.pop(), x = i % W; if (x) hit(i - 1); if (x < W - 1) hit(i + 1); if (i >= W) hit(i - W); if (i < N - W) hit(i + W); }
+  }
+  // detail: 0 أقل نقاط ممكنة، 1 أدق شي
+  const tolOf = d => 0.2 * Math.pow(24, 1 - d);
+  const build = (shapes, d) => shapes.map(s => { if (s.d) return s; let p = '', nodes = 0; for (const P of s.loops) { const r = toPath(P, o.smooth, tolOf(d)); p += r.d; nodes += r.nodes; } return { color: s.color, d: p, nodes, count: s.loops.length }; });
+  const total = L => L.reduce((s, l) => s + l.nodes, 0);
+
+  // ورقة فاتحة على سطح أغمق منها: نلقى الورقة (شكل بأربع زوايا) ونمسح كل اللي براها
+  function sheet() {
+    const q = Math.max(1, Math.max(W, H) / 240), w = Math.floor(W / q), h = Math.floor(H / q), M = w * h, L = new Float32Array(M), hist = new Float64Array(256);
+    if (w < 40 || h < 40) return;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let s = 0; for (let k = 0; k < 9; k++) { const i = (Math.min(H - 1, ((y + (k / 3 | 0) / 3) * q) | 0) * W + Math.min(W - 1, ((x + k % 3 / 3) * q) | 0)) * 4; s += px[i] * .299 + px[i + 1] * .587 + px[i + 2] * .114; } L[y * w + x] = s / 9; hist[(s / 9) | 0]++; }
+    let sum = 0, wB = 0, sB = 0, best = -1, th = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+    for (let i = 0; i < 256; i++) { wB += hist[i]; const wF = M - wB; if (!wB || !wF) continue; sB += i * hist[i]; const m = sB / wB - (sum - sB) / wF; if (wB * wF * m * m > best) { best = wB * wF * m * m; th = i; } }
+    let out = 0, per = 0; for (let x = 0; x < w; x++) { out += (L[x] <= th) + (L[M - 1 - x] <= th); per += 2; } for (let y = 0; y < h; y++) { out += (L[y * w] <= th) + (L[y * w + w - 1] <= th); per += 2; }
+    if (out < per * .6) return; // الحدود فاتحة: الورقة مالية الصورة
+    const seen = new Uint8Array(M); let big = [];
+    for (let s = 0; s < M; s++) if (!seen[s] && L[s] > th) { const st = [s], c = []; seen[s] = 1; while (st.length) { const i = st.pop(), x = i % w; c.push(i); for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < M && !seen[j] && L[j] > th) { seen[j] = 1; st.push(j); } } if (c.length > big.length) big = c; }
+    if (big.length < M * .12) return;
+    const P = big.map(i => [i % w, (i / w) | 0]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), X = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const half = P => { const r = []; for (const p of P) { while (r.length > 1 && X(r[r.length - 2], r[r.length - 1], p) <= 0) r.pop(); r.push(p); } r.pop(); return r; };
+    const Hl = [...half(P), ...half(P.slice().reverse())], n = Hl.length; if (n < 4) return;
+    let hull = 0; for (let i = 1; i < n - 1; i++) hull += X(Hl[0], Hl[i], Hl[i + 1]) / 2;
+    // أكبر شكل رباعي داخل الغلاف: الورقة تعبيه، والدايرة لا
+    let quad = 0; for (let a = 0; a < n; a++) for (let c = a + 2; c < n; c++) { let u = 0, v = 0, b = -1, d = -1; for (let k = 0; k < n; k++) { const t = X(Hl[a], Hl[c], Hl[k]) / 2; if (t < u) { u = t; b = k; } if (t > v) { v = t; d = k; } } if (v - u > quad && b >= 0 && d >= 0) { quad = v - u; } }
+    // زوايا الورقة برا الكادر؟ عادي، بس لازم تكون مساحتها معبّية
+    let cut = 0; for (const i of big) { const x = i % w, y = i / w | 0; if (!x || !y || x === w - 1 || y === h - 1) cut++; }
+    if (big.length < hull * .45 || !(quad > hull * .9 || (cut > per * .03 && big.length > hull * .6))) return;
+    const col = [0, 1, 2].map(c => { const s = []; for (let k = 0; k < big.length; k += Math.max(1, big.length / 500 | 0)) { const i = big[k]; s.push(px[((Math.min(H - 1, ((i / w | 0) + .5) * q | 0)) * W + Math.min(W - 1, (i % w + .5) * q | 0)) * 4 + c]); } s.sort((a, b) => a - b); return s[s.length >> 1]; });
+    const pad = 2.2, E = Hl.map((p, i) => { const r = Hl[(i + 1) % n], l = Math.hypot(r[0] - p[0], r[1] - p[1]) || 1; return [p, r, l]; }), t = new Uint8ClampedArray(px);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = [x / q - .5, y / q - .5]; for (const [a, b, l] of E) if (X(a, b, p) / l < pad) { const i = (y * W + x) * 4; t[i] = col[0]; t[i + 1] = col[1]; t[i + 2] = col[2]; break; } }
+    px = t;
   }
 
   // ---------- لون واحد: حبر على ورقة ----------
   function ink() {
+    // PNG شفاف: نحطه على خلفية عكس لونه (شعار أبيض على أسود، والباقي على أبيض)
+    let holes = 0, op = 0, sumL = 0; for (let i = 0; i < N; i++) { const a = px[i * 4 + 3]; if (a < 250) holes++; if (a > 128) { op++; sumL += px[i * 4] * .299 + px[i * 4 + 1] * .587 + px[i * 4 + 2] * .114; } }
+    if (holes > N * .005) { const bg = op && sumL / op > 190 ? 0 : 255, q = new Uint8ClampedArray(N * 4); for (let i = 0; i < N; i++) { const a = px[i * 4 + 3] / 255; for (let c = 0; c < 3; c++) q[i * 4 + c] = px[i * 4 + c] * a + bg * (1 - a); q[i * 4 + 3] = 255; } px = q; }
+    sheet();
     // لون الحدود يقول لنا إذا الخلفية غامقة
     const edge = []; const st = Math.max(1, (W + H) >> 8);
     for (let x = 0; x < W; x += st) edge.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += st) edge.push(y * W, y * W + W - 1);
     const lum = i => (px[i * 4] * .299 + px[i * 4 + 1] * .587 + px[i * 4 + 2] * .114) / 255;
-    const el = edge.map(lum).sort((a, b) => a - b), dark = el[el.length >> 1] < 0.4;
+    const all = []; for (let i = 0; i < N; i += Math.max(1, (N / 9000) | 0)) all.push(lum(i)); all.sort((a, b) => a - b);
+    const el = edge.map(lum).sort((a, b) => a - b), dark = el[el.length >> 1] < 0.4 && all[all.length >> 1] < 0.4; // ورقة بيضا على طاولة غامقة مو «خلفية غامقة»
     const v = new Float32Array(N); // أقل قناة: عشان القلم الأزرق والأحمر يبين
     for (let i = 0; i < N; i++) { const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2]; v[i] = dark ? 1 - Math.max(r, g, b) / 255 : (Math.min(r, g, b) * .6 + (r + g + b) / 3 * .4) / 255; }
     // إضاءة الورقة: أفتح قيمة بكل مربع، ونسكّر فوق الخطوط
@@ -162,12 +202,18 @@ function trace(img, o) {
     // العتبة: Otsu
     const hist = new Float64Array(256); for (let i = 0; i < N; i++) hist[(f[i] * 255) | 0]++;
     let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i]; let wB = 0, sB = 0, best = -1, th = 90; for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = N - wB; if (!wF) break; sB += i * hist[i]; const m = sB / wB - (sum - sB) / wF, q = wB * wF * m * m; if (q > best) { best = q; th = i; } }
+    // ورقة فاضية؟ إذا الفرق بين «الحبر» والورقة ضعيف، ما في رسمة. ما نخترع خطوط من حبيبات الصورة
+    let w0 = 0, s0 = 0, w1 = 0, s1 = 0; for (let i = 0; i < 256; i++) if (i <= th) { w0 += hist[i]; s0 += i * hist[i]; } else { w1 += hist[i]; s1 += i * hist[i]; }
+    if (!w1 || (s1 / w1 - s0 / w0) / 255 < .13) return [];
     const t = clamp(th / 255, .1, .7) * (1 - .55 * o.weight); for (let i = 0; i < N; i++) f[i] -= t;
-    const s = shape(f, o.color || '#111111', o.edges); return s ? [s] : [];
+    if (o.edges) dropEdges(f);
+    const s = shape(f, o.color || '#111111'); return s ? [s] : [];
   }
 
   // ---------- ألوان: أيقونة أو شعار ----------
   function flat() {
+    let rough = 0, cnt = 0; for (let i = 4; i < N * 4 - 8; i += 44) { rough += Math.abs(px[i] * 2 - px[i - 4] - px[i + 4]); cnt++; }
+    if (rough / cnt > 5) { const q = new Uint8ClampedArray(px); for (let c = 0; c < 3; c++) { const s = new Float32Array(N); for (let i = 0; i < N; i++) s[i] = px[i * 4 + c]; const b = lightBlur(s, 2.2); for (let i = 0; i < N; i++) q[i * 4 + c] = b[i]; } px = q; }
     const K = o.colors, pts = [], lab = i => [px[i * 4], px[i * 4 + 1], px[i * 4 + 2]], step = Math.max(1, (N / 12000) | 0);
     for (let i = 0; i < N; i += step) pts.push(px[i * 4 + 3] < 128 ? [255, 255, 255] : lab(i));
     const D = (a, b) => 2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2;
@@ -177,18 +223,24 @@ function trace(img, o) {
     const near = p => { let b = 0, m = 1e12; for (let k = 0; k < C.length; k++) { const q = D(p, C[k]); if (q < m) { m = q; b = k; } } return b; };
     for (let it = 0; it < 8; it++) { const s = C.map(() => [0, 0, 0, 0]); for (const p of pts) { const k = near(p); if (D(p, C[k]) > 9000) continue; s[k][0] += p[0]; s[k][1] += p[1]; s[k][2] += p[2]; s[k][3]++; } s.forEach((v, k) => { if (v[3]) C[k] = [v[0] / v[3], v[1] / v[3], v[2] / v[3]]; }); }
     let id = new Uint8Array(N); for (let i = 0; i < N; i++) id[i] = px[i * 4 + 3] < 128 ? near([255, 255, 255]) : near(lab(i));
+    const vote = times => { for (let p = 0; p < times; p++) { const t = new Uint8Array(N), c = new Uint8Array(C.length); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { c.fill(0); let m = 0, b = id[y * W + x]; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const q = id[clamp(y + j, 0, H - 1) * W + clamp(x + i, 0, W - 1)]; if (++c[q] > m) { m = c[q]; b = q; } } t[y * W + x] = m > 4 ? b : id[y * W + x]; } id = t; } };
+    vote(2);
     // ألوان وهمية: موجودة بس كخيط رفيع بين لونين (نعومة حواف الصورة). نوزعها على الألوان الصجية
     const all = new Float64Array(C.length), core = new Float64Array(C.length); for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const i = y * W + x, k = id[i]; all[k]++; if (id[i - 2] === k && id[i + 2] === k && id[i - 2 * W] === k && id[i + 2 * W] === k) core[k]++; }
-    const real = C.map((_, k) => core[k] > all[k] * .3 && core[k] > N * .00008); if (real.some(Boolean)) { const to = C.map((c, k) => { if (real[k]) return k; return -1; }); for (let i = 0; i < N; i++) if (to[id[i]] < 0) { const c = px[i * 4 + 3] < 128 ? [255, 255, 255] : lab(i); let b = 0, m = 1e12; for (let k = 0; k < C.length; k++) if (real[k]) { const q = D(c, C[k]); if (q < m) { m = q; b = k; } } id[i] = b; } }
-    for (let p = 0; p < 2 + Math.round(o.clean * 2); p++) { const t = new Uint8Array(N), c = new Uint8Array(C.length); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { c.fill(0); let m = 0, b = id[y * W + x]; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const q = id[clamp(y + j, 0, H - 1) * W + clamp(x + i, 0, W - 1)]; if (++c[q] > m) { m = c[q]; b = q; } } t[y * W + x] = m > 4 ? b : id[y * W + x]; } id = t; }
+    let real = C.map((_, k) => core[k] > all[k] * .3 && core[k] > N * .00008);
+    if (real.filter(Boolean).length < 2) { const top = Math.max(...all); real = C.map((_, k) => all[k] > top * .02); } // صورة فيها حبيبات: ناخذ الألوان الكبيرة
+    if (real.some(Boolean)) { const to = C.map((c, k) => { if (real[k]) return k; return -1; }); for (let i = 0; i < N; i++) if (to[id[i]] < 0) { const c = px[i * 4 + 3] < 128 ? [255, 255, 255] : lab(i); let b = 0, m = 1e12; for (let k = 0; k < C.length; k++) if (real[k]) { const q = D(c, C[k]); if (q < m) { m = q; b = k; } } id[i] = b; } }
+    vote(1 + Math.round(o.clean * 2));
     const n = new Float64Array(C.length), e = new Float64Array(C.length); for (let i = 0; i < N; i++) n[id[i]]++; for (let x = 0; x < W; x++) { e[id[x]]++; e[id[(H - 1) * W + x]]++; } for (let y = 0; y < H; y++) { e[id[y * W]]++; e[id[y * W + W - 1]]++; }
     let bg = 0; e.forEach((v, k) => { if (v > e[bg]) bg = k; }); const hex = c => '#' + c.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
     const order = C.map((_, k) => k).filter(k => n[k] && (o.keepBg || k !== bg)).sort((a, b) => n[b] - n[a]), L = [];
     // كل لون ينرسم ومعاه اللي فوقه، عشان ما تطلع فراغات بين الألوان
-    order.forEach((k, i) => { if (o.keepBg && k === bg) { L.push({ color: hex(C[k]), d: `M0 0H${W}V${H}H0Z`, nodes: 4, count: 1 }); return; } const up = new Set(order.slice(i)); let f = new Float32Array(N); for (let j = 0; j < N; j++) f[j] = up.has(id[j]) ? 1 : 0; f = lightBlur(f, 0.9 + o.smooth * 1.2); for (let j = 0; j < N; j++) f[j] -= .5 - o.weight * .3; const s = shape(f, hex(C[k]), false); if (s) L.push(s); });
-    return L;
+    order.forEach((k, i) => { if (o.keepBg && k === bg) { L.push({ color: hex(C[k]), d: `M0 0H${W}V${H}H0Z`, nodes: 4, count: 1 }); return; } const up = new Set(order.slice(i)); let f = new Float32Array(N); for (let j = 0; j < N; j++) f[j] = up.has(id[j]) ? 1 : 0; f = lightBlur(f, 1.4 + o.smooth * 1.2); for (let j = 0; j < N; j++) f[j] -= .5 - o.weight * .3; const s = shape(f, hex(C[k])); if (s) L.push(s); });
+    found = order.length; return L;
   }
 
-  const layers = o.colors > 1 ? flat() : ink();
-  return { w: W, h: H, layers, nodes: layers.reduce((s, l) => s + l.nodes, 0) };
+  let found = 1;
+  if (img !== KEEP?.img || !o.refit) { const shapes = o.colors > 1 ? flat() : ink(); KEEP = { img: { width: W, height: H, data: px }, shapes, specks, found }; KEEP.min = total(build(shapes, 0)); KEEP.max = total(build(shapes, 1)); }
+  const layers = build(KEEP.shapes, o.detail ?? .55);
+  return { w: W, h: H, layers, nodes: total(layers), min: KEEP.min, max: KEEP.max, specks: KEEP.specks, found: KEEP.found };
 }
