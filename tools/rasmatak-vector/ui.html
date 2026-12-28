@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
+<title>رسمتك فيكتور</title>
+<meta name="claude:search" content="أداة بالكويتي تحوّل صورة رسمة على ورقة أو خط باليد أو أيقونة إلى ملف فيكتور SVG. الواحد يرفع الصورة، يقص الورقة، ويشوف قبل وبعد وينزّل SVG أو PNG شفاف. خلفية سوداء ولون ذهبي. تشبه image trace وvectorizer.">
+<meta name="description" content="صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور. مجاني وبدون تسجيل، والصورة ما تطلع من جهازك.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--black:#0C0C0E;--panel:#17171A;--line:#2E2E33;--ivory:#F2F0EB;--ash:#A3A09A;--gold:#E6B84C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--black);color:var(--ivory);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,label.btn{font:inherit;color:inherit}
+button,.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:disabled{opacity:.45;cursor:default}
+.gold,label.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:#45454B}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#45454B}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ivory);border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ivory);border:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:20px 16px 14px;display:flex;flex-wrap:wrap;align-items:end;gap:8px 28px}
+header h1{margin:0;font-size:clamp(32px,5.4vw,48px);line-height:1.15;font-weight:700}
+header p{margin:0;color:var(--ash);flex:1 1 280px;max-width:52ch;padding-bottom:5px}
+header a{color:var(--gold);text-decoration:none;font-weight:700;padding:8px 0}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.stagewrap{position:relative}
+#stage{position:relative;height:min(68vh,680px);min-height:360px;border-radius:18px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#stage.drop{box-shadow:0 0 0 3px var(--gold)}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#world>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#after{background:#fff}
+#after.clear{background:repeating-conic-gradient(#e4e4e4 0 25%,#fff 0 50%) 0 0/24px 24px}
+#split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;border:0;background:none;padding:0;border-radius:0;min-height:0}
+#split::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--black)}
+#split i{position:relative;width:44px;height:44px;border-radius:50%;background:var(--black);color:var(--gold);display:grid;place-items:center;font-style:normal}
+.tag{position:absolute;top:14px;padding:3px 12px;border-radius:99px;background:rgba(12,12,14,.86);font-size:14px;pointer-events:none}
+#tagA{right:14px}#tagB{left:14px;color:var(--gold)}
+#busy{position:absolute;inset:auto 0 0;height:4px;background:var(--gold);transform-origin:right;animation:load 1s ease-in-out infinite}
+@keyframes load{0%{transform:scaleX(0)}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.under{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px 14px;align-items:center;padding:12px 2px 0}
+.under output{color:var(--ash);font-variant-numeric:tabular-nums}
+#msg{margin:10px 2px 0;color:var(--ash);min-height:26px}
+.corner{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid var(--gold);background:rgba(12,12,14,.35);padding:0;min-height:0;touch-action:none;cursor:move}
+#cropsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cropbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px}#cropbar button{flex:1;min-height:50px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#stage{height:52vh;min-height:320px}header{padding-top:14px}}
+@media(max-width:520px){.under{grid-template-columns:auto minmax(0,1fr)}.under button{padding:0 10px}}
+</style>
+<header>
+  <h1>رسمتك فيكتور</h1>
+  <p>صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.</p>
+  <a href="https://noridsgn.com">نوري | NORI</a>
+</header>
+<main>
+  <div class="stagewrap">
+    <div id="stage" dir="ltr">
+      <div id="world"><canvas id="before"></canvas><div id="after"></div></div>
+      <span class="tag" id="tagA" dir="rtl">فيكتور</span><span class="tag" id="tagB" dir="rtl">الصورة</span>
+      <button id="split" type="button" role="slider" aria-label="قارن الصورة بالفيكتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M15 1l6 6-6 6"/></svg></i></button>
+      <div id="crop" hidden style="position:absolute;inset:0"><svg id="cropsvg"></svg>
+        <button class="corner" type="button" aria-label="الزاوية 1"></button><button class="corner" type="button" aria-label="الزاوية 2"></button><button class="corner" type="button" aria-label="الزاوية 3"></button><button class="corner" type="button" aria-label="الزاوية 4"></button>
+        <div id="cropbar" dir="rtl"><button type="button" class="gold" id="cropok">قص وعدّل الميلان</button><button type="button" id="cropno">إلغاء</button></div></div>
+      <div id="busy" hidden></div>
+    </div>
+    <div class="under"><label for="zoom">تكبير</label><input type="range" id="zoom" min="0" max="100" value="0"><button type="button" id="play">ارسمها من يديد</button><button type="button" id="pts" aria-pressed="false">شوف النقاط</button></div>
+    <p id="msg" role="status">هذي رسمة مثال سويناها احنا. ارفع رسمتك وبتتبدّل.</p>
+  </div>
+  <style>
+  aside{display:grid;gap:18px}
+  .up{display:grid;grid-template-columns:1fr auto;gap:10px}.up .btn{min-height:56px;font-size:18px}
+  .up input{position:absolute;opacity:0;width:1px;height:1px}.up label:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;padding:4px;background:var(--panel)}
+  .seg button{border:0;background:none;border-radius:10px;line-height:1.3;padding:8px}.seg button[aria-pressed=true]{background:var(--ivory);color:var(--black);font-weight:700}
+  .row{display:grid;grid-template-columns:6.2em minmax(0,1fr);align-items:center;gap:0 12px}
+  .ctl{display:grid;gap:8px}
+  .sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .sw input[type=color]{width:46px;height:46px;border:2px solid var(--line);border-radius:12px;padding:3px;background:none;cursor:pointer}
+  .chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--gold)}
+  .save{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save .gold{grid-column:1/-1;min-height:58px;font-size:19px}
+  #pts[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+  </style>
+  <aside>
+    <div class="up"><label class="btn gold">ارفع رسمتك<input type="file" id="file" accept="image/*"></label><button type="button" id="cropbtn">قص الورقة</button></div>
+    <div class="seg" role="group" aria-label="نوع الصورة"><button type="button" id="mInk" aria-pressed="true">رسمة أو خط</button><button type="button" id="mFlat" aria-pressed="false">أيقونة ملونة</button></div>
+    <div class="ctl">
+      <div class="row"><label for="smooth">النعومة</label><input type="range" id="smooth" min="0" max="100" value="35"></div>
+      <div class="row"><label for="weight">سماكة الخط</label><input type="range" id="weight" min="-100" max="100" value="0"></div>
+      <div class="row"><label for="clean">شيل النقط</label><input type="range" id="clean" min="0" max="100" value="25"></div>
+      <div class="row" id="kRow" hidden><label for="colors">عدد الألوان</label><input type="range" id="colors" min="2" max="12" value="5"></div>
+    </div>
+    <div class="ctl"><div class="sw"><span id="swl">اللون</span><span id="sws" class="sw"></span></div>
+      <label class="chk" id="edgeRow"><input type="checkbox" id="edges" checked>شيل اللي لازق بطرف الصورة</label>
+      <label class="chk" id="bgRow" hidden><input type="checkbox" id="keepBg">خل لون الخلفية</label></div>
+    <div class="save"><button type="button" class="gold" id="svg">نزّل SVG</button><button type="button" id="png">PNG شفاف</button><button type="button" id="copy">انسخ الكود</button></div>
+  </aside>
+</main>
+<script id="engine">
+__ENGINE__
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),world=$('world'),before=$('before'),after=$('after'),split=$('split'),MAX=1500;
+let src=null,orig=null,res=null,mode='ink',inkColor='#111111',flatColors={},cut=.5,view={s:1,x:0,y:0,fit:1},name='nori-vector',sample=true,job=0,showPts=false;
+const say=t=>$('msg').textContent=t,ctx=c=>c.getContext('2d',{willReadFrequently:true}),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+const nf=n=>n.toLocaleString('en');
+
+/* التحويل بخيط ثاني عشان الصفحة ما توقف */
+let W=null;try{W=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{img,o,id}=e.data;try{postMessage({id,r:trace(img,o)})}catch(x){postMessage({id,err:String(x)})}}'],{type:'text/javascript'})))}catch{}
+let timer=0;const later=()=>{clearTimeout(timer);timer=setTimeout(run,90)};
+function run(){if(!src)return;const id=++job,v=i=>+$(i).value/100,o={colors:mode==='ink'?1:+$('colors').value,smooth:v('smooth'),weight:v('weight'),clean:v('clean'),edges:$('edges').checked,keepBg:$('keepBg').checked,color:inkColor};
+ const im=ctx(src).getImageData(0,0,src.width,src.height),img={data:im.data,width:im.width,height:im.height};$('busy').hidden=false;
+ if(W){W.onmessage=e=>{if(e.data.id===job)done(e.data)};W.onerror=()=>{W=null;run()};W.postMessage({img,o,id})}else setTimeout(()=>{try{done({r:trace(img,o)})}catch(x){done({err:x})}},20)}
+function done({r,err}){$('busy').hidden=true;if(err){say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();
+ const bad=!r.layers.length;for(const i of['svg','png','copy','play','pts'])$(i).disabled=bad;
+ if(bad)say('ما لقيت خطوط. زيد «سماكة الخط»، أو شيل علامة «شيل اللي لازق بطرف الصورة».');else say((sample?'هذي رسمة مثال سويناها احنا، وصارت ':'صارت ')+nf(r.nodes)+' نقطة بس، وتكبر لأي مقاس.')}
+
+const paths=()=>res.layers.map(l=>`<path fill="${l.color}" fill-rule="evenodd" d="${l.d}"/>`).join('');
+const svgText=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${res.w} ${res.h}" width="${res.w}" height="${res.h}">${paths()}</svg>`;
+function draw(){after.innerHTML=svgText().replace('<svg ','<svg style="width:100%;height:100%;display:block" ');after.classList.toggle('clear',mode==='flat'&&!$('keepBg').checked);if(showPts)points();swatches()}
+function points(){const s=after.firstChild,r=2.6/view.s,g=[],h=[];for(const l of res.layers)for(const m of l.d.matchAll(/([MLC])([^MLCZHV]+)/g)){const n=m[2].trim().split(/\s+/).map(Number),k=n.length;g.push(`<rect x="${n[k-2]-r}" y="${n[k-1]-r}" width="${2*r}" height="${2*r}"/>`);if(m[1]==='C')h.push(`M${n[k-4]} ${n[k-3]}L${n[k-2]} ${n[k-1]}`)}
+ s.querySelectorAll('g').forEach(e=>e.remove());s.insertAdjacentHTML('beforeend',`<g fill="none" stroke="#c98a00" stroke-width="${1/view.s}"><path d="${h.join('')}"/></g><g fill="#fff" stroke="#c98a00" stroke-width="${1.4/view.s}">${g.join('')}</g>`)}
+function swatches(){const box=$('sws');if(mode==='ink'){if(!box.firstChild||box.dataset.m!=='ink'){box.textContent='';add('#111111',inkColor,c=>{inkColor=c;res.layers.forEach(l=>l.color=c);draw()})}box.dataset.m='ink';return}
+ box.dataset.m='flat';if(box.contains(document.activeElement))return;box.textContent='';for(const l of res.layers)add(l.was||l.color,l.color,c=>{flatColors[l.was||=l.color]=c;l.color=c;draw()});
+ function add(k,v,f){const i=document.createElement('input');i.type='color';i.value=v;i.setAttribute('aria-label','غيّر اللون '+k);i.oninput=()=>f(i.value);box.append(i)}}
+
+/* العرض: تكبير وسحب ومقارنة */
+function fit(){if(!src)return;const w=stage.clientWidth,h=stage.clientHeight;view.fit=Math.min(w/src.width,h/src.height)*.96;world.style.width=src.width+'px';world.style.height=src.height+'px';$('zoom').value=0;view.s=view.fit;view.x=(w-src.width*view.s)/2;view.y=(h-src.height*view.s)/2;place()}
+function place(){const w=stage.clientWidth,h=stage.clientHeight,iw=src.width*view.s,ih=src.height*view.s,lim=(p,a,b)=>b<=a?(a-b)/2:Math.min(a*.5,Math.max(a*.5-b,p));view.x=lim(view.x,w,iw);view.y=lim(view.y,h,ih);
+ world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;before.style.imageRendering=view.s>2.5?'pixelated':'auto';const x=cut*w;split.style.left=x+'px';split.setAttribute('aria-valuenow',Math.round(cut*100));after.style.clipPath=`inset(0 0 0 ${Math.max(0,(x-view.x)/view.s)}px)`;before.style.clipPath=`inset(0 ${Math.max(0,src.width-(x-view.x)/view.s)}px 0 0)`;$('tagB').hidden=cut<.12;$('tagA').hidden=cut>.88;if(showPts&&res)points()}
+function zoomTo(s,cx,cy){s=Math.min(view.fit*16,Math.max(view.fit,s));const k=s/view.s;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=s;$('zoom').value=Math.log(s/view.fit)/Math.log(16)*100;place()}
+$('zoom').oninput=e=>zoomTo(view.fit*16**(e.target.value/100),stage.clientWidth/2,stage.clientHeight/2);
+stage.addEventListener('wheel',e=>{if(!src||!$('crop').hidden)return;e.preventDefault();const r=stage.getBoundingClientRect();zoomTo(view.s*Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const P=new Map();let pinch=0;stage.addEventListener('pointerdown',e=>{if(!$('crop').hidden||e.target.closest('#split'))return;stage.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);pinch=0});
+stage.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];if(P.size===1){view.x+=q[0]-p[0];view.y+=q[1]-p[1];place()}P.set(e.pointerId,q);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=stage.getBoundingClientRect();if(pinch)zoomTo(view.s*d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d}});
+for(const t of['pointerup','pointercancel'])stage.addEventListener(t,e=>{P.delete(e.pointerId);pinch=0});
+split.addEventListener('pointerdown',e=>{split.setPointerCapture(e.pointerId);split.onpointermove=m=>{const r=stage.getBoundingClientRect();cut=Math.min(1,Math.max(0,(m.clientX-r.left)/r.width));place()}});split.addEventListener('pointerup',()=>split.onpointermove=null);split.addEventListener('pointercancel',()=>split.onpointermove=null);
+split.onkeydown=e=>{const d={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(d){cut=Math.min(1,Math.max(0,cut+d));place();e.preventDefault()}};
+const ro=new ResizeObserver(()=>{if(src&&$('crop').hidden)fit();else if(src)startCrop()});ro.observe(stage);
+
+/* «ارسمها»: الخط ينرسم وبعدها يتعبّى */
+$('play').onclick=()=>{const c0=cut;cut=0;place();const s=after.firstChild,all=[...s.querySelectorAll('path')];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ all.forEach((p,i)=>{const col=p.getAttribute('fill'),subs=p.getAttribute('d').match(/M[^M]+/g)||[];p.style.opacity=0;subs.forEach((d,j)=>{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',d);q.setAttribute('fill','none');q.setAttribute('stroke',col);q.setAttribute('stroke-width',2/view.s);s.append(q);const L=q.getTotalLength();q.style.strokeDasharray=L;const a=q.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1500,delay:Math.min(700,j*60),easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});if(j===subs.length-1&&i===all.length-1)a.onfinish=()=>{all.forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:420}).onfinish=()=>{p.style.opacity=''});setTimeout(draw,460)}})})};
+$('pts').onclick=()=>{showPts=!showPts;$('pts').setAttribute('aria-pressed',showPts);draw()};
+
+/* الصورة */
+async function load(blob,n){try{let im;try{im=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{im=await new Promise((y,x)=>{const i=new Image;i.onload=()=>y(i);i.onerror=x;i.src=URL.createObjectURL(blob)})}
+ const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,k=Math.min(1,2600/Math.max(w,h)),c=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));ctx(c).drawImage(im,0,0,c.width,c.height);sample=false;name=(n||'nori-vector').replace(/\.[^.]*$/,'').slice(0,60)||'nori-vector';orig=c;flatColors={};use(c);cut=.5;fit()}catch{say('ما قدرت أفتح هالملف. جرّب صورة JPG أو PNG.')}}
+function use(c){let w=c.width,h=c.height,k=MAX/Math.max(w,h);if(k>1)k=Math.min(k,2.5);src=mk(Math.round(w*k),Math.round(h*k));const x=ctx(src);x.imageSmoothingQuality='high';x.drawImage(c,0,0,src.width,src.height);before.width=src.width;before.height=src.height;ctx(before).fillStyle='#fff';ctx(before).fillRect(0,0,src.width,src.height);ctx(before).drawImage(src,0,0);fit();run()}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)load(f,f.name);e.target.value=''};
+addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(f)load(f)});
+for(const t of['dragover','dragleave','drop'])addEventListener(t,e=>{e.preventDefault();stage.classList.toggle('drop',t==='dragover');if(t==='drop'){const f=e.dataTransfer.files[0];if(f)load(f,f.name)}});
+
+/* قص الورقة وتعديل الميلان */
+let C=[];const hs=[...document.querySelectorAll('.corner')];
+function startCrop(){before.width=orig.width;before.height=orig.height;ctx(before).drawImage(orig,0,0);const w=stage.clientWidth,h=stage.clientHeight,s=Math.min(w/orig.width,h/orig.height)*.92,x=(w-orig.width*s)/2,y=(h-orig.height*s)/2;view.crop={s,x,y};world.style.width=orig.width+'px';world.style.height=orig.height+'px';world.style.transform=`translate(${x}px,${y}px) scale(${s})`;before.style.imageRendering='auto';before.style.clipPath='none';after.hidden=split.hidden=$('tagA').hidden=$('tagB').hidden=true;$('crop').hidden=false;if(C.length!==4)C=[[.04,.04],[.96,.04],[.96,.96],[.04,.96]].map(p=>[p[0]*orig.width,p[1]*orig.height]);lines()}
+function lines(){const{s,x,y}=view.crop,q=C.map(p=>[p[0]*s+x,p[1]*s+y]);hs.forEach((b,i)=>{b.style.left=q[i][0]+'px';b.style.top=q[i][1]+'px'});const w=stage.clientWidth,h=stage.clientHeight;$('cropsvg').innerHTML=`<path fill="rgba(12,12,14,.6)" fill-rule="evenodd" d="M0 0H${w}V${h}H0ZM${q.map(p=>p.join(' ')).join('L')}Z"/><path fill="none" stroke="#E6B84C" stroke-width="2.5" d="M${q.map(p=>p.join(' ')).join('L')}Z"/>`}
+hs.forEach((b,i)=>{const mv=(X,Y)=>{C[i]=[Math.min(orig.width,Math.max(0,X)),Math.min(orig.height,Math.max(0,Y))];lines()};b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);b.onpointermove=m=>{const r=stage.getBoundingClientRect(),v=view.crop;mv((m.clientX-r.left-v.x)/v.s,(m.clientY-r.top-v.y)/v.s)}});for(const t of['pointerup','pointercancel'])b.addEventListener(t,()=>b.onpointermove=null);b.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){mv(C[i][0]+d[0],C[i][1]+d[1]);e.preventDefault()}}});
+const endCrop=()=>{$('crop').hidden=true;after.hidden=split.hidden=false};
+$('cropbtn').onclick=()=>{if($('crop').hidden){startCrop();say('اسحب الدواير الـ 4 على زوايا الورقة.')}};
+$('cropno').onclick=()=>{endCrop();C=[];use(orig)};
+$('cropok').onclick=()=>{const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=Math.max(8,Math.round(Math.max(L(C[0],C[1]),L(C[3],C[2])))),h=Math.max(8,Math.round(Math.max(L(C[0],C[3]),L(C[1],C[2]))));
+ const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=C,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1;if(Math.abs(D)<1){say('الزوايا فوق بعض. بعّدهم شوي.');return}const g=(sx*dy2-dx2*sy)/D,q=(dx1*sy-sx*dy1)/D,a=x1-x0+g*x1,b=x3-x0+q*x3,d=y1-y0+g*y1,e=y3-y0+q*y3;
+ const S=ctx(orig).getImageData(0,0,orig.width,orig.height),sw=orig.width,sh=orig.height,out=mk(w,h),O=ctx(out).createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=(i+.5)/w,v=(j+.5)/h,z=g*u+q*v+1,X=Math.min(sw-1.001,Math.max(0,(a*u+b*v+x0)/z-.5)),Y=Math.min(sh-1.001,Math.max(0,(d*u+e*v+y0)/z-.5)),m=X|0,n=Y|0,fx=X-m,fy=Y-n,k=(n*sw+m)*4,t=(j*w+i)*4;for(let c=0;c<4;c++)O.data[t+c]=(S.data[k+c]*(1-fx)+S.data[k+4+c]*fx)*(1-fy)+(S.data[k+sw*4+c]*(1-fx)+S.data[k+sw*4+4+c]*fx)*fy}
+ ctx(out).putImageData(O,0,0);endCrop();use(out)};
+
+/* الإعدادات */
+for(const i of['smooth','weight','clean','colors'])$(i).oninput=later;for(const i of['edges','keepBg'])$(i).onchange=run;
+function setMode(m){mode=m;$('mInk').setAttribute('aria-pressed',m==='ink');$('mFlat').setAttribute('aria-pressed',m==='flat');$('kRow').hidden=$('bgRow').hidden=m==='ink';$('edgeRow').hidden=m!=='ink';$('swl').textContent=m==='ink'?'اللون':'الألوان';$('sws').textContent='';run()}
+$('mInk').onclick=()=>setMode('ink');$('mFlat').onclick=()=>setMode('flat');
+
+/* التنزيل */
+const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function save(filename,blob){const d=await dl;if(d){try{await d.save({filename,data:blob});say('نزل الملف: '+filename)}catch{say('ما تم التنزيل. تقدر تستخدم «انسخ الكود».')}return}const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('نزل الملف: '+filename)}
+$('svg').onclick=()=>save(name+'.svg',new Blob([svgText()],{type:'image/svg+xml'}));
+$('png').onclick=()=>{const k=4000/Math.max(res.w,res.h),c=mk(Math.round(res.w*k),Math.round(res.h*k)),x=c.getContext('2d');x.scale(k,k);for(const l of res.layers){x.fillStyle=l.color;x.fill(new Path2D(l.d),'evenodd')}c.toBlob(b=>b?save(name+'.png',b):say('الصورة كبيرة على هالجهاز. نزّل SVG.'),'image/png')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(svgText());say('انتسخ كود الـ SVG.')}catch{say('المتصفح ما سمح بالنسخ. نزّل SVG.')}};
+
+/* رسمة المثال: كوب مرسوم بقلم على ورقة مصورة بالتلفون */
+function demo(){const w=1500,h=1120,c=mk(w,h),x=ctx(c);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle=x.fillStyle='#23242c';x.lineCap=x.lineJoin='round';
+ const pen=(p,wd)=>{let a=0,b=0;for(let i=0;i<p.length-1;i++){const[x0,y0]=p[Math.max(0,i-1)],[x1,y1]=p[i],[x2,y2]=p[i+1],[x3,y3]=p[Math.min(p.length-1,i+2)];for(let t=0;t<1;t+=.02){const q=(u,v,m,n)=>.5*(2*v+(m-u)*t+(2*u-5*v+4*m-n)*t*t+(3*v-u-3*m+n)*t*t*t);a=a*.9+(rnd()-.5)*.8;b=b*.94+(rnd()-.5)*1.3;x.beginPath();x.arc(q(x0,x1,x2,x3)+a,q(y0,y1,y2,y3)+a,(wd+b)/2,0,7);x.fill()}}};
+ pen([[440,430],[455,600],[500,760],[590,850],[750,872],[905,848],[992,756],[1032,596],[1046,428]],24);pen([[440,430],[560,468],[745,482],[930,466],[1046,428],[925,392],[745,378],[560,392],[440,430]],20);pen([[1036,500],[1130,478],[1204,530],[1190,640],[1100,714],[1000,724]],22);pen([[330,900],[480,952],[750,972],[1020,950],[1170,896]],20);
+ pen([[600,320],[560,262],[626,214],[590,150]],17);pen([[748,312],[706,244],[778,196],[738,118]],17);pen([[894,320],[854,262],[920,214],[884,150]],17);
+ pen([[610,640],[604,712],[668,762],[748,768],[828,758],[884,708],[876,636]],34);x.save();x.translate(744,618);x.rotate(.78);x.fillRect(-21,-21,42,42);x.restore();
+ const im=x.getImageData(0,0,w,h),d=im.data;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,L=(.97-.34*(i/w)*(.4+.6*j/h)-.16*Math.max(0,1-Math.hypot(i-1340,j-980)/620))*(1+(rnd()-.5)*.055);for(let q=0;q<3;q++)d[k+q]=Math.min(255,(d[k+q]*.93+8)*L*[1,.965,.885][q])}x.putImageData(im,0,0);return c}
+orig=demo();use(orig);
+window.__v={load,get res(){return res},svgText,setMode};
+}
+</script>
+</body></html>
