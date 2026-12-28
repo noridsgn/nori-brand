@@ -1,7 +1,7 @@
 // محرك «رسمتك فيكتور» — كل الشغل بجهاز المستخدم، بدون أي مكتبة.
 // trace({data,width,height}, opts) → {w,h,layers:[{color,d,nodes}],nodes}
 let KEEP = null; // آخر أشكال طلعناها: تغيير عدد النقاط يعيد الرسم منها بدون ما يعيد كل الشغل
-function trace(img, o) {
+function trace(img, o, tick = () => {}) {
   if (!img) img = KEEP.img;
   const W = img.width, H = img.height, N = W * H; let px = img.data;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -129,9 +129,13 @@ function trace(img, o) {
     }
     return { d: d + 'Z', nodes };
   }
-  const minArea = 6 + o.clean * o.clean * N * 0.0002; let specks = 0;
+  let specks = 0;
   function shape(f, color) {
-    let L = []; for (const P of contours(f)) { const A = Math.abs(area(P)); if (A < minArea) { if (A > 1.5) specks++; continue; } L.push([A, P]); }
+    let L = contours(f).map(P => [area(P), P]).filter(l => Math.abs(l[0]) > 1.5), top = 0; for (const [A] of L) if (Math.abs(A) > Math.abs(top)) top = A;
+    // البقعة أصغر من سماكة القلم. نقطة الحرف قد القلم أو أكبر، فما تنشال
+    let net = 0, per = 0; for (const [A, P] of L) if (Math.abs(A) > Math.abs(top) * .04) { net += A * Math.sign(top); for (let i = 0, n = P.length; i < n; i += 2) { const j = (i + 2) % n; per += Math.hypot(P[i] - P[j], P[i + 1] - P[j + 1]); } }
+    const pen = per ? 2 * net / per : 0, spot = !o.clean ? 6 : Math.max(8, o.colors > 1 ? N * .00005 : Math.min(N * .00012, (pen * .62) ** 2 * .785));
+    L = L.filter(([A]) => { const ok = Math.abs(A) >= (A * top > 0 ? spot : Math.max(6, spot / 3)); if (!ok) specks++; return ok; }).map(([A, P]) => [Math.abs(A), P]);
     if (L.length > 3000) { L.sort((a, b) => b[0] - a[0]); specks += L.length - 3000; L = L.slice(0, 3000); } // صورة مو رسمة: ما نخلي الجهاز يعلّق
     return L.length ? { color, loops: L.map(x => x[1]) } : null;
   }
@@ -175,6 +179,7 @@ function trace(img, o) {
 
   // ---------- لون واحد: حبر على ورقة ----------
   function ink() {
+    tick('أقرا الضوء والظل', .2);
     // PNG شفاف: نحطه على خلفية عكس لونه (شعار أبيض على أسود، والباقي على أبيض)
     let holes = 0, op = 0, sumL = 0; for (let i = 0; i < N; i++) { const a = px[i * 4 + 3]; if (a < 250) holes++; if (a > 128) { op++; sumL += px[i * 4] * .299 + px[i * 4 + 1] * .587 + px[i * 4 + 2] * .114; } }
     if (holes > N * .005) { const bg = op && sumL / op > 190 ? 0 : 255, q = new Uint8ClampedArray(N * 4); for (let i = 0; i < N; i++) { const a = px[i * 4 + 3] / 255; for (let c = 0; c < 3; c++) q[i * 4 + c] = px[i * 4 + c] * a + bg * (1 - a); q[i * 4 + 3] = 255; } px = q; }
@@ -199,6 +204,7 @@ function trace(img, o) {
     for (let y = 0; y < H; y++) { const fy = clamp(y / S - .5, 0, bh - 1), y0 = fy | 0, y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0; for (let x = 0; x < W; x++) { const fx = clamp(x / S - .5, 0, bw - 1), x0 = fx | 0, x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
       const b = (g[y0 * bw + x0] * (1 - tx) + g[y0 * bw + x1] * tx) * (1 - ty) + (g[y1 * bw + x0] * (1 - tx) + g[y1 * bw + x1] * tx) * ty; f[y * W + x] = clamp(1 - v[y * W + x] / Math.max(b, .08), 0, 1); } }
     f = lightBlur(f, 0.7 + o.smooth * 1.1);
+    tick('أفصل الحبر عن الورقة', .5);
     // العتبة: Otsu
     const hist = new Float64Array(256); for (let i = 0; i < N; i++) hist[(f[i] * 255) | 0]++;
     let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i]; let wB = 0, sB = 0, best = -1, th = 90; for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = N - wB; if (!wF) break; sB += i * hist[i]; const m = sB / wB - (sum - sB) / wF, q = wB * wF * m * m; if (q > best) { best = q; th = i; } }
@@ -207,11 +213,13 @@ function trace(img, o) {
     if (!w1 || (s1 / w1 - s0 / w0) / 255 < .13) return [];
     const t = clamp(th / 255, .1, .7) * (1 - .55 * o.weight); for (let i = 0; i < N; i++) f[i] -= t;
     if (o.edges) dropEdges(f);
+    tick('ألقط أطراف الخطوط', .7);
     const s = shape(f, o.color || '#111111'); return s ? [s] : [];
   }
 
   // ---------- ألوان: أيقونة أو شعار ----------
   function flat() {
+    tick('ألقط الألوان', .15);
     let rough = 0, cnt = 0; for (let i = 4; i < N * 4 - 8; i += 44) { rough += Math.abs(px[i] * 2 - px[i - 4] - px[i + 4]); cnt++; }
     if (rough / cnt > 5) { const q = new Uint8ClampedArray(px); for (let c = 0; c < 3; c++) { const s = new Float32Array(N); for (let i = 0; i < N; i++) s[i] = px[i * 4 + c]; const b = lightBlur(s, 2.2); for (let i = 0; i < N; i++) q[i * 4 + c] = b[i]; } px = q; }
     const K = o.colors, pts = [], lab = i => [px[i * 4], px[i * 4 + 1], px[i * 4 + 2]], step = Math.max(1, (N / 12000) | 0);
@@ -235,12 +243,12 @@ function trace(img, o) {
     let bg = 0; e.forEach((v, k) => { if (v > e[bg]) bg = k; }); const hex = c => '#' + c.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
     const order = C.map((_, k) => k).filter(k => n[k] && (o.keepBg || k !== bg)).sort((a, b) => n[b] - n[a]), L = [];
     // كل لون ينرسم ومعاه اللي فوقه، عشان ما تطلع فراغات بين الألوان
-    order.forEach((k, i) => { if (o.keepBg && k === bg) { L.push({ color: hex(C[k]), d: `M0 0H${W}V${H}H0Z`, nodes: 4, count: 1 }); return; } const up = new Set(order.slice(i)); let f = new Float32Array(N); for (let j = 0; j < N; j++) f[j] = up.has(id[j]) ? 1 : 0; f = lightBlur(f, 1.4 + o.smooth * 1.2); for (let j = 0; j < N; j++) f[j] -= .5 - o.weight * .3; const s = shape(f, hex(C[k])); if (s) L.push(s); });
+    order.forEach((k, i) => { tick('أرسم كل لون بروحه', .4 + .45 * i / order.length); if (o.keepBg && k === bg) { L.push({ color: hex(C[k]), d: `M0 0H${W}V${H}H0Z`, nodes: 4, count: 1 }); return; } const up = new Set(order.slice(i)); let f = new Float32Array(N); for (let j = 0; j < N; j++) f[j] = up.has(id[j]) ? 1 : 0; f = lightBlur(f, 1.4 + o.smooth * 1.2); for (let j = 0; j < N; j++) f[j] -= .5 - o.weight * .3; const s = shape(f, hex(C[k])); if (s) L.push(s); });
     found = order.length; return L;
   }
 
   let found = 1;
-  if (img !== KEEP?.img || !o.refit) { const shapes = o.colors > 1 ? flat() : ink(); KEEP = { img: { width: W, height: H, data: px }, shapes, specks, found }; KEEP.min = total(build(shapes, 0)); KEEP.max = total(build(shapes, 1)); }
+  if (img !== KEEP?.img || !o.refit) { const shapes = o.colors > 1 ? flat() : ink(); KEEP = { img: { width: W, height: H, data: px }, shapes, specks, found }; tick('أحوّلها لمنحنيات', .88); KEEP.min = total(build(shapes, 0)); KEEP.max = total(build(shapes, 1)); }
   const layers = build(KEEP.shapes, o.detail ?? .55);
   return { w: W, h: H, layers, nodes: total(layers), min: KEEP.min, max: KEEP.max, specks: KEEP.specks, found: KEEP.found };
 }

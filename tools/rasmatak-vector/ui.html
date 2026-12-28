@@ -1,58 +1,92 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
 <title>رسمتك فيكتور</title>
-<meta name="claude:search" content="أداة بالكويتي تحوّل صورة رسمة على ورقة أو خط باليد أو أيقونة إلى ملف فيكتور SVG. الواحد يرفع الصورة، يقص الورقة، ويشوف قبل وبعد وينزّل SVG أو PNG شفاف. خلفية سوداء ولون ذهبي. تشبه image trace وvectorizer.">
+<meta name="claude:search" content="أداة بالكويتي تحوّل صورة رسمة على ورقة أو خط باليد أو أيقونة إلى ملف فيكتور SVG. الواحد يرفع الصورة، يقص الورقة، يتحكم بعدد النقاط، ويشوف قبل وبعد وينزّل SVG أو PNG شفاف. خلفية سوداء فيها منحنيات ذهبية تتحرك، وأزرار زجاجية تكسر اللي وراها. تشبه image trace وvectorizer.">
 <meta name="description" content="صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور. مجاني وبدون تسجيل، والصورة ما تطلع من جهازك.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--black:#0C0C0E;--panel:#17171A;--line:#2E2E33;--ivory:#F2F0EB;--ash:#A3A09A;--gold:#E6B84C}
+:root{color-scheme:dark;--black:#0C0C0E;--ivory:#F2F0EB;--ash:#B9B5AD;--gold:#E6B84C}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--black);color:var(--ivory);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html{background:var(--black)}
+body{margin:0;position:relative;min-height:100vh;color:var(--ivory);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+#bg{position:absolute;inset:0 0 auto;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 button,input,label.btn{font:inherit;color:inherit}
-button,.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
-button:disabled{opacity:.45;cursor:default}
-.gold,label.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:700}
+button,.btn{min-height:52px;padding:0 18px;border-radius:18px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:500;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.7,.2,1)}
+button:active:not(:disabled),.btn:active{transform:scale(.975)}
+button:disabled{cursor:default;color:#8d8a84}
+.gold,label.btn.gold{color:#141008!important;font-weight:700}
+.i{flex:none}
+.nogl .g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.nogl .g.gold{background:var(--gold)}
+.nogl body{background:radial-gradient(900px 600px at 85% 0,#3a2d12,transparent),var(--black)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:#45454B}
-input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#45454B}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ivory);border:0}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ivory);border:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer;--p:50%;--t:linear-gradient(to left,var(--gold) var(--p),rgba(255,255,255,.22) var(--p));touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:var(--t)}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--t)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10.5px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 28%,#fff,#e4dfd3 60%,#bdb6a6);box-shadow:0 3px 10px rgba(0,0,0,.55),inset 0 -1px 1px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 28%,#fff,#e4dfd3 60%,#bdb6a6);box-shadow:0 3px 10px rgba(0,0,0,.55)}
+input[type=range]:disabled{opacity:.4}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{max-width:1240px;margin:0 auto;padding:20px 16px 14px;display:flex;flex-wrap:wrap;align-items:end;gap:8px 28px}
-header h1{margin:0;font-size:clamp(32px,5.4vw,48px);line-height:1.15;font-weight:700}
-header p{margin:0;color:var(--ash);flex:1 1 280px;max-width:52ch;padding-bottom:5px}
-header a{color:var(--gold);text-decoration:none;font-weight:700;padding:8px 0}
-main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-.stagewrap{position:relative}
-#stage{position:relative;height:min(68vh,680px);min-height:360px;border-radius:18px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-#stage.drop{box-shadow:0 0 0 3px var(--gold)}
+header{max-width:1360px;margin:0 auto;padding:22px 24px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 30px}
+header h1{margin:0;line-height:0;font-size:0}.logo{display:block;height:clamp(66px,6.6vw,88px);width:auto;max-width:100%;overflow:visible;color:var(--ivory)}
+header p{margin:0;flex:1 1 260px;max-width:46ch;font-size:17px;line-height:1.5}
+header a{color:var(--ivory);text-decoration:none;font-weight:700;padding:10px 0}
+main{max-width:1360px;margin:0 auto;padding:0 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px;align-items:start}
+#stage{position:relative;height:calc(100vh - 262px);min-height:430px;max-height:820px;border-radius:26px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14)}
+#stage.drop{box-shadow:0 0 0 4px var(--gold)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #world>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #after{background:#fff}
 #after.clear{background:repeating-conic-gradient(#e4e4e4 0 25%,#fff 0 50%) 0 0/24px 24px}
-#split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;border:0;background:none;padding:0;border-radius:0;min-height:0}
-#split::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--black)}
-#split i{position:relative;width:44px;height:44px;border-radius:50%;background:var(--black);color:var(--gold);display:grid;place-items:center;font-style:normal}
-.tag{position:absolute;top:14px;padding:3px 12px;border-radius:99px;background:rgba(12,12,14,.86);font-size:14px;pointer-events:none}
-#tagA{right:14px}#tagB{left:14px;color:var(--gold)}
-#busy{position:absolute;inset:auto 0 0;height:4px;background:var(--gold);transform-origin:right;animation:load 1s ease-in-out infinite}
-@keyframes load{0%{transform:scaleX(0)}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-.under{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px 14px;align-items:center;padding:12px 2px 0}
-.under output{color:var(--ash);font-variant-numeric:tabular-nums}
-#msg{margin:10px 2px 0;color:var(--ash);min-height:26px}
-.corner{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid var(--gold);background:rgba(12,12,14,.35);padding:0;min-height:0;touch-action:none;cursor:move}
+.lens{background:rgba(18,17,15,.66);-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.22),inset 0 0 12px rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.28);color:#fff}
+#split{position:absolute;top:0;bottom:0;width:56px;margin-left:-28px;cursor:ew-resize;touch-action:none;padding:0;border-radius:0;min-height:0;transition:none;transform:none}
+#split::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:#141416}
+#split i{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.tag{position:absolute;top:16px;padding:4px 16px;border-radius:99px;font-size:15px;font-weight:500;pointer-events:none}
+#tagA{right:16px}#tagB{left:16px}
+.under{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px 16px;align-items:center;padding:16px 0 0}
+#msg{margin:10px 4px 0;min-height:26px;color:var(--ivory)}
+.corner{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:3px solid var(--gold);background:rgba(12,12,14,.3);padding:0;min-height:0;touch-action:none;cursor:move}
 #cropsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#cropbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px}#cropbar button{flex:1;min-height:50px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#stage{height:52vh;min-height:320px}header{padding-top:14px}}
-@media(max-width:520px){.under{grid-template-columns:auto minmax(0,1fr)}.under button{padding:0 10px}}
-</style>
+#cropbar{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px}#cropbar button{flex:1;min-height:54px}#cropok{background:var(--gold)}
+/* اللودنق: الماسح يمشي على الرسمة، والقلم يرسم منحنى قد ما خلص من الشغل */
+#busy{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;visibility:hidden}
+#busy.on{opacity:1;visibility:visible}
+#scan{position:absolute;inset:0;animation:scan 1.5s cubic-bezier(.6,0,.4,1) infinite alternate}
+#scan::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--gold);box-shadow:0 0 22px 5px rgba(230,184,76,.75)}
+#scan::after{content:"";position:absolute;top:0;bottom:0;right:100%;width:160px;background:linear-gradient(to left,rgba(230,184,76,.34),transparent)}
+#busy:not(.scan) #scan{display:none}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(100%)}}
+#pill{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 24px 12px 20px;border-radius:24px;white-space:nowrap;background:rgba(16,15,14,.74)}
+#pill b{display:block;font-size:17px;line-height:1.4}#pill span{font-variant-numeric:tabular-nums;font-size:14px;color:#ddd8cc}
+aside{display:grid;gap:14px}
+.up{display:grid;grid-template-columns:1fr auto;gap:12px}.up .btn,.up button{min-height:62px}.up .btn{font-size:20px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}.up label:focus-within,.tog:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:20px;padding:5px}
+.seg .th{position:absolute;top:5px;bottom:5px;right:5px;width:calc(50% - 5px);border-radius:15px;transition:transform .42s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
+.seg.two .th{transform:translateX(-100%)}
+.seg button{position:relative;border-radius:15px;line-height:1.3;padding:8px;min-height:46px}.seg button[aria-pressed=true]{font-weight:700;color:#141008}
+.big{border-radius:24px;padding:14px 20px 10px}.big>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.big label{font-weight:500;font-size:17px}
+.big output{font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:12px;flex-direction:row-reverse}.big output small{font-size:18px;color:var(--gold)}.big .ends{font-size:14px;color:var(--ash)}
+.ctl{display:grid;gap:2px;padding:0 4px}
+.row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 2.6em;align-items:center;gap:0 14px}.row output{font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw input[type=color]{width:46px;height:46px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.55);overflow:hidden}
+.sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.togs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;padding:0 14px;white-space:nowrap;border-radius:18px;cursor:pointer;font-weight:500;-webkit-tap-highlight-color:transparent}
+.tog input{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:28px;margin:0;border-radius:28px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;transition:background .25s;outline:0}
+.tog input::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#f4f1ea;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
+.tog input:checked{background:var(--gold)}.tog input:checked::after{transform:translateX(-18px)}
+.save{display:grid;grid-template-columns:1fr 1fr;gap:12px}.save .gold{grid-column:1/-1;min-height:64px;font-size:21px}
+#pts[aria-pressed=true]{color:#141008;font-weight:700}
+@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding-inline:16px}header{padding-inline:16px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:50vh;min-height:330px}header{padding-top:16px}.logo{height:72px}}
+@media(max-width:560px){.under{grid-template-columns:1fr 1fr}.under label{display:none}.under input{grid-column:1/-1}.under button{padding:0 8px}header a{position:absolute;opacity:0;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas>
 <header>
-  <h1>رسمتك فيكتور</h1>
+  <h1 aria-label="رسمتك فيكتور">__TITLE__</h1>
   <p>صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.</p>
   <a href="https://noridsgn.com">نوري | NORI</a>
 </header>
@@ -60,46 +94,30 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;grid-templa
   <div class="stagewrap">
     <div id="stage" dir="ltr">
       <div id="world"><canvas id="before"></canvas><div id="after"></div></div>
-      <span class="tag" id="tagA" dir="rtl">فيكتور</span><span class="tag" id="tagB" dir="rtl">الصورة</span>
-      <button id="split" type="button" role="slider" aria-label="قارن الصورة بالفيكتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M15 1l6 6-6 6"/></svg></i></button>
+      <span class="tag lens" id="tagA" dir="rtl">فيكتور</span><span class="tag lens" id="tagB" dir="rtl">الصورة</span>
+      <button id="split" type="button" role="slider" aria-label="قارن الصورة بالفيكتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="lens"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M15 1l6 6-6 6"/></svg></i></button>
       <div id="crop" hidden style="position:absolute;inset:0"><svg id="cropsvg"></svg>
         <button class="corner" type="button" aria-label="الزاوية 1"></button><button class="corner" type="button" aria-label="الزاوية 2"></button><button class="corner" type="button" aria-label="الزاوية 3"></button><button class="corner" type="button" aria-label="الزاوية 4"></button>
-        <div id="cropbar" dir="rtl"><button type="button" class="gold" id="cropok">قص وعدّل الميلان</button><button type="button" id="cropno">إلغاء</button></div></div>
-      <div id="busy" hidden></div>
+        <div id="cropbar" dir="rtl"><button type="button" class="gold" id="cropok">قص وعدّل الميلان</button><button type="button" id="cropno" class="lens">إلغاء</button></div></div>
+      <div id="busy" dir="rtl"><div id="scan" dir="ltr"></div><div id="pill" class="lens"><svg width="76" height="40" viewBox="0 0 76 40" fill="none" stroke-linecap="round"><path d="M6 32C18 -14 40 60 70 8" stroke="rgba(255,255,255,.25)" stroke-width="2.5"/><path id="ink" d="M6 32C18 -14 40 60 70 8" stroke="#E6B84C" stroke-width="3.5"/><rect x="2.5" y="28.5" width="7" height="7" fill="#fff"/><rect id="nib" x="-4.5" y="-4.5" width="9" height="9" fill="#fff"/></svg><div><b id="step">أفتح الصورة</b><span id="pct">0%</span></div></div></div>
     </div>
-    <div class="under"><label for="zoom">تكبير</label><input type="range" id="zoom" min="0" max="100" value="0"><button type="button" id="play">ارسمها من يديد</button><button type="button" id="pts" aria-pressed="false">شوف النقاط</button></div>
+    <div class="under"><label for="zoom">تكبير</label><input type="range" id="zoom" min="0" max="100" value="0"><button type="button" id="play" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19C7 5 15 23 21 6"/><path d="M18 5l3 1-1 3"/></svg>ارسمها من يديد</button><button type="button" id="pts" class="g lit" aria-pressed="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17C8 6 16 6 19 17"/><path d="M3 15h4v4H3zM17 15h4v4h-4zM10 6h4v4h-4z" fill="currentColor"/></svg>شوف النقاط</button></div>
     <p id="msg" role="status">هذي رسمة مثال سويناها احنا. ارفع رسمتك وبتتبدّل.</p>
   </div>
-  <style>
-  aside{display:grid;gap:18px}
-  .up{display:grid;grid-template-columns:1fr auto;gap:10px}.up .btn{min-height:56px;font-size:18px}
-  .up input{position:absolute;opacity:0;width:1px;height:1px}.up label:focus-within{outline:3px solid var(--gold);outline-offset:3px}
-  .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;padding:4px;background:var(--panel)}
-  .seg button{border:0;background:none;border-radius:10px;line-height:1.3;padding:8px}.seg button[aria-pressed=true]{background:var(--ivory);color:var(--black);font-weight:700}
-  .row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.4em;align-items:center;gap:0 12px}.row output{font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
-  .big{border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px;background:var(--panel)}.big div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.big output{font-size:28px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.big output small{font-size:16px;color:var(--gold);margin-inline:10px}.big .ends{color:var(--ash);font-size:14px}
-  .ctl{display:grid;gap:8px}
-  .sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .sw input[type=color]{width:46px;height:46px;border:2px solid var(--line);border-radius:12px;padding:3px;background:none;cursor:pointer}
-  .chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--gold)}
-  .save{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save .gold{grid-column:1/-1;min-height:58px;font-size:19px}
-  #pts[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-  </style>
   <aside>
-    <div class="up"><label class="btn gold">ارفع رسمتك<input type="file" id="file" accept="image/*"></label><button type="button" id="cropbtn">قص الورقة</button></div>
-    <div class="seg" role="group" aria-label="نوع الصورة"><button type="button" id="mInk" aria-pressed="true">رسمة أو خط</button><button type="button" id="mFlat" aria-pressed="false">أيقونة ملونة</button></div>
-    <div class="big"><div><label for="detail">نقاط الفيكتور</label><output id="oDetail" for="detail">0</output></div>
+    <div class="up"><label class="btn gold g"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>ارفع رسمتك<input type="file" id="file" accept="image/*"></label><button type="button" id="cropbtn" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>قص الورقة</button></div>
+    <div class="seg g" id="seg" role="group" aria-label="نوع الصورة"><i class="th g gold"></i><button type="button" id="mInk" aria-pressed="true">رسمة أو خط</button><button type="button" id="mFlat" aria-pressed="false">أيقونة ملونة</button></div>
+    <div class="big g"><div><label for="detail">نقاط الفيكتور</label><output id="oDetail" for="detail" dir="ltr">0</output></div>
       <input type="range" id="detail" min="0" max="100" value="55" aria-describedby="ends"><div class="ends" id="ends"><span id="eMin"></span><span id="eMax"></span></div></div>
     <div class="ctl">
       <div class="row" id="kRow" hidden><label for="colors">عدد الألوان</label><input type="range" id="colors" min="2" max="16" value="5"><output id="oColors" for="colors">5</output></div>
       <div class="row"><label for="smooth">النعومة</label><input type="range" id="smooth" min="0" max="100" value="35"><output id="oSmooth" for="smooth">35</output></div>
-      <div class="row"><label for="weight">سماكة الخط</label><input type="range" id="weight" min="-100" max="100" value="0"><output id="oWeight" for="weight">0</output></div>
-      <div class="row"><label for="clean">شيل البقع</label><input type="range" id="clean" min="0" max="100" value="45"><output id="oClean" for="clean">45</output></div>
+      <div class="row"><label for="weight">سماكة الخط</label><input type="range" id="weight" min="-100" max="100" value="0"><output id="oWeight" for="weight" dir="ltr">0</output></div>
+      <div class="row" style="grid-template-columns:6.4em 1fr;min-height:50px"><span id="swl">اللون</span><span id="sws" class="sw"></span></div>
     </div>
-    <div class="ctl"><div class="sw"><span id="swl">اللون</span><span id="sws" class="sw"></span></div>
-      <label class="chk" id="edgeRow"><input type="checkbox" id="edges" checked>شيل اللي لازق بطرف الصورة</label>
-      <label class="chk" id="bgRow" hidden><input type="checkbox" id="keepBg">خل لون الخلفية</label></div>
-    <div class="save"><button type="button" class="gold" id="svg">نزّل SVG</button><button type="button" id="png">PNG شفاف</button><button type="button" id="copy">انسخ الكود</button></div>
+    <div class="togs"><label class="tog g">شيل البقع<input type="checkbox" id="clean" role="switch" checked></label>
+      <label class="tog g" id="edgeRow">شيل الأطراف<input type="checkbox" id="edges" role="switch" checked></label><label class="tog g" id="bgRow" hidden>خل الخلفية<input type="checkbox" id="keepBg" role="switch"></label></div>
+    <div class="save"><button type="button" class="gold g" id="svg"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>نزّل SVG</button><button type="button" id="png" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg>PNG شفاف</button><button type="button" id="copy" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>انسخ الكود</button></div>
   </aside>
 </main>
 <script id="engine">
@@ -113,19 +131,29 @@ const say=t=>$('msg').textContent=t,ctx=c=>c.getContext('2d',{willReadFrequently
 const nf=n=>n.toLocaleString('en');
 
 /* التحويل بخيط ثاني عشان الصفحة ما توقف */
-let W=null;try{W=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{img,o}=e.data;try{postMessage({r:trace(img,o)})}catch(x){postMessage({err:String(x)})}}'],{type:'text/javascript'})))}catch{}
+let W=null;try{W=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{img,o}=e.data;try{postMessage({r:trace(img,o,(s,p)=>postMessage({s,p}))})}catch(x){postMessage({err:String(x)})}}'],{type:'text/javascript'})))}catch{}
+/* اللودنق: خطوات صجية من المحرك، مو عداد وهمي */
+const L={p:0,t:0,on:false,at:0,raf:0,wait:0},ink=$('ink'),len=ink.getTotalLength();ink.style.strokeDasharray=len;
+function paintLoad(){const now=performance.now(),dt=Math.min(120,now-(L.last||now));L.last=now;L.p+=(L.t-L.p)*(1-Math.exp(-dt/(L.t===1?70:150)));for(const s of L.steps)if(s[0]<=L.p+.12)$('step').textContent=s[1];const q=ink.getPointAtLength(len*L.p);ink.style.strokeDashoffset=len*(1-L.p);$('nib').setAttribute('transform',`translate(${q.x} ${q.y})`);$('pct').textContent=Math.round(L.p*100)+'%';L.raf=L.on?requestAnimationFrame(paintLoad):0}
+function loading(step,p,scan){if(!L.on){L.on=true;L.p=0;L.last=0;L.steps=[];$('step').textContent=step;L.at=performance.now();$('busy').classList.toggle('scan',!!scan);$('busy').classList.add('on');stage.setAttribute('aria-busy','true');cancelAnimationFrame(L.raf);paintLoad()}L.steps.push([p,step]);L.t=p}
+function loaded(){clearTimeout(L.wait);L.wait=0;L.on=false;$('busy').classList.remove('on');stage.removeAttribute('aria-busy')}
+let fresh=false,opening=false,reveal=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* بعد اللودنق: الستارة تنفتح من الصورة للفيكتور */
+function open_(){cancelAnimationFrame(reveal);if(calm.matches){cut=.5;place();return}const t0=performance.now(),go=t=>{const k=Math.min(1,(t-t0)/1100),e=1-(1-k)**3;cut=1-.5*e;place();if(k<1)reveal=requestAnimationFrame(go)};reveal=requestAnimationFrame(go)}
 let timer=0,flying=false,want=null;const later=()=>{clearTimeout(timer);timer=setTimeout(run,90)};
-const opts=()=>{const v=i=>+$(i).value/100;return{colors:mode==='ink'?1:+$('colors').value,smooth:v('smooth'),weight:v('weight'),clean:v('clean'),detail:v('detail'),edges:$('edges').checked,keepBg:$('keepBg').checked,color:inkColor}};
+const opts=()=>{const v=i=>+$(i).value/100;return{colors:mode==='ink'?1:+$('colors').value,smooth:v('smooth'),weight:v('weight'),clean:$('clean').checked?.45:0,detail:v('detail'),edges:$('edges').checked,keepBg:$('keepBg').checked,color:inkColor}};
 function run(refit){if(!src)return;refit=refit===true&&res&&want!=='full';want=refit?'refit':'full';if(!flying)send()}
-function send(){const kind=want;want=null;flying=true;const o=opts();let img=null;if(kind==='refit')o.refit=true;else{const im=ctx(src).getImageData(0,0,src.width,src.height);img={data:im.data,width:im.width,height:im.height};$('busy').hidden=false}
- if(W){W.onmessage=e=>done(e.data);W.onerror=()=>{W=null;want='full';send()};W.postMessage({img,o})}else setTimeout(()=>{try{done({r:trace(img,o)})}catch(x){done({err:x})}},10)}
-function done({r,err}){flying=false;if(want){send();if(want==='full')return}else $('busy').hidden=true;if(err){res=null;say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();count();
+function send(){const kind=want;want=null;flying=true;const o=opts();let img=null;if(kind==='refit')o.refit=true;else{const im=ctx(src).getImageData(0,0,src.width,src.height);img={data:im.data,width:im.width,height:im.height};if(!fresh&&!L.on&&!L.wait)L.wait=setTimeout(()=>{L.wait=0;if(flying)loading(L.s||'أعدّلها',L.q||.3)},320)}
+ if(W){W.onmessage=e=>{const d=e.data;if(d.s){L.s=d.s;L.q=d.p;if(L.on)loading(d.s,d.p)}else done(d)};W.onerror=()=>{W=null;want='full';send()};W.postMessage({img,o})}else setTimeout(()=>{try{done({r:trace(img,o)})}catch(x){done({err:x})}},10)}
+function done(m){if(fresh&&!want){const left=950-(performance.now()-L.at);L.steps.push([1,'جاهزة']);L.t=1;if(left>0&&!calm.matches){setTimeout(()=>finish(m),left);return}}finish(m)}
+function finish({r,err}){flying=false;if(want){send();if(want==='full')return}else{if(!opening)loaded();if(fresh){fresh=false;open_()}}if(err){res=null;say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();count();
  const bad=!r.layers.length;for(const i of['svg','png','copy','play','pts','detail'])$(i).disabled=bad;
  if(bad)say(mode==='ink'?'ما لقيت رسمة واضحة. قرّب الصورة، أو زيد «سماكة الخط»، أو شيل علامة «شيل اللي لازق بطرف الصورة».':'ما لقيت ألوان غير الخلفية. زيد «عدد الألوان».');
- else say([sample?'هذي رسمة مثال سويناها احنا.':'جاهزة.',mode==='flat'&&r.found+($('keepBg').checked?0:1)<+$('colors').value?'لقيت بالصورة '+nf(r.found+($('keepBg').checked?0:1))+' ألوان بس، مع الخلفية.':'',r.specks?'شلت '+(r.specks===1?'بقعة وحدة':r.specks===2?'بقعتين':nf(r.specks)+(r.specks<11?' بقع':' بقعة'))+'.':''].filter(Boolean).join(' '))}
+ else say([sample?'هذي رسمة مثال سويناها احنا.':'جاهزة.',mode==='flat'&&r.found+($('keepBg').checked?0:1)<+$('colors').value?'لقيت بالصورة '+nf(r.found+($('keepBg').checked?0:1))+' ألوان بس، مع الخلفية.':'',r.specks&&$('clean').checked?'شلت '+(r.specks===1?'بقعة وحدة':r.specks===2?'بقعتين':nf(r.specks)+(r.specks<11?' بقع':' بقعة'))+'.':''].filter(Boolean).join(' '))}
 let base=null;function count(){const o=$('oDetail');o.textContent=nf(res.nodes);if(base!==null&&res.nodes!==base){const s=document.createElement('small');s.dir='ltr';s.textContent=(res.nodes>base?'+':'−')+nf(Math.abs(res.nodes-base));o.append(s)}$('eMin').textContent='أقل شي '+nf(res.min);$('eMax').textContent='أدق شي '+nf(res.max)}
-$('detail').addEventListener('pointerdown',()=>{base=res?.nodes??null});$('detail').addEventListener('keydown',()=>{base??=res?.nodes??null});$('detail').oninput=()=>run(true);$('detail').addEventListener('blur',()=>{base=null});
-const nums=()=>{for(const[i,o]of[['colors','oColors'],['smooth','oSmooth'],['weight','oWeight'],['clean','oClean']]){const v=+$(i).value;$(o).textContent=i==='weight'&&v>0?'+'+v:v<0?'−'+-v:v}};
+$('detail').addEventListener('pointerdown',()=>{base=res?.nodes??null});$('detail').addEventListener('keydown',()=>{base??=res?.nodes??null});$('detail').oninput=()=>{fill();run(true)};$('detail').addEventListener('blur',()=>{base=null});
+const nums=()=>{for(const[i,o]of[['colors','oColors'],['smooth','oSmooth'],['weight','oWeight']]){const v=+$(i).value;$(o).textContent=i==='weight'&&v>0?'+'+v:v<0?'−'+-v:v}fill()};
+const fill=()=>{for(const e of document.querySelectorAll('input[type=range]'))e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')};
 
 const paths=()=>res.layers.map(l=>`<path fill="${l.color}" fill-rule="evenodd" d="${l.d}"/>`).join('');
 const svgText=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${res.w} ${res.h}" width="${res.w}" height="${res.h}">${paths()}</svg>`;
@@ -137,27 +165,28 @@ function swatches(){const box=$('sws');if(mode==='ink'){if(!box.firstChild||box.
  function add(k,v,f){const i=document.createElement('input');i.type='color';i.value=v;i.setAttribute('aria-label','غيّر اللون '+k);i.oninput=()=>f(i.value);box.append(i)}}
 
 /* العرض: تكبير وسحب ومقارنة */
-function fit(){if(!src)return;const w=stage.clientWidth,h=stage.clientHeight;view.fit=Math.min(w/src.width,h/src.height)*.96;world.style.width=src.width+'px';world.style.height=src.height+'px';$('zoom').value=0;view.s=view.fit;view.x=(w-src.width*view.s)/2;view.y=(h-src.height*view.s)/2;place()}
+function fit(){if(!src)return;const w=stage.clientWidth,h=stage.clientHeight;view.fit=Math.min(w/src.width,h/src.height)*.96;world.style.width=src.width+'px';world.style.height=src.height+'px';$('zoom').value=0;fill();view.s=view.fit;view.x=(w-src.width*view.s)/2;view.y=(h-src.height*view.s)/2;place()}
 function place(){const w=stage.clientWidth,h=stage.clientHeight,iw=src.width*view.s,ih=src.height*view.s,lim=(p,a,b)=>b<=a?(a-b)/2:Math.min(a*.5,Math.max(a*.5-b,p));view.x=lim(view.x,w,iw);view.y=lim(view.y,h,ih);
  world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;before.style.imageRendering=view.s>2.5?'pixelated':'auto';const x=cut*w;split.style.left=x+'px';split.setAttribute('aria-valuenow',Math.round(cut*100));after.style.clipPath=`inset(0 0 0 ${Math.max(0,(x-view.x)/view.s)}px)`;before.style.clipPath=`inset(0 ${Math.max(0,src.width-(x-view.x)/view.s)}px 0 0)`;$('tagB').hidden=cut<.12;$('tagA').hidden=cut>.88;if(showPts&&res)points()}
-function zoomTo(s,cx,cy){s=Math.min(view.fit*16,Math.max(view.fit,s));const k=s/view.s;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=s;$('zoom').value=Math.log(s/view.fit)/Math.log(16)*100;place()}
+function zoomTo(s,cx,cy){s=Math.min(view.fit*16,Math.max(view.fit,s));const k=s/view.s;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=s;$('zoom').value=Math.log(s/view.fit)/Math.log(16)*100;fill();place()}
 $('zoom').oninput=e=>zoomTo(view.fit*16**(e.target.value/100),stage.clientWidth/2,stage.clientHeight/2);
 stage.addEventListener('wheel',e=>{if(!src||!$('crop').hidden)return;e.preventDefault();const r=stage.getBoundingClientRect();zoomTo(view.s*Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 const P=new Map();let pinch=0;stage.addEventListener('pointerdown',e=>{if(!$('crop').hidden||e.target.closest('#split'))return;stage.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);pinch=0});
 stage.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];if(P.size===1){view.x+=q[0]-p[0];view.y+=q[1]-p[1];place()}P.set(e.pointerId,q);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=stage.getBoundingClientRect();if(pinch)zoomTo(view.s*d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d}});
 for(const t of['pointerup','pointercancel'])stage.addEventListener(t,e=>{P.delete(e.pointerId);pinch=0});
-split.addEventListener('pointerdown',e=>{split.setPointerCapture(e.pointerId);split.onpointermove=m=>{const r=stage.getBoundingClientRect();cut=Math.min(1,Math.max(0,(m.clientX-r.left)/r.width));place()}});split.addEventListener('pointerup',()=>split.onpointermove=null);split.addEventListener('pointercancel',()=>split.onpointermove=null);
+split.addEventListener('pointerdown',e=>{cancelAnimationFrame(reveal);split.setPointerCapture(e.pointerId);split.onpointermove=m=>{const r=stage.getBoundingClientRect();cut=Math.min(1,Math.max(0,(m.clientX-r.left)/r.width));place()}});split.addEventListener('pointerup',()=>split.onpointermove=null);split.addEventListener('pointercancel',()=>split.onpointermove=null);
 split.onkeydown=e=>{const d={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(d){cut=Math.min(1,Math.max(0,cut+d));place();e.preventDefault()}};
 const ro=new ResizeObserver(()=>{if(src&&$('crop').hidden)fit();else if(src)startCrop()});ro.observe(stage);
 
 /* «ارسمها»: الخط ينرسم وبعدها يتعبّى */
-$('play').onclick=()=>{const c0=cut;cut=0;place();const s=after.firstChild,all=[...s.querySelectorAll('path')];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+$('play').onclick=()=>{cancelAnimationFrame(reveal);cut=0;place();const s=after.firstChild,all=[...s.querySelectorAll('path')];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  all.forEach((p,i)=>{const col=p.getAttribute('fill'),subs=p.getAttribute('d').match(/M[^M]+/g)||[];p.style.opacity=0;subs.forEach((d,j)=>{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',d);q.setAttribute('fill','none');q.setAttribute('stroke',col);q.setAttribute('stroke-width',2/view.s);s.append(q);const L=q.getTotalLength();q.style.strokeDasharray=L;const a=q.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1500,delay:Math.min(700,j*60),easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});if(j===subs.length-1&&i===all.length-1)a.onfinish=()=>{all.forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:420}).onfinish=()=>{p.style.opacity=''});setTimeout(draw,460)}})})};
 $('pts').onclick=()=>{showPts=!showPts;$('pts').setAttribute('aria-pressed',showPts);draw()};
 
 /* الصورة */
-async function load(blob,n){try{let im;try{im=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{im=await new Promise((y,x)=>{const i=new Image;i.onload=()=>y(i);i.onerror=x;i.src=URL.createObjectURL(blob)})}
- const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,k=Math.min(1,2600/Math.max(w,h)),c=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));ctx(c).drawImage(im,0,0,c.width,c.height);sample=false;name=(n||'nori-vector').replace(/\.[^.]*$/,'').slice(0,60)||'nori-vector';orig=c;C=[];base=null;flatColors={};use(c);cut=.5;fit()}catch{say('ما قدرت أفتح هالملف. جرّب صورة JPG أو PNG.')}}
+const breathe=()=>new Promise(y=>setTimeout(y,40));
+async function load(blob,n){loaded();opening=true;loading('أفتح الصورة',.1,true);await breathe();try{let im;try{im=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{im=await new Promise((y,x)=>{const i=new Image;i.onload=()=>y(i);i.onerror=x;i.src=URL.createObjectURL(blob)})}
+ const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,k=Math.min(1,2600/Math.max(w,h)),c=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));ctx(c).drawImage(im,0,0,c.width,c.height);sample=false;name=(n||'nori-vector').replace(/\.[^.]*$/,'').slice(0,60)||'nori-vector';orig=c;C=[];base=null;flatColors={};opening=false;fresh=true;cut=1;use(c)}catch{opening=fresh=false;loaded();say('ما قدرت أفتح هالملف. جرّب صورة JPG أو PNG.')}}
 function use(c){let w=c.width,h=c.height,k=MAX/Math.max(w,h);if(k>1)k=Math.min(k,2.5);src=mk(Math.round(w*k),Math.round(h*k));const x=ctx(src);x.imageSmoothingQuality='high';x.drawImage(c,0,0,src.width,src.height);before.width=src.width;before.height=src.height;ctx(before).fillStyle='#fff';ctx(before).fillRect(0,0,src.width,src.height);ctx(before).drawImage(src,0,0);fit();run()}
 $('file').onchange=e=>{const f=e.target.files[0];if(f)load(f,f.name);e.target.value=''};
 addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(f)load(f)});
@@ -171,21 +200,21 @@ hs.forEach((b,i)=>{const mv=(X,Y)=>{C[i]=[Math.min(orig.width,Math.max(0,X)),Mat
 const endCrop=()=>{$('crop').hidden=true;after.hidden=split.hidden=false};
 $('cropbtn').onclick=()=>{if($('crop').hidden){startCrop();say('اسحب الدواير الـ 4 على زوايا الورقة.')}};
 $('cropno').onclick=()=>{endCrop();C=[];use(orig)};
-$('cropok').onclick=()=>{const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=Math.max(8,Math.round(Math.max(L(C[0],C[1]),L(C[3],C[2])))),h=Math.max(8,Math.round(Math.max(L(C[0],C[3]),L(C[1],C[2]))));
- const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=C,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1;if(Math.abs(D)<1){say('الزوايا فوق بعض. بعّدهم شوي.');return}const g=(sx*dy2-dx2*sy)/D,q=(dx1*sy-sx*dy1)/D,a=x1-x0+g*x1,b=x3-x0+q*x3,d=y1-y0+g*y1,e=y3-y0+q*y3;
+$('cropok').onclick=async()=>{const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=Math.max(8,Math.round(Math.max(L(C[0],C[1]),L(C[3],C[2])))),h=Math.max(8,Math.round(Math.max(L(C[0],C[3]),L(C[1],C[2]))));
+ const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=C,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1;if(Math.abs(D)<1){say('الزوايا فوق بعض. بعّدهم شوي.');return}opening=true;loading('أعدّل ميلان الورقة',.12,true);await breathe();opening=false;const g=(sx*dy2-dx2*sy)/D,q=(dx1*sy-sx*dy1)/D,a=x1-x0+g*x1,b=x3-x0+q*x3,d=y1-y0+g*y1,e=y3-y0+q*y3;
  const S=ctx(orig).getImageData(0,0,orig.width,orig.height),sw=orig.width,sh=orig.height,out=mk(w,h),O=ctx(out).createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=(i+.5)/w,v=(j+.5)/h,z=g*u+q*v+1,X=Math.min(sw-1.001,Math.max(0,(a*u+b*v+x0)/z-.5)),Y=Math.min(sh-1.001,Math.max(0,(d*u+e*v+y0)/z-.5)),m=X|0,n=Y|0,fx=X-m,fy=Y-n,k=(n*sw+m)*4,t=(j*w+i)*4;for(let c=0;c<4;c++)O.data[t+c]=(S.data[k+c]*(1-fx)+S.data[k+4+c]*fx)*(1-fy)+(S.data[k+sw*4+c]*(1-fx)+S.data[k+sw*4+4+c]*fx)*fy}
- ctx(out).putImageData(O,0,0);endCrop();use(out)};
+ ctx(out).putImageData(O,0,0);endCrop();fresh=true;cut=1;use(out)};
 
 /* الإعدادات */
-for(const i of['smooth','weight','clean','colors'])$(i).oninput=()=>{nums();base=null;later()};for(const i of['edges','keepBg'])$(i).onchange=()=>run();
-function setMode(m){mode=m;$('mInk').setAttribute('aria-pressed',m==='ink');$('mFlat').setAttribute('aria-pressed',m==='flat');$('kRow').hidden=$('bgRow').hidden=m==='ink';$('edgeRow').hidden=m!=='ink';$('swl').textContent=m==='ink'?'اللون':'الألوان';$('sws').textContent='';run()}
+for(const i of['smooth','weight','colors'])$(i).oninput=()=>{nums();base=null;later()};for(const i of['edges','keepBg','clean'])$(i).onchange=()=>{base=null;run()};
+function setMode(m){mode=m;$('seg').classList.toggle('two',m==='flat');$('mInk').setAttribute('aria-pressed',m==='ink');$('mFlat').setAttribute('aria-pressed',m==='flat');$('kRow').hidden=$('bgRow').hidden=m==='ink';$('edgeRow').hidden=m!=='ink';$('swl').textContent=m==='ink'?'اللون':'الألوان';$('sws').textContent='';run()}
 $('mInk').onclick=()=>setMode('ink');$('mFlat').onclick=()=>setMode('flat');
 
 /* التنزيل */
 const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
 async function save(filename,blob){const d=await dl;if(d){try{await d.save({filename,data:blob});say('نزل الملف: '+filename)}catch{say('ما تم التنزيل. تقدر تستخدم «انسخ الكود».')}return}const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('نزل الملف: '+filename)}
 $('svg').onclick=()=>save(name+'.svg',new Blob([svgText()],{type:'image/svg+xml'}));
-$('png').onclick=()=>{const k=4000/Math.max(res.w,res.h),c=mk(Math.round(res.w*k),Math.round(res.h*k)),x=c.getContext('2d');x.scale(k,k);for(const l of res.layers){x.fillStyle=l.color;x.fill(new Path2D(l.d),'evenodd')}c.toBlob(b=>b?save(name+'.png',b):say('الصورة كبيرة على هالجهاز. نزّل SVG.'),'image/png')};
+$('png').onclick=async()=>{loading('أجهّز صورة كبيرة',.6);await breathe();const k=4000/Math.max(res.w,res.h),c=mk(Math.round(res.w*k),Math.round(res.h*k)),x=c.getContext('2d');x.scale(k,k);for(const l of res.layers){x.fillStyle=l.color;x.fill(new Path2D(l.d),'evenodd')}c.toBlob(b=>{loaded();b?save(name+'.png',b):say('الصورة كبيرة على هالجهاز. نزّل SVG.')},'image/png')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(svgText());say('انتسخ كود الـ SVG.')}catch{say('المتصفح ما سمح بالنسخ. نزّل SVG.')}};
 
 /* رسمة المثال: كوب مرسوم بقلم على ورقة مصورة بالتلفون */
@@ -199,5 +228,8 @@ function demo(){const w=1500,h=1120,c=mk(w,h),x=ctx(c);let s=7;const rnd=()=>(s=
 nums();orig=demo();use(orig);
 window.__v={load,get res(){return res},svgText,setMode};
 }
+</script>
+<script>
+__GLASS__
 </script>
 </body></html>

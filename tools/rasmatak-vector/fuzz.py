@@ -22,9 +22,9 @@ const C=[
 ['صورة ملونة (مو أيقونة)',mk(1200,900,(x,w,h)=>px(x,w,h,(i,j)=>[127+120*Math.sin(i/90)+r()*30,127+110*Math.cos(j/70)+r()*30,127+100*Math.sin((i+j)/130)+r()*30])),'flat',''],
 ['لون واحد',mk(500,500,(x,w,h)=>{x.fillStyle='#e6b84c';x.fillRect(0,0,w,h)}),'flat','فاضي'],
 ['لوقو 3 ألوان وطلب 16',mk(700,500,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);['#d33','#2a7','#24c'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc(180+i*170,250,100,0,7);x.fill()})}),'flat16','3']];
-const out=[];for(const[n,c,m,want]of C){const ok=document.getElementById('colors');ok.value=m==='flat16'?16:5;__v.setMode(m.slice(0,4)==='flat'?'flat':'ink');const b=await new Promise(y=>c.toBlob(y,'image/png'));const old=__v.res,t=performance.now();await __v.load(b,n);await new Promise(y=>{const q=()=>(__v.res!==old&&document.getElementById('busy').hidden)||performance.now()-t>25000?y():setTimeout(q,20);setTimeout(q,80)});const R=__v.res;
+const out=[];for(const[n,c,m,want]of C){const ok=document.getElementById('colors');ok.value=m==='flat16'?16:5;__v.setMode(m.slice(0,4)==='flat'?'flat':'ink');const b=await new Promise(y=>c.toBlob(y,'image/png'));const old=__v.res,t=performance.now();await __v.load(b,n);await new Promise(y=>{const q=()=>(__v.res!==old&&!document.getElementById('busy').classList.contains('on'))||performance.now()-t>25000?y():setTimeout(q,20);setTimeout(q,80)});const R=__v.res;
  out.push([n,want,Math.round(performance.now()-t)+'ms','w'+R?.w+'x'+R?.h,'layers '+R?.layers.length,'shapes '+R?.layers.map(l=>l.count).join('/'),'nodes '+R?.nodes,'svg '+Math.round(__v.svgText().length/1024)+'KB',/NaN|Infinity|undefined/.test(__v.svgText())?'NAN!!':'ok',document.getElementById('msg').textContent.slice(0,60)])}
 return out}'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome');g=b.new_page(viewport={'width':1280,'height':900});g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/work/vec/index.html');g.wait_for_function("window.__v&&__v.res")
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--disable-3d-apis','--disable-gpu']);g=b.new_page(viewport={'width':1280,'height':900});g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/work/vec/index.html');g.wait_for_function("window.__v&&__v.res")
     for o in g.evaluate(JS,F): print(*o,sep=' | ')
