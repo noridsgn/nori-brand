@@ -1,5 +1,5 @@
 import re,os,shutil,subprocess
-S='/home/claude/nori-site';src=subprocess.check_output(['git','-C',S,'show','origin/main:index.html']).decode()
+S='/home/claude/nori-site';src=subprocess.check_output(['git','-C',S,'show','b3ba41f:index.html']).decode()
 T=S+'/tools';os.makedirs(T+'/vector',exist_ok=True)
 for f in('before.jpg','after.svg'):shutil.copy(f,T+'/vector/'+f)
 subprocess.run(['convert','og.png','-quality','88',T+'/vector/og.jpg'])
