@@ -32,7 +32,7 @@ def page(s):
     if s['n']==1: b='<div class="t1">5 خطوط عربية</div><div class="t2">تشيل<br>البوستر</div><div class="info"><div><div class="nm" style="font-weight:700">Rubbama</div><div class="fe">تصميم <bdi>Hey Porter!</bdi></div></div><div class="us"><b>التنزيل</b>مجاني من موقعهم الرسمي</div></div>'
     else:
         up=' style="bottom:226px"' if s['n']==5 else ''
-        b=f'<div class="w" style="font-family:\'{s["f"]}\';font-size:{s["sz"]}px;top:{s["y"]}px;transform:translateX({s.get("x",0)}px)">{s["w"]}</div><div class="info"{up}><div><div class="nm" style="font-weight:700;font-size:84px;font-family:{"Plex" if s["n"] in(2,3,4) else chr(39)+s["f"]+chr(39)}">{s["f"]}</div><div class="fe">{s["feel"]}</div></div><div class="us"><b>وين تستعمله؟</b>{s["use"]}</div></div>'
+        b=f'<div class="w" style="font-family:\'{s["f"]}\';font-size:{s["sz"]}px;top:{s["y"]}px;padding-right:{-2*s.get("x",0)}px">{s["w"]}</div><div class="info"{up}><div><div class="nm" style="font-weight:700;font-size:84px;font-family:{"Plex" if s["n"] in(2,3,4) else chr(39)+s["f"]+chr(39)}">{s["f"]}</div><div class="fe">{s["feel"]}</div></div><div class="us"><b>وين تستعمله؟</b>{s["use"]}</div></div>'
         if s['n']==5: b+='<div class="cta"><span>علّق «خطوط» وتوصلك روابطهم بالخاص</span></div>'
     return f'<meta charset=utf8><style>{CSS}</style>{bg}{sh}{top}{b}'
 if __name__=='__main__':
