@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
-<title>رسمتك فيكتور</title>
-<meta name="claude:search" content="أداة بالكويتي تحوّل صورة رسمة على ورقة أو خط باليد أو أيقونة إلى ملف فيكتور SVG. الواحد يرفع الصورة، يقص الورقة، يتحكم بعدد النقاط، ويشوف قبل وبعد وينزّل SVG أو PNG شفاف. واجهة هادية سودا بضوء ذهبي ناعم، وأزرار زجاجية تكسر اللي وراها، وزر يحوّل اللغة للإنجليزي. Sketch to vector converter in Arabic and English. تشبه image trace وvectorizer.">
+<title>رسمتك فيكتور | نوري</title>
 <meta name="description" content="صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور. مجاني وبدون تسجيل، والصورة ما تطلع من جهازك.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="website"><meta property="og:title" content="رسمتك فيكتور | نوري"><meta property="og:description" content="صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور. ببلاش وبدون تسجيل."><meta property="og:image" content="https://noridsgn.com/tools/vector/og.jpg"><meta property="og:url" content="https://noridsgn.com/tools/vector/"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://noridsgn.com/tools/vector/"><meta name="theme-color" content="#0C0C0E"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap">
 <style>
 :root{--dir:to left;color-scheme:dark;--black:#0C0C0E;--ivory:#F4EFE4;--ash:#C2B69F;--gold:#E6B84C}
 *{box-sizing:border-box;min-width:0}
@@ -15,10 +16,10 @@ button,input,label.btn{font:inherit;color:inherit}
 button,.btn{min-height:54px;padding:0 20px;border-radius:27px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:500;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.7,.2,1),color .3s}
 button:active:not(:disabled),.btn:active{transform:scale(.975)}
 button:disabled{cursor:default;color:#8d8a84}
-.gold,label.btn.gold{color:#1C1508!important;font-weight:600}
+.gold,label.btn.gold{color:var(--black)!important;font-weight:600}
 .i{flex:none}
-.nogl .g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.nogl .g.gold{background:var(--gold)}
-.nogl body{background:radial-gradient(900px 600px at 85% 0,#4a3512,transparent),radial-gradient(700px 600px at 5% 75%,#432a10,transparent),var(--black)}
+.nogl .g{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.16)}.nogl .g.gold,.nogl .th.g,.nogl .lit[aria-pressed=true]{background:var(--ivory)}
+.nogl body{background:radial-gradient(520px 520px at 14% 480px,rgba(230,184,76,.14),transparent),var(--black)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer;--p:50%;--t:linear-gradient(var(--dir),var(--gold) var(--p),rgba(255,236,200,.18) var(--p));touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--t)}
@@ -27,22 +28,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:0;background:#F4F1EB;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 input[type=range]:disabled{opacity:.4}
 [hidden]{display:none!important}
+#poster{position:absolute;inset:0;pointer-events:none;background:#fff}#poster img{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain}#poster .a{clip-path:inset(0 0 0 50%)}#poster .b{clip-path:inset(0 50% 0 0)}
 html[dir=ltr]{--dir:to right}html[dir=ltr] .seg.two .th{transform:translateX(100%)}html[dir=ltr] .tog input:checked::after{transform:translateX(18px)}
-header{max-width:1360px;margin:0 auto;padding:22px 24px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 30px}
-header h1{margin:0;font-size:clamp(34px,3.4vw,44px);line-height:1.3;font-weight:600}
-header p{margin:0;flex:1 1 260px;max-width:60ch;color:var(--ash)}
-#lang{min-height:46px;padding:0 20px;border-radius:23px;margin-inline-start:auto}
-header a{color:var(--ash);text-decoration:none;font-weight:500;padding:10px 0}
-main{max-width:1360px;margin:0 auto;padding:0 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px;align-items:start}
-#stage{position:relative;height:calc(100vh - 236px);min-height:430px;max-height:820px;border-radius:34px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.intro{max-width:1160px;margin:0 auto;padding:clamp(20px,3.4vh,40px) 0 20px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px 32px}
+.intro h1{margin:0;font-size:clamp(34px,4vw,52px);line-height:1.25;font-weight:700;view-transition-name:tool-title}
+.intro p{margin:0;color:var(--ash);max-width:44ch}
+main{max-width:1160px;margin:0 auto;padding:0 0 56px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+#stage{position:relative;height:clamp(430px,calc(100vh - 300px),700px);border-radius:26px;view-transition-name:tool-stage;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 20px 50px rgba(0,0,0,.28)}
 #stage.drop{box-shadow:0 0 0 4px var(--gold)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #world>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #after{background:#fff}
 #after.clear{background:repeating-conic-gradient(#e4e4e4 0 25%,#fff 0 50%) 0 0/24px 24px}
-.lens{background:rgba(38,29,14,.62);-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 0 10px rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.16);color:#fff}
+.lens{background:rgba(22,21,20,.62);-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 0 10px rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.16);color:#fff}
 #split{position:absolute;top:0;bottom:0;width:56px;margin-left:-28px;cursor:ew-resize;touch-action:none;padding:0;border-radius:0;min-height:0;transition:none;transform:none}
-#split::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:rgba(38,29,14,.6)}
+#split::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:rgba(22,21,20,.6)}
 #split i{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal}
 .tag{position:absolute;top:18px;padding:4px 16px;border-radius:99px;font-size:15px;font-weight:500;pointer-events:none}
 #tagA{right:18px}#tagB{left:18px}
@@ -59,7 +59,7 @@ main{max-width:1360px;margin:0 auto;padding:0 24px 30px;display:grid;grid-templa
 #scan::after{content:"";position:absolute;top:0;bottom:0;right:100%;width:160px;background:linear-gradient(to left,rgba(230,184,76,.28),transparent)}
 #busy:not(.scan) #scan{display:none}
 @keyframes scan{from{transform:translateX(0)}to{transform:translateX(100%)}}
-#pill{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 24px 12px 20px;border-radius:24px;white-space:nowrap;background:rgba(34,26,13,.8)}
+#pill{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 24px 12px 20px;border-radius:24px;white-space:nowrap;background:rgba(18,18,20,.82)}
 #pill b{display:block;font-size:17px;line-height:1.4}#pill span{font-variant-numeric:tabular-nums;font-size:14px;color:#ddd8cc}
 aside{display:grid;gap:14px}
 .up{display:grid;grid-template-columns:1fr auto;gap:12px}.up .btn,.up button{min-height:62px}.up .btn{font-size:19px}
@@ -67,11 +67,11 @@ aside{display:grid;gap:14px}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:29px;padding:5px}
 .seg .th{position:absolute;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:24px;transition:transform .45s cubic-bezier(.3,1.15,.4,1);pointer-events:none}
 .seg.two .th{transform:translateX(-100%)}
-.seg button{color:var(--ash);position:relative;border-radius:24px;line-height:1.3;padding:8px;min-height:46px}.seg button[aria-pressed=true]{color:var(--ivory)}
+.seg button{color:#C9C3B6;position:relative;border-radius:24px;line-height:1.3;padding:8px;min-height:46px}.seg button[aria-pressed=true]{color:var(--black);font-weight:600}
 .big{border-radius:30px;padding:16px 22px 12px}.big>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.big label{font-weight:500;font-size:17px}
-.big output{font-size:40px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:12px;flex-direction:row-reverse}.big output small{font-size:18px;color:var(--gold)}.big .ends{font-size:14px;color:var(--ash)}
+.big output{font-size:40px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:12px;flex-direction:row-reverse}.big output small{font-size:18px;color:var(--gold)}.big .ends{font-size:14px;color:#C9C3B6}
 .ctl{display:grid;gap:2px;padding:0 4px}
-.row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 2.6em;align-items:center;gap:0 14px}.row output{color:var(--ash);font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 2.6em;align-items:center;gap:0 14px}.row output{color:#C9C3B6;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
 .sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sw input[type=color]{width:46px;height:46px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.3);overflow:hidden}
 .sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
@@ -83,23 +83,74 @@ aside{display:grid;gap:14px}
 .save #png,.save #copy{padding:0 6px;white-space:nowrap;font-size:15.5px;gap:8px}
 #copy.ok{color:var(--gold);font-weight:600}.tick{stroke-width:2.6;stroke-dasharray:1;animation:tick .35s ease-out}@keyframes tick{from{stroke-dashoffset:1}}
 .save{display:grid;grid-template-columns:1fr 1fr;gap:12px}.save #svg{grid-column:1/-1;min-height:62px;font-size:19px;font-weight:600}
-#pts[aria-pressed=true]{color:#1C1508;font-weight:600}
-@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding-inline:16px}header{padding-inline:16px}}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:50vh;min-height:330px}header{padding-top:16px}}
-@media(max-width:560px){.under{grid-template-columns:1fr 1fr}.under label{display:none}.under input{grid-column:1/-1}.under button{padding:0 8px}header h1{flex:1 1 auto;font-size:32px}header p{order:3;flex-basis:100%}header a{display:none}#lang{padding:0 18px}}
+#pts[aria-pressed=true]{color:var(--black);font-weight:600}
+@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr) 330px;gap:18px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:50vh;min-height:330px}}
+@media(max-width:560px){.under{grid-template-columns:1fr 1fr}.under label{display:none}.under input{grid-column:1/-1}.under button{padding:0 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><canvas id="bg" aria-hidden="true"></canvas>
-<header>
-  <h1>رسمتك فيكتور</h1>
-  <p>صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.</p>
-  <a href="https://noridsgn.com">نوري | NORI</a>
-  <button type="button" id="lang" class="g" lang="en">English</button>
-</header>
+</style>
+<style>.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin-inline:auto}
+.label{font-family:var(--f-en);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.sub{display:block;color:var(--ash);font-family:var(--f-en);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}/* NAV */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(12,12,14,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.nav-logo svg{display:block;height:34px;width:auto}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:15px}
+.nav-links a:not(.btn){color:var(--ash);transition:color .2s}
+.nav-links a:not(.btn):hover{color:var(--ivory)}
+.lang{font-size:14px;color:var(--ash);padding:8px 4px;transition:color .2s}
+.lang:hover{color:var(--ivory)}
+.lang .ar-fixed{font-size:15px}
+.nav-in .btn{display:inline-flex;align-items:center;gap:10px;border-radius:8px;padding:10px 18px;font-weight:600;font-size:15px;transition:background .25s,box-shadow .25s,transform .25s var(--ease)}
+.nav-in .btn-fill{background:var(--ivory);color:var(--black)}
+.nav-in .btn-fill:hover{transform:translateY(-2px);box-shadow:0 10px 32px -6px var(--glow)}
+.nav-in .btn-line{box-shadow:inset 0 0 0 1px #3a3a3a;color:var(--ivory)}
+.nav-in .btn-line:hover{background:var(--charcoal);box-shadow:inset 0 0 0 1px var(--gold),0 0 24px -6px var(--glow)}
+.arr{display:inline-block;transition:transform .25s var(--ease)}
+.nav-in .btn:hover .arr{transform:translateX(-4px)}
+[dir="ltr"] .arr{transform:scaleX(-1)}
+[dir="ltr"] .btn:hover .arr{transform:scaleX(-1) translateX(-4px)}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:32px 40px;color:var(--ash);font-size:14px}
+footer svg{height:28px;width:auto}
+.legal{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.legal a{color:var(--ash);transition:color .2s}
+.legal a:hover{color:var(--ivory)}
+
+@media (max-width:520px){.nav-links a.hide-sm,.nav-links a.hide-xs{display:none}.nav-links{gap:14px}}
+.nav-links a[aria-current]{color:var(--ivory)!important}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+header.nav{view-transition-name:site-nav}.tool .ba{view-transition-name:tool-stage}.tool h2,.tool h3{view-transition-name:tool-title}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+
+.nav-in button.lang{min-height:0;padding:8px 4px;border-radius:8px;font-weight:400}.nav-in .btn{min-height:0;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600}
+.nav-links a{text-decoration:none}footer a,.legal a{text-decoration:none}
+html[lang=en] body{font-family:var(--f-en)}html[lang=en] .sub{font-family:var(--f-ar);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none}html[lang=en] .lang{font-family:var(--f-ar)}
+header.nav{background:rgba(12,12,14,.72)}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/tools/*"},"eagerness":"moderate"}]}</script></head><body><canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav gutter" id="nav"><div class="wrap nav-in">
+  <a class="nav-logo" href="/" aria-label="نوري | NORI"><svg viewBox="0 0 411 155" role="img" aria-label="NORI | نوري"><g transform="translate(29.91,49.88)"><path fill="#F2F0EB" d="M2.085906040268456 28.0H7.873825503355704V15.014765100671141C7.873825503355704 13.812080536912752 7.855033557046979 11.425503355704699 7.74228187919463 8.493959731543626C9.320805369127516 11.331543624161075 10.748993288590603 13.755704697986578 11.55704697986577 15.033557046979867L19.712751677852346 28.0H25.820134228187918V3.552713678800501e-15H20.051006711409393V13.849664429530202C20.051006711409393 15.033557046979867 20.06979865771812 17.344966442953023 20.14496644295302 19.506040268456374C19.036241610738255 17.49530201342282 17.833557046979866 15.371812080536914 17.175838926174496 14.319463087248323L8.174496644295301 3.552713678800501e-15H2.085906040268456Z M48.43962416107382 28.451006711409395C55.97519463087248 28.451006711409395 61.650362416107384 22.926174496644297 61.650362416107384 14.018791946308726C61.650362416107384 5.092617449664431 55.97519463087248 -0.45100671140939497 48.43962416107382 -0.45100671140939497C40.904053691275166 -0.45100671140939497 35.24767785234899 5.092617449664431 35.24767785234899 14.018791946308726C35.24767785234899 22.888590604026845 40.904053691275166 28.451006711409395 48.43962416107382 28.451006711409395ZM48.43962416107382 23.339597315436244C44.117476510067114 23.339597315436244 41.07318120805369 19.957046979865773 41.07318120805369 14.018791946308726C41.07318120805369 8.042953020134231 44.117476510067114 4.66040268456376 48.43962416107382 4.66040268456376C52.76177181208054 4.66040268456376 55.82485906040268 8.042953020134231 55.82485906040268 14.018791946308726C55.82485906040268 19.957046979865773 52.76177181208054 23.339597315436244 48.43962416107382 23.339597315436244Z M71.07790604026845 28.0H76.8658255033557V18.209395973154365H81.9396510067114C81.95844295302012 18.209395973154365 81.97723489932885 18.209395973154365 81.99602684563757 18.209395973154365L86.95710067114092 28.0H93.15844295302013L87.5396510067114 17.119463087248324C90.67790604026845 15.672483221476512 92.5383087248322 12.891275167785237 92.5383087248322 9.189261744966444C92.5383087248322 3.5516778523489947 88.59199999999998 3.552713678800501e-15 82.27790604026845 3.552713678800501e-15H71.07790604026845ZM76.8658255033557 13.567785234899329V4.810738255033559H81.92085906040268C84.98394630872482 4.810738255033559 86.88193288590602 6.520805369127519 86.88193288590602 9.189261744966444C86.88193288590602 11.85771812080537 84.98394630872482 13.567785234899329 81.9396510067114 13.567785234899329Z M108.05444295302013 3.552713678800501e-15H102.26652348993288V28.0H108.05444295302013Z"/><circle cx="116.17" cy="24.36" r="3.64" fill="#E6B84C"/></g><rect x="176.98" y="43.88" width="1.5" height="40" fill="#F2F0EB" opacity="0.45"/><g transform="translate(188.37,3.48) scale(0.62)"><g fill="none" stroke="#F2F0EB" stroke-width="16" stroke-linejoin="round"><path d="M300 84 V112 A8 8 0 0 1 292 120 H226"/><circle cx="214" cy="104" r="16"/><path d="M230 104 V120 A44 44 0 0 1 186 164"/><path d="M156 92 V118 A44 44 0 0 1 112 162"/><path d="M96 84 V104 A16 16 0 0 1 80 120 H64 A28 28 0 0 0 36 148 A20 20 0 0 0 56 168 H96"/></g><circle cx="300" cy="56" r="10" fill="#E6B84C"/><g fill="#F2F0EB"><circle cx="64" cy="186" r="7"/><circle cx="86" cy="186" r="7"/></g></g></svg></a>
+  <nav class="nav-links">
+    <a class="hide-sm" href="/#work" data-k="nWork">الأعمال</a>
+    <a class="hide-sm" href="/#services" data-k="nSvc">الخدمات</a>
+    <a href="/tools/" data-k="nTools" aria-current="true">أدواتنا</a>
+    <a class="hide-xs" href="/#files" data-k="nFiles">الملفات</a>
+    <button class="lang" type="button" id="lang">English</button>
+    <a class="btn btn-line" href="mailto:info@noridsgn.com" data-k="nContact">تواصل</a>
+  </nav>
+</div></header>
+<div class="gutter">
+<div class="intro"><div><h1>رسمتك فيكتور</h1><span class="sub">Sketch to vector</span></div>
+  <p>صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.</p></div>
 <main>
   <div class="stagewrap">
     <div id="stage" dir="ltr">
       <div id="world"><canvas id="before"></canvas><div id="after"></div></div>
-      <span class="tag lens" id="tagA" data-d dir="rtl">فيكتور</span><span class="tag lens" id="tagB" data-d dir="rtl">الصورة</span>
+      <div id="poster"><img class="a" src="/tools/vector/after.svg" alt=""><img class="b" src="/tools/vector/before.jpg" alt=""></div><span class="tag lens" id="tagA" data-d dir="rtl">فيكتور</span><span class="tag lens" id="tagB" data-d dir="rtl">الصورة</span>
       <button id="split" type="button" role="slider" aria-label="قارن الصورة بالفيكتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="lens"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M15 1l6 6-6 6"/></svg></i></button>
       <div id="crop" hidden style="position:absolute;inset:0"><svg id="cropsvg"></svg>
         <button class="corner" type="button" aria-label="الزاوية 1"></button><button class="corner" type="button" aria-label="الزاوية 2"></button><button class="corner" type="button" aria-label="الزاوية 3"></button><button class="corner" type="button" aria-label="الزاوية 4"></button>
@@ -112,8 +163,8 @@ aside{display:grid;gap:14px}
   <aside>
     <div class="up"><label class="btn gold g" id="upl"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>ارفع رسمتك<input type="file" id="file" accept="image/*"></label><button type="button" id="cropbtn" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>قص الورقة</button></div>
     <div class="seg g" id="seg" role="group" aria-label="نوع الصورة"><i class="th g"></i><button type="button" id="mInk" aria-pressed="true">رسمة أو خط</button><button type="button" id="mFlat" aria-pressed="false">أيقونة ملونة</button></div>
-    <div class="big g"><div><label for="detail">نقاط الفيكتور</label><output id="oDetail" for="detail" dir="ltr">0</output></div>
-      <input type="range" id="detail" min="0" max="100" value="55" aria-describedby="ends"><div class="ends" id="ends"><span id="eMin"></span><span id="eMax"></span></div></div>
+    <div class="big g"><div><label for="detail">نقاط الفيكتور</label><output id="oDetail" for="detail" dir="ltr">220</output></div>
+      <input type="range" id="detail" min="0" max="100" value="55" aria-describedby="ends"><div class="ends" id="ends"><span id="eMin">أقل شي 60</span><span id="eMax">أدق شي 693</span></div></div>
     <div class="ctl">
       <div class="row" id="kRow" hidden><label for="colors">عدد الألوان</label><input type="range" id="colors" min="2" max="16" value="5"><output id="oColors" for="colors">5</output></div>
       <div class="row"><label for="smooth">النعومة</label><input type="range" id="smooth" min="0" max="100" value="35"><output id="oSmooth" for="smooth">35</output></div>
@@ -125,6 +176,12 @@ aside{display:grid;gap:14px}
     <div class="save"><button type="button" class="g" id="svg"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>نزّل SVG</button><button type="button" id="png" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg>PNG شفاف</button><button type="button" id="copy" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>انسخ الكود</button></div>
   </aside>
 </main>
+</div>
+<div class="gutter"><div class="wrap"><footer>
+      <svg viewBox="0 0 176 136" aria-label="NORI"><g transform="translate(-40,-124)"><path d="M48 132 H88 V172 A40 40 0 0 0 168 172 V132 H208 V172 A80 80 0 0 1 48 172 Z" fill="#F2F0EB"/><circle cx="128" cy="160" r="22" fill="#E6B84C"/></g></svg>
+      <nav class="legal" aria-label="Legal"><a href="/privacy/" data-k="fPriv">سياسة الخصوصية</a><a href="/data-deletion/" data-k="fDel">حذف البيانات</a><a href="/terms/" data-k="fTerms">شروط الاستخدام</a></nav>
+      <span data-k="foot">© ٢٠٢٦ نوري | NORI</span>
+    </footer></div></div>
 <script id="engine">
 // محرك «رسمتك فيكتور» — كل الشغل بجهاز المستخدم، بدون أي مكتبة.
 // trace({data,width,height}, opts) → {w,h,layers:[{color,d,nodes}],nodes}
@@ -389,7 +446,7 @@ let src=null,orig=null,res=null,mode='ink',inkColor='#111111',flatColors={},cut=
 const ctx=c=>c.getContext('2d',{willReadFrequently:true}),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const nf=n=>n.toLocaleString('en');
 /* اللغة: العربي هو الأصل، والإنجليزي من هالقاموس */
-const EN={'رسمتك فيكتور':'Sketch to vector','صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.':'Snap your drawing, lettering or icon and download a clean vector. Your image never leaves your device.','نوري | NORI':'NORI','فيكتور':'Vector','الصورة':'Photo','قص وعدّل الميلان':'Crop and straighten','إلغاء':'Cancel','تكبير':'Zoom','ارسمها من يديد':'Redraw it','شوف النقاط':'Show points','ارفع رسمتك':'Upload drawing','قص الورقة':'Crop','رسمة أو خط':'Drawing','أيقونة ملونة':'Color icon','نقاط الفيكتور':'Vector points','عدد الألوان':'Colors','النعومة':'Smoothness','سماكة الخط':'Line weight','اللون':'Color','الألوان':'Palette','شيل البقع':'Clean specks','شيل الأطراف':'Trim edges','خل الخلفية':'Keep backdrop','نزّل SVG':'Download SVG','PNG شفاف':'Transparent PNG','انسخ الكود':'Copy code','تم النسخ':'Copied',
+const EN={'رسمتك فيكتور':'Sketch to vector','صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.':'Snap your drawing, lettering or icon and download a clean vector. Your image never leaves your device.','Sketch to vector':'رسمتك فيكتور','الأعمال':'Work','الخدمات':'Services','أدواتنا':'Tools','الملفات':'Files','تواصل':'Contact','سياسة الخصوصية':'Privacy Policy','حذف البيانات':'Data Deletion','شروط الاستخدام':'Terms','© ٢٠٢٦ نوري | NORI':'© 2026 NORI | نوري','أقل شي 60':'Min 60','أدق شي 693':'Max 693','فيكتور':'Vector','الصورة':'Photo','قص وعدّل الميلان':'Crop and straighten','إلغاء':'Cancel','تكبير':'Zoom','ارسمها من يديد':'Redraw it','شوف النقاط':'Show points','ارفع رسمتك':'Upload drawing','قص الورقة':'Crop','رسمة أو خط':'Drawing','أيقونة ملونة':'Color icon','نقاط الفيكتور':'Vector points','عدد الألوان':'Colors','النعومة':'Smoothness','سماكة الخط':'Line weight','اللون':'Color','الألوان':'Palette','شيل البقع':'Clean specks','شيل الأطراف':'Trim edges','خل الخلفية':'Keep backdrop','نزّل SVG':'Download SVG','PNG شفاف':'Transparent PNG','انسخ الكود':'Copy code','تم النسخ':'Copied',
 'قارن الصورة بالفيكتور':'Compare photo and vector','نوع الصورة':'Image type','الزاوية 1':'Corner 1','الزاوية 2':'Corner 2','الزاوية 3':'Corner 3','الزاوية 4':'Corner 4',
 'أفتح الصورة':'Opening image','أقرا الضوء والظل':'Reading light and shadow','أفصل الحبر عن الورقة':'Lifting ink off the paper','ألقط أطراف الخطوط':'Finding the edges','ألقط الألوان':'Picking colors','أرسم كل لون بروحه':'Drawing each color','أحوّلها لمنحنيات':'Turning them into curves','أعدّلها':'Updating','أعدّل ميلان الورقة':'Straightening the paper','أجهّز صورة كبيرة':'Preparing a large image','جاهزة':'Done',
 'أقل شي ':'Min ','أدق شي ':'Max ','غيّر اللون ':'Change color ',
@@ -398,7 +455,7 @@ const EN={'رسمتك فيكتور':'Sketch to vector','صوّر رسمتك أو
 let lang='ar',msg='';const tr=s=>lang==='en'&&EN[s]||s,say=t=>{msg=t;$('msg').textContent=typeof t==='function'?t():tr(t)};
 const words=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode,k=n.data.trim();if(EN[k]&&!n.parentElement.closest('script,style,#step,#msg'))words.push([n,k])}
 const labels=[...document.querySelectorAll('[aria-label]')].filter(e=>EN[e.getAttribute('aria-label')]).map(e=>[e,e.getAttribute('aria-label')]);
-function setLang(l){lang=l;const d=l==='en'?'ltr':'rtl',h=document.documentElement;h.lang=l;h.dir=d;document.title=tr('رسمتك فيكتور');for(const e of document.querySelectorAll('[data-d]'))e.dir=d;for(const[n,k]of words)n.data=tr(k);for(const[e,k]of labels)e.setAttribute('aria-label',tr(k));$('lang').textContent=l==='en'?'عربي':'English';$('lang').lang=l==='en'?'ar':'en';$('swl').textContent=tr(mode==='ink'?'اللون':'الألوان');say(msg);$('step').textContent='';if(res)count();$('sws').textContent='';if(res)swatches();try{localStorage.setItem('nori-lang',l)}catch{}}
+function setLang(l){lang=l;const d=l==='en'?'ltr':'rtl',h=document.documentElement;h.lang=l;h.dir=d;document.title=l==='en'?'Sketch to vector | NORI':'رسمتك فيكتور | نوري';for(const e of document.querySelectorAll('[data-d]'))e.dir=d;for(const[n,k]of words)n.data=tr(k);for(const[e,k]of labels)e.setAttribute('aria-label',tr(k));$('lang').textContent=l==='en'?'العربية':'English';$('lang').lang=l==='en'?'ar':'en';$('swl').textContent=tr(mode==='ink'?'اللون':'الألوان');say(msg);$('step').textContent='';if(res)count();$('sws').textContent='';if(res)swatches();try{localStorage.setItem('nori-lang',l)}catch{}}
 $('lang').onclick=()=>setLang(lang==='en'?'ar':'en');
 
 
@@ -415,10 +472,10 @@ function open_(){cancelAnimationFrame(reveal);if(calm.matches){cut=.5;place();re
 let timer=0,flying=false,want=null;const later=()=>{clearTimeout(timer);timer=setTimeout(run,90)};
 const opts=()=>{const v=i=>+$(i).value/100;return{colors:mode==='ink'?1:+$('colors').value,smooth:v('smooth'),weight:v('weight'),clean:$('clean').checked?.45:0,detail:v('detail'),edges:$('edges').checked,keepBg:$('keepBg').checked,color:inkColor}};
 function run(refit){if(!src)return;refit=refit===true&&res&&want!=='full';want=refit?'refit':'full';if(!flying)send()}
-function send(){const kind=want;want=null;flying=true;const o=opts();let img=null;if(kind==='refit')o.refit=true;else{const im=ctx(src).getImageData(0,0,src.width,src.height);img={data:im.data,width:im.width,height:im.height};if(!fresh&&!L.on&&!L.wait)L.wait=setTimeout(()=>{L.wait=0;if(flying)loading(L.s||'أعدّلها',L.q||.3)},320)}
+function send(){const kind=want;want=null;flying=true;const o=opts();let img=null;if(kind==='refit')o.refit=true;else{const im=ctx(src).getImageData(0,0,src.width,src.height);img={data:im.data,width:im.width,height:im.height};if(res&&!fresh&&!L.on&&!L.wait)L.wait=setTimeout(()=>{L.wait=0;if(flying)loading(L.s||'أعدّلها',L.q||.3)},320)}
  if(W){W.onmessage=e=>{const d=e.data;if(d.s){L.s=d.s;L.q=d.p;if(L.on)loading(d.s,d.p)}else done(d)};W.onerror=()=>{W=null;want='full';send()};W.postMessage({img,o})}else setTimeout(()=>{try{done({r:trace(img,o)})}catch(x){done({err:x})}},10)}
 function done(m){if(fresh&&!want){const left=950-(performance.now()-L.at);L.steps.push([1,'جاهزة']);L.t=1;if(left>0&&!calm.matches){setTimeout(()=>finish(m),left);return}}finish(m)}
-function finish({r,err}){flying=false;if(want){send();if(want==='full')return}else{if(!opening)loaded();if(fresh){fresh=false;open_()}}if(err){res=null;say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();count();
+function finish({r,err}){flying=false;if(want){send();if(want==='full')return}else{if(!opening)loaded();if(fresh){fresh=false;open_()}}if(err){res=null;say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;$("poster")?.remove();for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();count();
  const bad=!r.layers.length;for(const i of['svg','png','copy','play','pts','detail'])$(i).disabled=bad;
  if(bad)say(mode==='ink'?'ما لقيت رسمة واضحة. قرّب الصورة، أو زيد «سماكة الخط»، أو طفّي «شيل الأطراف».':'ما لقيت ألوان غير الخلفية. زيد «عدد الألوان».');
  else{const was=sample,m=mode,ask=+$('colors').value,got=r.found+($('keepBg').checked?0:1),s=$('clean').checked?r.specks:0;say(()=>[tr(was?'هذي رسمة مثال سويناها احنا.':'جاهزة.'),m==='flat'&&got<ask?lang==='en'?`Found only ${nf(got)} colors, background included.`:`لقيت بالصورة ${nf(got)} ألوان بس، مع الخلفية.`:'',s?lang==='en'?`Removed ${nf(s)} ${s===1?'speck':'specks'}.`:'شلت '+(s===1?'بقعة وحدة':s===2?'بقعتين':nf(s)+(s<11?' بقع':' بقعة'))+'.':''].filter(Boolean).join(' '))}}
@@ -510,18 +567,21 @@ window.__v={load,get res(){return res},svgText,setMode};
 const cv=document.getElementById('bg'),still=matchMedia('(prefers-reduced-motion:reduce)'),MAXG=16;
 const gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const FS=`precision highp float;uniform vec2 S;uniform float K,T;uniform vec3 M;uniform vec4 R[${MAXG}],P[${MAXG}];
+const FS=`precision highp float;uniform vec2 S;uniform float K,T;uniform vec3 M;uniform vec4 A,N;uniform sampler2D X;uniform vec4 R[${MAXG}],P[${MAXG}];
 float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float sg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
+float ln(float d){return smoothstep(1.1,.2,abs(d));}
+float star(vec2 p,vec2 c,float s){vec2 q=abs(p-c);float a=.55+.45*sin(T*1.5+s);return a*(smoothstep(1.,.2,min(q.x,q.y))*smoothstep(8.,2.,max(q.x,q.y)));}
+/* خلفية الموقع نفسها: أسود، خطوط رفيعة ونجوم، وكلمة NORI باهتة بضوء ذهبي */
 vec3 scene(vec2 p){
- vec2 m=p-M.xy;p-=m*.16*M.z*exp(-dot(m,m)/50000.);
- vec3 c=vec3(.047,.046,.052);vec2 l3=vec2(S.x*(.30+.06*sin(T*.08)),S.y*(1.02+.03*cos(T*.1)));
- vec2 l1=vec2(S.x*(.82+.05*sin(T*.11)),S.y*.10),l2=vec2(S.x*(.10+.05*cos(T*.09)),S.y*.70+40.*sin(T*.1));
- c+=vec3(.95,.72,.30)*.21*exp(-dot(p-l1,p-l1)/150000.)+vec3(.92,.71,.33)*.125*exp(-dot(p-l2,p-l2)/110000.)+vec3(.90,.70,.34)*.07*exp(-dot(p-l3,p-l3)/130000.)+vec3(.95,.72,.30)*.07*M.z*exp(-dot(m,m)/30000.);
- float k0=floor(p.y/210.);
- for(int i=-1;i<2;i++){float k=k0+float(i),A=p.x*.0034+k*1.9+T*.10,B=p.x*.0071-k*2.3-T*.07;
-  float y=(k+.5)*210.+58.*sin(A)+16.*sin(B),s=58.*.0034*cos(A)+16.*.0071*cos(B),d=(p.y-y)/sqrt(1.+s*s);
-  c+=vec3(.95,.74,.36)*(.040*exp(-d*d/2600.)*step(0.,d)+.040*exp(-d*d/60.)*step(d,0.)+.055*smoothstep(1.6,.0,abs(d)));}
+ vec2 m=p-M.xy;p-=m*.10*M.z*exp(-dot(m,m)/40000.);
+ vec3 c=vec3(.0471,.0471,.0549);vec2 o=vec2(N.x+N.z*.5,N.y+N.w*.55);
+ c+=vec3(.90,.72,.30)*(.125*exp(-dot(p-o,p-o)/(N.z*N.z*.30))+.05*M.z*exp(-dot(m,m)/26000.));
+ vec2 u=(p-N.xy)/N.zw;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)c+=vec3(.90,.72,.30)*texture2D(X,u).r*.17*(1.-.80*u.y);
+ float fx=smoothstep(0.,.18,p.x/S.x)*smoothstep(1.,.82,p.x/S.x),fy=smoothstep(A.y-26.,A.y+30.,p.y)*smoothstep(A.y+A.w+160.,A.y+A.w-40.,p.y);
+ vec2 v=vec2(A.x-12.,A.x+A.z+12.),h=vec2(A.y-11.,A.y+A.w+26.);
+ c+=vec3(.95,.94,.92)*.15*max(max(ln(p.y-h.x),ln(p.y-h.y))*max(fx,.35),max(ln(p.x-v.x),ln(p.x-v.y))*fy);
+ c+=vec3(.95,.92,.84)*.8*(star(p,vec2(v.x,h.x),0.)+star(p,vec2(v.y,h.x),2.)+star(p,vec2(v.x,h.y),4.)+star(p,vec2(v.y,h.y),5.));
  return c;}
 void main(){vec2 p=vec2(gl_FragCoord.x/K,S.y-gl_FragCoord.y/K);vec4 r=vec4(0.),o=vec4(0.);float D=1e4,sh=1.;
  for(int i=0;i<${MAXG};i++){vec4 a=R[i];if(a.z<1.)continue;vec2 w=abs(p-a.xy)-a.zw+P[i].x;float d=length(max(w,0.))+min(max(w.x,w.y),0.)-P[i].x;if(d<.7){D=d;r=a;o=P[i];}else{vec2 u=abs(p-a.xy-vec2(0.,9.))-a.zw+P[i].x;sh=min(sh,1.-.24*exp(-max(length(max(u,0.))-P[i].x,0.)/20.));}}
@@ -529,29 +589,31 @@ void main(){vec2 p=vec2(gl_FragCoord.x/K,S.y-gl_FragCoord.y/K);vec4 r=vec4(0.),o
   vec2 q=p-r.xy,w=abs(q)-r.zw+o.x,n=sign(q)*(min(w.x,w.y)>0.?normalize(w):(w.x>w.y?vec2(1.,0.):vec2(0.,1.)));
   float e=min(o.x,26.),t=1.-clamp(-D/e,0.,1.),b=t*t*e*(2.6+1.6*o.z);vec2 z=r.xy+q*(.90-.05*o.z)-n*b;
   if(t>.02){vec2 u=n*t*t*2.;c=vec3(scene(z-u).r,scene(z).g,scene(z+u).b);}else c=scene(z);
-  vec3 bs=vec3(.085,.077,.066);c=mix(c,bs+(c-bs)*.8,(1.-t)*(1.-.75*o.y));
+  vec3 bs=vec3(.075,.068,.058);c=mix(c,bs+(c-bs)*.72,(1.-t)*(1.-.75*o.y));
   float near=exp(-length(p-M.xy)/95.)*M.z;vec2 L=normalize(mix(vec2(-.45,-1.),(M.xy-r.xy)/(length(M.xy-r.xy)+1.),.65*M.z));
-  vec3 dk=c*1.42+vec3(.062,.059,.055)+vec3(.036,.034,.030)*(1.-smoothstep(-r.w,r.w,q.y))+vec3(.95,.78,.45)*near*(.03+.09*o.w);
-  vec3 gd=vec3(.905,.735,.345)*(1.01-.045*q.y/r.w)+(c-.10)*.35+near*(.02+.05*o.w);
+  vec3 dk=c*1.5+vec3(.052,.049,.044)+vec3(.036,.034,.030)*(1.-smoothstep(-r.w,r.w,q.y))+vec3(.95,.78,.45)*near*(.03+.09*o.w);
+  vec3 gd=vec3(.945,.937,.917)*(1.01-.045*q.y/r.w)+(c-.10)*.35+near*(.02+.05*o.w);
   c=mix(dk,gd,o.y);float f=dot(n,L),sp=pow(abs(f),2.5)*(f>0.?1.:.55);
   c+=vec3(1.,.93,.78)*smoothstep(1.7,.2,-D)*(.10+.42*sp)*mix(1.,.5,o.y)+vec3(1.,.98,.95)*t*t*t*(.035+.075*sp);
   c=mix(scene(p)*sh,c,clamp(.5-D*K,0.,1.));}
  c+=(hs(gl_FragCoord.xy)-.5)/200.;gl_FragColor=vec4(c,1.);}`;
 let ok=false,U={};
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);ok=gl.getProgramParameter(pr,gl.LINK_STATUS);
- if(ok){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);for(const n of['S','K','T','M','R','P'])U[n]=gl.getUniformLocation(pr,n)}}
+ if(ok){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);for(const n of['S','K','T','M','R','P','A','N','X'])U[n]=gl.getUniformLocation(pr,n)}}
+const word=()=>{const c=document.createElement('canvas');c.width=1024;c.height=300;const x=c.getContext('2d');x.fillStyle='#fff';x.font='700 380px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='-14px';const w=x.measureText('NORI').width;x.setTransform(Math.min(1,1000/w),0,0,1,512,288);x.fillText('NORI',0,0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
 const flatGlass=()=>{ok=false;document.documentElement.classList.add('nogl')};
 if(!ok)flatGlass();else{
  cv.addEventListener('webglcontextlost',flatGlass);
  const G=[...document.querySelectorAll('.g')].map(el=>({el,press:0,hov:0,gold:0,hot:false,down:false})),R=new Float32Array(MAXG*4),Q=new Float32Array(MAXG*4);
  for(const g of G){g.rad=parseFloat(getComputedStyle(g.el).borderRadius)||16;g.el.addEventListener('pointerenter',()=>{g.hot=true;wake()});g.el.addEventListener('pointerleave',()=>{g.hot=g.down=false;wake()});g.el.addEventListener('pointerdown',()=>{g.down=true;wake()});for(const t of['pointerup','pointercancel'])g.el.addEventListener(t,()=>{g.down=false;if(t==='pointercancel')g.hot=false;wake()})}
+ const aside=document.querySelector('aside');word();document.fonts?.load('700 40px Inter').then(()=>{word();wake()}).catch(()=>{});
  let W=0,H=0,K=1,q=1,mx=0,my=0,mz=0,tx=0,ty=0,tz=0,last=0,slow=0,n=0,full=true,asked=false;
  const size=()=>{const w=document.documentElement.clientWidth,h=Math.max(document.body.offsetHeight,innerHeight);const k=Math.min(devicePixelRatio||1,1.6,Math.sqrt(2.2e6/(w*h)))*q;if(w===W&&h===H&&k===K)return;W=w;H=h;K=k;cv.style.height=h+'px';cv.width=Math.round(w*K);cv.height=Math.round(h*K);gl.viewport(0,0,cv.width,cv.height);full=true};
  const draw=now=>{asked=false;const dt=now-last;if(dt<30){wake();return}last=now;if(dt<400){slow+=dt;if(++n===40){if(slow/n>62&&q>.45){q*=.7;W=0}slow=n=0}}
   size();const sx=scrollX,sy=scrollY;mx+=(tx-mx)*.2;my+=(ty-my)*.2;mz+=(tz-mz)*.1;R.fill(0);let busy=Math.abs(tz-mz)>.01||Math.hypot(tx-mx,ty-my)>.5;
-  G.forEach((g,i)=>{if(i>=MAXG)return;const r=g.el.getBoundingClientRect(),off=g.el.disabled;if(r.width<1)return;const E=(a,b)=>{const v=a+(b-a)*.28;if(Math.abs(v-b)>.01)busy=true;return v};g.press=E(g.press,g.down&&!off?1:0);g.hov=E(g.hov,g.hot&&!off?1:0);g.gold=E(g.gold,g.el.classList.contains('gold')||g.el.getAttribute('aria-pressed')==='true'&&g.el.classList.contains('lit')?1:g.el.classList.contains('th')?.30:0);
+  G.forEach((g,i)=>{if(i>=MAXG)return;const r=g.el.getBoundingClientRect(),off=g.el.disabled;if(r.width<1)return;const E=(a,b)=>{const v=a+(b-a)*.28;if(Math.abs(v-b)>.01)busy=true;return v};g.press=E(g.press,g.down&&!off?1:0);g.hov=E(g.hov,g.hot&&!off?1:0);g.gold=E(g.gold,g.el.classList.contains('gold')||g.el.getAttribute('aria-pressed')==='true'&&g.el.classList.contains('lit')?1:g.el.classList.contains('th')?1:0);
    const s=1.6*g.press;R.set([r.left+sx+r.width/2,r.top+sy+r.height/2,r.width/2-s,r.height/2-s],i*4);Q.set([Math.min(g.rad,r.height/2),g.gold*(off?.45:1),g.press,g.hov],i*4)});
-  gl.uniform2f(U.S,W,H);gl.uniform1f(U.K,K);gl.uniform1f(U.T,still.matches?2:now/1000%9000);gl.uniform3f(U.M,mx,my,mz);gl.uniform4fv(U.R,R);gl.uniform4fv(U.P,Q);
+  gl.uniform2f(U.S,W,H);gl.uniform1f(U.K,K);{const r=aside.getBoundingClientRect(),w=r.width*1.5,x=r.left+sx+r.width/2-w/2,y=r.top+sy;gl.uniform4f(U.A,r.left+sx,y,r.width,r.height);gl.uniform4f(U.N,x,y+r.height*.71,w,w*.30)}gl.uniform1f(U.T,still.matches?2:now/1000%9000);gl.uniform3f(U.M,mx,my,mz);gl.uniform4fv(U.R,R);gl.uniform4fv(U.P,Q);
   if(full)gl.disable(gl.SCISSOR_TEST);else{gl.enable(gl.SCISSOR_TEST);const y=Math.max(0,sy-240),b=Math.min(H,sy+innerHeight+240);gl.scissor(0,Math.floor((H-b)*K),cv.width,Math.ceil((b-y)*K))}full=false;gl.drawArrays(gl.TRIANGLES,0,3);
   if(!still.matches||busy)wake()};
  const wake=()=>{if(!asked&&!document.hidden){asked=true;requestAnimationFrame(draw)}};
@@ -561,4 +623,4 @@ if(!ok)flatGlass();else{
 }
 
 </script>
-</body></html>
+<script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>8),{passive:true})</script></body></html>
