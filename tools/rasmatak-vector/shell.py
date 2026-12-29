@@ -47,16 +47,15 @@ g=open('glass_v5.js').read()
 def G(o,n):
     global g
     assert g.count(o)==1,(g.count(o),o[:80]); g=g.replace(o,n)
-G('uniform vec3 M;','uniform vec3 M;uniform vec4 A,N;uniform sampler2D X;')
+G('uniform vec3 M;','uniform vec3 M;uniform vec4 A,N;')
 a=g.index('vec3 scene(vec2 p){');b=g.index('void main(){vec2 p')
 g=g[:a]+'''float ln(float d){return smoothstep(1.1,.2,abs(d));}
 float star(vec2 p,vec2 c,float s){vec2 q=abs(p-c);float a=.55+.45*sin(T*1.5+s);return a*(smoothstep(1.,.2,min(q.x,q.y))*smoothstep(8.,2.,max(q.x,q.y)));}
-/* خلفية الموقع نفسها: أسود، خطوط رفيعة ونجوم، وكلمة NORI باهتة بضوء ذهبي */
+/* خلفية الموقع نفسها: أسود، خطوط رفيعة ونجوم، وضوء ذهبي. ما نحط كلام ورا الأزرار: الزجاج يكسره ويزعج العين */
 vec3 scene(vec2 p){
  vec2 m=p-M.xy;p-=m*.10*M.z*exp(-dot(m,m)/40000.);
  vec3 c=vec3(.0471,.0471,.0549);vec2 o=vec2(N.x+N.z*.5,N.y+N.w*.55);
  c+=vec3(.90,.72,.30)*(.125*exp(-dot(p-o,p-o)/(N.z*N.z*.30))+.05*M.z*exp(-dot(m,m)/26000.));
- vec2 u=(p-N.xy)/N.zw;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)c+=vec3(.90,.72,.30)*texture2D(X,u).r*.17*(1.-.80*u.y);
  float fx=smoothstep(0.,.18,p.x/S.x)*smoothstep(1.,.82,p.x/S.x),fy=smoothstep(A.y-26.,A.y+30.,p.y)*smoothstep(A.y+A.w+160.,A.y+A.w-40.,p.y);
  vec2 v=vec2(A.x-12.,A.x+A.z+12.),h=vec2(A.y-11.,A.y+A.w+26.);
  c+=vec3(.95,.94,.92)*.15*max(max(ln(p.y-h.x),ln(p.y-h.y))*max(fx,.35),max(ln(p.x-v.x),ln(p.x-v.y))*fy);
@@ -67,9 +66,7 @@ G("vec3 bs=vec3(.085,.077,.066);c=mix(c,bs+(c-bs)*.8,","vec3 bs=vec3(.075,.068,.
 G("vec3 dk=c*1.42+vec3(.062,.059,.055)","vec3 dk=c*1.5+vec3(.052,.049,.044)")
 G("vec3 gd=vec3(.905,.735,.345)","vec3 gd=vec3(.945,.937,.917)")
 G("contains('th')?.30:0","contains('th')?1:0")
-G("for(const n of['S','K','T','M','R','P'])","for(const n of['S','K','T','M','R','P','A','N','X'])")
-G("const flatGlass=","""const word=()=>{const c=document.createElement('canvas');c.width=1024;c.height=300;const x=c.getContext('2d');x.fillStyle='#fff';x.font='700 380px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='-14px';const w=x.measureText('NORI').width;x.setTransform(Math.min(1,1000/w),0,0,1,512,288);x.fillText('NORI',0,0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
-const flatGlass=""")
-G("gl.uniform1f(U.K,K);","gl.uniform1f(U.K,K);{const r=aside.getBoundingClientRect(),w=r.width*1.5,x=r.left+sx+r.width/2-w/2,y=r.top+sy;gl.uniform4f(U.A,r.left+sx,y,r.width,r.height);gl.uniform4f(U.N,x,y+r.height*.71,w,w*.30)}")
-G("let W=0,H=0,K=1","const aside=document.querySelector('aside');word();document.fonts?.load('700 40px Inter').then(()=>{word();wake()}).catch(()=>{});\n let W=0,H=0,K=1")
+G("for(const n of['S','K','T','M','R','P'])","for(const n of['S','K','T','M','R','P','A','N'])")
+G("gl.uniform1f(U.K,K);","gl.uniform1f(U.K,K);{const r=aside.getBoundingClientRect(),w=r.width*1.5,x=r.left+sx+r.width/2-w/2,y=r.top+sy;gl.uniform4f(U.A,r.left+sx,y,r.width,r.height);gl.uniform4f(U.N,x,y+r.height*.45,w,w*.30)}")
+G("let W=0,H=0,K=1","const aside=document.querySelector('aside');\n let W=0,H=0,K=1")
 open('glass.js','w').write(g)
