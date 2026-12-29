@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
 <title>رسمتك فيكتور</title>
-<meta name="claude:search" content="أداة بالكويتي تحوّل صورة رسمة على ورقة أو خط باليد أو أيقونة إلى ملف فيكتور SVG. الواحد يرفع الصورة، يقص الورقة، يتحكم بعدد النقاط، ويشوف قبل وبعد وينزّل SVG أو PNG شفاف. واجهة هادية سودا بضوء ذهبي ناعم، وأزرار زجاجية تكسر اللي وراها. تشبه image trace وvectorizer.">
+<meta name="claude:search" content="أداة بالكويتي تحوّل صورة رسمة على ورقة أو خط باليد أو أيقونة إلى ملف فيكتور SVG. الواحد يرفع الصورة، يقص الورقة، يتحكم بعدد النقاط، ويشوف قبل وبعد وينزّل SVG أو PNG شفاف. واجهة هادية سودا بضوء ذهبي ناعم، وأزرار زجاجية تكسر اللي وراها، وزر يحوّل اللغة للإنجليزي. Sketch to vector converter in Arabic and English. تشبه image trace وvectorizer.">
 <meta name="description" content="صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور. مجاني وبدون تسجيل، والصورة ما تطلع من جهازك.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--black:#0C0C0E;--ivory:#F4EFE4;--ash:#C2B69F;--gold:#E6B84C}
+:root{--dir:to left;color-scheme:dark;--black:#0C0C0E;--ivory:#F4EFE4;--ash:#C2B69F;--gold:#E6B84C}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--black)}
 body{margin:0;position:relative;min-height:100vh;color:var(--ivory);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -20,16 +20,18 @@ button:disabled{cursor:default;color:#8d8a84}
 .nogl .g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.nogl .g.gold{background:var(--gold)}
 .nogl body{background:radial-gradient(900px 600px at 85% 0,#4a3512,transparent),radial-gradient(700px 600px at 5% 75%,#432a10,transparent),var(--black)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer;--p:50%;--t:linear-gradient(to left,var(--gold) var(--p),rgba(255,236,200,.18) var(--p));touch-action:pan-y}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer;--p:50%;--t:linear-gradient(var(--dir),var(--gold) var(--p),rgba(255,236,200,.18) var(--p));touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--t)}
 input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--t)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;border:0;background:#F4F1EB;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:0;background:#F4F1EB;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 input[type=range]:disabled{opacity:.4}
 [hidden]{display:none!important}
+html[dir=ltr]{--dir:to right}html[dir=ltr] .seg.two .th{transform:translateX(100%)}html[dir=ltr] .tog input:checked::after{transform:translateX(18px)}
 header{max-width:1360px;margin:0 auto;padding:22px 24px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 30px}
 header h1{margin:0;font-size:clamp(34px,3.4vw,44px);line-height:1.3;font-weight:600}
 header p{margin:0;flex:1 1 260px;max-width:60ch;color:var(--ash)}
+#lang{min-height:46px;padding:0 20px;border-radius:23px;margin-inline-start:auto}
 header a{color:var(--ash);text-decoration:none;font-weight:500;padding:10px 0}
 main{max-width:1360px;margin:0 auto;padding:0 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px;align-items:start}
 #stage{position:relative;height:calc(100vh - 236px);min-height:430px;max-height:820px;border-radius:34px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 20px 50px rgba(0,0,0,.28)}
@@ -63,7 +65,7 @@ aside{display:grid;gap:14px}
 .up{display:grid;grid-template-columns:1fr auto;gap:12px}.up .btn,.up button{min-height:62px}.up .btn{font-size:19px}
 .up input{position:absolute;opacity:0;width:1px;height:1px}.up label:focus-within,.tog:focus-within{outline:3px solid var(--gold);outline-offset:3px}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:29px;padding:5px}
-.seg .th{position:absolute;top:5px;bottom:5px;right:5px;width:calc(50% - 5px);border-radius:24px;transition:transform .45s cubic-bezier(.3,1.15,.4,1);pointer-events:none}
+.seg .th{position:absolute;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:24px;transition:transform .45s cubic-bezier(.3,1.15,.4,1);pointer-events:none}
 .seg.two .th{transform:translateX(-100%)}
 .seg button{color:var(--ash);position:relative;border-radius:24px;line-height:1.3;padding:8px;min-height:46px}.seg button[aria-pressed=true]{color:var(--ivory)}
 .big{border-radius:30px;padding:16px 22px 12px}.big>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.big label{font-weight:500;font-size:17px}
@@ -76,30 +78,33 @@ aside{display:grid;gap:14px}
 .togs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;padding:0 16px;white-space:nowrap;border-radius:29px;cursor:pointer;font-weight:500;-webkit-tap-highlight-color:transparent}
 .tog input{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:28px;margin:0;border-radius:28px;background:rgba(255,255,255,.14);position:relative;cursor:pointer;transition:background .25s;outline:0}
-.tog input::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#f4f1ea;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
+.tog input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#f4f1ea;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
 .tog input:checked{background:var(--gold)}.tog input:checked::after{transform:translateX(-18px)}
+.save #png,.save #copy{padding:0 6px;white-space:nowrap;font-size:15.5px;gap:8px}
+#copy.ok{color:var(--gold);font-weight:600}.tick{stroke-width:2.6;stroke-dasharray:1;animation:tick .35s ease-out}@keyframes tick{from{stroke-dashoffset:1}}
 .save{display:grid;grid-template-columns:1fr 1fr;gap:12px}.save #svg{grid-column:1/-1;min-height:62px;font-size:19px;font-weight:600}
 #pts[aria-pressed=true]{color:#1C1508;font-weight:600}
 @media(max-width:1080px){main{grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding-inline:16px}header{padding-inline:16px}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:50vh;min-height:330px}header{padding-top:16px}}
-@media(max-width:560px){.under{grid-template-columns:1fr 1fr}.under label{display:none}.under input{grid-column:1/-1}.under button{padding:0 8px}header a{position:absolute;opacity:0;pointer-events:none}}
+@media(max-width:560px){.under{grid-template-columns:1fr 1fr}.under label{display:none}.under input{grid-column:1/-1}.under button{padding:0 8px}header h1{flex:1 1 auto;font-size:32px}header p{order:3;flex-basis:100%}header a{display:none}#lang{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><canvas id="bg" aria-hidden="true"></canvas>
 <header>
   <h1>رسمتك فيكتور</h1>
   <p>صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.</p>
   <a href="https://noridsgn.com">نوري | NORI</a>
+  <button type="button" id="lang" class="g" lang="en">English</button>
 </header>
 <main>
   <div class="stagewrap">
     <div id="stage" dir="ltr">
       <div id="world"><canvas id="before"></canvas><div id="after"></div></div>
-      <span class="tag lens" id="tagA" dir="rtl">فيكتور</span><span class="tag lens" id="tagB" dir="rtl">الصورة</span>
+      <span class="tag lens" id="tagA" data-d dir="rtl">فيكتور</span><span class="tag lens" id="tagB" data-d dir="rtl">الصورة</span>
       <button id="split" type="button" role="slider" aria-label="قارن الصورة بالفيكتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="lens"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M15 1l6 6-6 6"/></svg></i></button>
       <div id="crop" hidden style="position:absolute;inset:0"><svg id="cropsvg"></svg>
         <button class="corner" type="button" aria-label="الزاوية 1"></button><button class="corner" type="button" aria-label="الزاوية 2"></button><button class="corner" type="button" aria-label="الزاوية 3"></button><button class="corner" type="button" aria-label="الزاوية 4"></button>
-        <div id="cropbar" dir="rtl"><button type="button" class="gold" id="cropok">قص وعدّل الميلان</button><button type="button" id="cropno" class="lens">إلغاء</button></div></div>
-      <div id="busy" dir="rtl"><div id="scan" dir="ltr"></div><div id="pill" class="lens"><svg width="76" height="40" viewBox="0 0 76 40" fill="none" stroke-linecap="round"><path d="M6 32C18 -14 40 60 70 8" stroke="rgba(255,255,255,.25)" stroke-width="2.5"/><path id="ink" d="M6 32C18 -14 40 60 70 8" stroke="#E6B84C" stroke-width="3.5"/><rect x="2.5" y="28.5" width="7" height="7" fill="#fff"/><rect id="nib" x="-4.5" y="-4.5" width="9" height="9" fill="#fff"/></svg><div><b id="step">أفتح الصورة</b><span id="pct">0%</span></div></div></div>
+        <div id="cropbar" data-d dir="rtl"><button type="button" class="gold" id="cropok">قص وعدّل الميلان</button><button type="button" id="cropno" class="lens">إلغاء</button></div></div>
+      <div id="busy" data-d dir="rtl"><div id="scan" dir="ltr"></div><div id="pill" class="lens"><svg width="76" height="40" viewBox="0 0 76 40" fill="none" stroke-linecap="round"><path d="M6 32C18 -14 40 60 70 8" stroke="rgba(255,255,255,.25)" stroke-width="2.5"/><path id="ink" d="M6 32C18 -14 40 60 70 8" stroke="#E6B84C" stroke-width="3.5"/><rect x="2.5" y="28.5" width="7" height="7" fill="#fff"/><rect id="nib" x="-4.5" y="-4.5" width="9" height="9" fill="#fff"/></svg><div><b id="step">أفتح الصورة</b><span id="pct">0%</span></div></div></div>
     </div>
     <div class="under"><label for="zoom">تكبير</label><input type="range" id="zoom" min="0" max="100" value="0"><button type="button" id="play" class="g"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19C7 5 15 23 21 6"/><path d="M18 5l3 1-1 3"/></svg>ارسمها من يديد</button><button type="button" id="pts" class="g lit" aria-pressed="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17C8 6 16 6 19 17"/><path d="M3 15h4v4H3zM17 15h4v4h-4zM10 6h4v4h-4z" fill="currentColor"/></svg>شوف النقاط</button></div>
     <p id="msg" role="status">هذي رسمة مثال سويناها احنا. ارفع رسمتك وبتتبدّل.</p>
@@ -127,15 +132,28 @@ __ENGINE__
 {
 const $=i=>document.getElementById(i),stage=$('stage'),world=$('world'),before=$('before'),after=$('after'),split=$('split'),MAX=1500;
 let src=null,orig=null,res=null,mode='ink',inkColor='#111111',flatColors={},cut=.5,view={s:1,x:0,y:0,fit:1},name='nori-vector',sample=true,showPts=false;
-const say=t=>$('msg').textContent=t,ctx=c=>c.getContext('2d',{willReadFrequently:true}),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+const ctx=c=>c.getContext('2d',{willReadFrequently:true}),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const nf=n=>n.toLocaleString('en');
+/* اللغة: العربي هو الأصل، والإنجليزي من هالقاموس */
+const EN={'رسمتك فيكتور':'Sketch to vector','صوّر رسمتك أو خطك أو أيقونتك، ونزّلها فيكتور نظيف. الصورة ما تطلع من جهازك.':'Snap your drawing, lettering or icon and download a clean vector. Your image never leaves your device.','نوري | NORI':'NORI','فيكتور':'Vector','الصورة':'Photo','قص وعدّل الميلان':'Crop and straighten','إلغاء':'Cancel','تكبير':'Zoom','ارسمها من يديد':'Redraw it','شوف النقاط':'Show points','ارفع رسمتك':'Upload drawing','قص الورقة':'Crop','رسمة أو خط':'Drawing','أيقونة ملونة':'Color icon','نقاط الفيكتور':'Vector points','عدد الألوان':'Colors','النعومة':'Smoothness','سماكة الخط':'Line weight','اللون':'Color','الألوان':'Palette','شيل البقع':'Clean specks','شيل الأطراف':'Trim edges','خل الخلفية':'Keep backdrop','نزّل SVG':'Download SVG','PNG شفاف':'Transparent PNG','انسخ الكود':'Copy code','تم النسخ':'Copied',
+'قارن الصورة بالفيكتور':'Compare photo and vector','نوع الصورة':'Image type','الزاوية 1':'Corner 1','الزاوية 2':'Corner 2','الزاوية 3':'Corner 3','الزاوية 4':'Corner 4',
+'أفتح الصورة':'Opening image','أقرا الضوء والظل':'Reading light and shadow','أفصل الحبر عن الورقة':'Lifting ink off the paper','ألقط أطراف الخطوط':'Finding the edges','ألقط الألوان':'Picking colors','أرسم كل لون بروحه':'Drawing each color','أحوّلها لمنحنيات':'Turning them into curves','أعدّلها':'Updating','أعدّل ميلان الورقة':'Straightening the paper','أجهّز صورة كبيرة':'Preparing a large image','جاهزة':'Done',
+'أقل شي ':'Min ','أدق شي ':'Max ','غيّر اللون ':'Change color ',
+'ما ضبطت مع هالصورة. جرّب صورة ثانية.':'That image didn’t work. Try another one.','ما قدرت أفتح هالملف. جرّب صورة JPG أو PNG.':'Couldn’t open that file. Try a JPG or PNG.','اسحب الدواير الـ 4 على زوايا الورقة.':'Drag the 4 circles onto the corners of the paper.','الزوايا فوق بعض. بعّدهم شوي.':'The corners overlap. Move them apart.','ما تم التنزيل. تقدر تستخدم «انسخ الكود».':'The download didn’t finish. You can use “Copy code”.','نزل الملف: ':'Saved: ','الصورة كبيرة على هالجهاز. نزّل SVG.':'Too large for this device. Download the SVG.','انتسخ كود الـ SVG.':'SVG code copied.','المتصفح ما سمح بالنسخ. نزّل SVG.':'The browser blocked copying. Download the SVG.',
+'ما لقيت رسمة واضحة. قرّب الصورة، أو زيد «سماكة الخط»، أو طفّي «شيل الأطراف».':'No clear drawing found. Move closer, raise “Line weight”, or turn off “Trim edges”.','ما لقيت ألوان غير الخلفية. زيد «عدد الألوان».':'Only the background color was found. Raise “Colors”.','هذي رسمة مثال سويناها احنا.':'This is our sample drawing.','جاهزة.':'Done.','هذي رسمة مثال سويناها احنا. ارفع رسمتك وبتتبدّل.':'This is our sample drawing. Upload yours to replace it.'};
+let lang='ar',msg='';const tr=s=>lang==='en'&&EN[s]||s,say=t=>{msg=t;$('msg').textContent=typeof t==='function'?t():tr(t)};
+const words=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode,k=n.data.trim();if(EN[k]&&!n.parentElement.closest('script,style,#step,#msg'))words.push([n,k])}
+const labels=[...document.querySelectorAll('[aria-label]')].filter(e=>EN[e.getAttribute('aria-label')]).map(e=>[e,e.getAttribute('aria-label')]);
+function setLang(l){lang=l;const d=l==='en'?'ltr':'rtl',h=document.documentElement;h.lang=l;h.dir=d;document.title=tr('رسمتك فيكتور');for(const e of document.querySelectorAll('[data-d]'))e.dir=d;for(const[n,k]of words)n.data=tr(k);for(const[e,k]of labels)e.setAttribute('aria-label',tr(k));$('lang').textContent=l==='en'?'عربي':'English';$('lang').lang=l==='en'?'ar':'en';$('swl').textContent=tr(mode==='ink'?'اللون':'الألوان');say(msg);$('step').textContent='';if(res)count();$('sws').textContent='';if(res)swatches();try{localStorage.setItem('nori-lang',l)}catch{}}
+$('lang').onclick=()=>setLang(lang==='en'?'ar':'en');
+
 
 /* التحويل بخيط ثاني عشان الصفحة ما توقف */
 let W=null;try{W=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{img,o}=e.data;try{postMessage({r:trace(img,o,(s,p)=>postMessage({s,p}))})}catch(x){postMessage({err:String(x)})}}'],{type:'text/javascript'})))}catch{}
 /* اللودنق: خطوات صجية من المحرك، مو عداد وهمي */
 const L={p:0,t:0,on:false,at:0,raf:0,wait:0},ink=$('ink'),len=ink.getTotalLength();ink.style.strokeDasharray=len;
-function paintLoad(){const now=performance.now(),dt=Math.min(120,now-(L.last||now));L.last=now;L.p+=(L.t-L.p)*(1-Math.exp(-dt/(L.t===1?70:150)));for(const s of L.steps)if(s[0]<=L.p+.12)$('step').textContent=s[1];const q=ink.getPointAtLength(len*L.p);ink.style.strokeDashoffset=len*(1-L.p);$('nib').setAttribute('transform',`translate(${q.x} ${q.y})`);$('pct').textContent=Math.round(L.p*100)+'%';L.raf=L.on?requestAnimationFrame(paintLoad):0}
-function loading(step,p,scan){if(!L.on){L.on=true;L.p=0;L.last=0;L.steps=[];$('step').textContent=step;L.at=performance.now();$('busy').classList.toggle('scan',!!scan);$('busy').classList.add('on');stage.setAttribute('aria-busy','true');cancelAnimationFrame(L.raf);paintLoad()}L.steps.push([p,step]);L.t=p}
+function paintLoad(){const now=performance.now(),dt=Math.min(120,now-(L.last||now));L.last=now;L.p+=(L.t-L.p)*(1-Math.exp(-dt/(L.t===1?70:150)));for(const s of L.steps)if(s[0]<=L.p+.12)$('step').textContent=tr(s[1]);const q=ink.getPointAtLength(len*L.p);ink.style.strokeDashoffset=len*(1-L.p);$('nib').setAttribute('transform',`translate(${q.x} ${q.y})`);$('pct').textContent=Math.round(L.p*100)+'%';L.raf=L.on?requestAnimationFrame(paintLoad):0}
+function loading(step,p,scan){if(!L.on){L.on=true;L.p=0;L.last=0;L.steps=[];$('step').textContent=tr(step);L.at=performance.now();$('busy').classList.toggle('scan',!!scan);$('busy').classList.add('on');stage.setAttribute('aria-busy','true');cancelAnimationFrame(L.raf);paintLoad()}L.steps.push([p,step]);L.t=p}
 function loaded(){clearTimeout(L.wait);L.wait=0;L.on=false;$('busy').classList.remove('on');stage.removeAttribute('aria-busy')}
 let fresh=false,opening=false,reveal=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* بعد اللودنق: الستارة تنفتح من الصورة للفيكتور */
@@ -148,9 +166,9 @@ function send(){const kind=want;want=null;flying=true;const o=opts();let img=nul
 function done(m){if(fresh&&!want){const left=950-(performance.now()-L.at);L.steps.push([1,'جاهزة']);L.t=1;if(left>0&&!calm.matches){setTimeout(()=>finish(m),left);return}}finish(m)}
 function finish({r,err}){flying=false;if(want){send();if(want==='full')return}else{if(!opening)loaded();if(fresh){fresh=false;open_()}}if(err){res=null;say('ما ضبطت مع هالصورة. جرّب صورة ثانية.');return}res=r;for(const l of r.layers)if(flatColors[l.color]&&mode!=='ink')l.was=l.color,l.color=flatColors[l.color];draw();count();
  const bad=!r.layers.length;for(const i of['svg','png','copy','play','pts','detail'])$(i).disabled=bad;
- if(bad)say(mode==='ink'?'ما لقيت رسمة واضحة. قرّب الصورة، أو زيد «سماكة الخط»، أو شيل علامة «شيل اللي لازق بطرف الصورة».':'ما لقيت ألوان غير الخلفية. زيد «عدد الألوان».');
- else say([sample?'هذي رسمة مثال سويناها احنا.':'جاهزة.',mode==='flat'&&r.found+($('keepBg').checked?0:1)<+$('colors').value?'لقيت بالصورة '+nf(r.found+($('keepBg').checked?0:1))+' ألوان بس، مع الخلفية.':'',r.specks&&$('clean').checked?'شلت '+(r.specks===1?'بقعة وحدة':r.specks===2?'بقعتين':nf(r.specks)+(r.specks<11?' بقع':' بقعة'))+'.':''].filter(Boolean).join(' '))}
-let base=null;function count(){const o=$('oDetail');o.textContent=nf(res.nodes);if(base!==null&&res.nodes!==base){const s=document.createElement('small');s.dir='ltr';s.textContent=(res.nodes>base?'+':'−')+nf(Math.abs(res.nodes-base));o.append(s)}$('eMin').textContent='أقل شي '+nf(res.min);$('eMax').textContent='أدق شي '+nf(res.max)}
+ if(bad)say(mode==='ink'?'ما لقيت رسمة واضحة. قرّب الصورة، أو زيد «سماكة الخط»، أو طفّي «شيل الأطراف».':'ما لقيت ألوان غير الخلفية. زيد «عدد الألوان».');
+ else{const was=sample,m=mode,ask=+$('colors').value,got=r.found+($('keepBg').checked?0:1),s=$('clean').checked?r.specks:0;say(()=>[tr(was?'هذي رسمة مثال سويناها احنا.':'جاهزة.'),m==='flat'&&got<ask?lang==='en'?`Found only ${nf(got)} colors, background included.`:`لقيت بالصورة ${nf(got)} ألوان بس، مع الخلفية.`:'',s?lang==='en'?`Removed ${nf(s)} ${s===1?'speck':'specks'}.`:'شلت '+(s===1?'بقعة وحدة':s===2?'بقعتين':nf(s)+(s<11?' بقع':' بقعة'))+'.':''].filter(Boolean).join(' '))}}
+let base=null;function count(){const o=$('oDetail');o.textContent=nf(res.nodes);if(base!==null&&res.nodes!==base){const s=document.createElement('small');s.dir='ltr';s.textContent=(res.nodes>base?'+':'−')+nf(Math.abs(res.nodes-base));o.append(s)}$('eMin').textContent=tr('أقل شي ')+nf(res.min);$('eMax').textContent=tr('أدق شي ')+nf(res.max)}
 $('detail').addEventListener('pointerdown',()=>{base=res?.nodes??null});$('detail').addEventListener('keydown',()=>{base??=res?.nodes??null});$('detail').oninput=()=>{fill();run(true)};$('detail').addEventListener('blur',()=>{base=null});
 const nums=()=>{for(const[i,o]of[['colors','oColors'],['smooth','oSmooth'],['weight','oWeight']]){const v=+$(i).value;$(o).textContent=i==='weight'&&v>0?'+'+v:v<0?'−'+-v:v}fill()};
 const fill=()=>{for(const e of document.querySelectorAll('input[type=range]'))e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')};
@@ -162,7 +180,7 @@ function points(){const s=after.firstChild,r=2.6/view.s,g=[],h=[];for(const l of
  s.querySelectorAll('g').forEach(e=>e.remove());s.insertAdjacentHTML('beforeend',`<g fill="none" stroke="#c98a00" stroke-width="${1/view.s}"><path d="${h.join('')}"/></g><g fill="#fff" stroke="#c98a00" stroke-width="${1.4/view.s}">${g.join('')}</g>`)}
 function swatches(){const box=$('sws');if(mode==='ink'){if(!box.firstChild||box.dataset.m!=='ink'){box.textContent='';add('#111111',inkColor,c=>{inkColor=c;res.layers.forEach(l=>l.color=c);draw()})}box.dataset.m='ink';return}
  box.dataset.m='flat';if(box.contains(document.activeElement))return;box.textContent='';for(const l of res.layers)add(l.was||l.color,l.color,c=>{flatColors[l.was||=l.color]=c;l.color=c;draw()});
- function add(k,v,f){const i=document.createElement('input');i.type='color';i.value=v;i.setAttribute('aria-label','غيّر اللون '+k);i.oninput=()=>f(i.value);box.append(i)}}
+ function add(k,v,f){const i=document.createElement('input');i.type='color';i.value=v;i.setAttribute('aria-label',tr('غيّر اللون ')+k);i.oninput=()=>f(i.value);box.append(i)}}
 
 /* العرض: تكبير وسحب ومقارنة */
 function fit(){if(!src)return;const w=stage.clientWidth,h=stage.clientHeight;view.fit=Math.min(w/src.width,h/src.height)*.96;world.style.width=src.width+'px';world.style.height=src.height+'px';$('zoom').value=0;fill();view.s=view.fit;view.x=(w-src.width*view.s)/2;view.y=(h-src.height*view.s)/2;place()}
@@ -207,15 +225,17 @@ $('cropok').onclick=async()=>{const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=M
 
 /* الإعدادات */
 for(const i of['smooth','weight','colors'])$(i).oninput=()=>{nums();base=null;later()};for(const i of['edges','keepBg','clean'])$(i).onchange=()=>{base=null;run()};
-function setMode(m){mode=m;$('seg').classList.toggle('two',m==='flat');$('mInk').setAttribute('aria-pressed',m==='ink');$('mFlat').setAttribute('aria-pressed',m==='flat');$('kRow').hidden=$('bgRow').hidden=m==='ink';$('edgeRow').hidden=m!=='ink';$('swl').textContent=m==='ink'?'اللون':'الألوان';$('sws').textContent='';run()}
+function setMode(m){mode=m;$('seg').classList.toggle('two',m==='flat');$('mInk').setAttribute('aria-pressed',m==='ink');$('mFlat').setAttribute('aria-pressed',m==='flat');$('kRow').hidden=$('bgRow').hidden=m==='ink';$('edgeRow').hidden=m!=='ink';$('swl').textContent=tr(m==='ink'?'اللون':'الألوان');$('sws').textContent='';run()}
 $('mInk').onclick=()=>setMode('ink');$('mFlat').onclick=()=>setMode('flat');
 
 /* التنزيل */
 const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
-async function save(filename,blob){const d=await dl;if(d){try{await d.save({filename,data:blob});say('نزل الملف: '+filename)}catch{say('ما تم التنزيل. تقدر تستخدم «انسخ الكود».')}return}const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('نزل الملف: '+filename)}
+async function save(filename,blob){const d=await dl;if(d){try{await d.save({filename,data:blob});say(()=>tr('نزل الملف: ')+filename)}catch{say('ما تم التنزيل. تقدر تستخدم «انسخ الكود».')}return}const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say(()=>tr('نزل الملف: ')+filename)}
 $('svg').onclick=()=>save(name+'.svg',new Blob([svgText()],{type:'image/svg+xml'}));
 $('png').onclick=async()=>{loading('أجهّز صورة كبيرة',.6);await breathe();const k=4000/Math.max(res.w,res.h),c=mk(Math.round(res.w*k),Math.round(res.h*k)),x=c.getContext('2d');x.scale(k,k);for(const l of res.layers){x.fillStyle=l.color;x.fill(new Path2D(l.d),'evenodd')}c.toBlob(b=>{loaded();b?save(name+'.png',b):say('الصورة كبيرة على هالجهاز. نزّل SVG.')},'image/png')};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(svgText());say('انتسخ كود الـ SVG.')}catch{say('المتصفح ما سمح بالنسخ. نزّل SVG.')}};
+const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{const a=Object.assign(document.createElement('textarea'),{value:s,readOnly:true});a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
+let copyT=0;const cb=$('copy'),cIcon=cb.querySelector('svg'),cWord=[...cb.childNodes].find(n=>n.nodeType===3&&n.data.trim()),cDraw=cIcon.innerHTML;
+cb.onclick=async()=>{const ok=await copyText(svgText());cb.focus({preventScroll:true});if(!ok){say('المتصفح ما سمح بالنسخ. نزّل SVG.');return}say('انتسخ كود الـ SVG.');cIcon.innerHTML='<path class="tick" pathLength="1" d="M4 12.5l5.2 5.2L20 6.5"/>';cWord.data=tr('تم النسخ');cb.classList.add('ok');clearTimeout(copyT);copyT=setTimeout(()=>{cIcon.innerHTML=cDraw;cWord.data=tr('انسخ الكود');cb.classList.remove('ok')},2200)};
 
 /* رسمة المثال: كوب مرسوم بقلم على ورقة مصورة بالتلفون */
 function demo(){const w=1500,h=1120,c=mk(w,h),x=ctx(c);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle=x.fillStyle='#23242c';x.lineCap=x.lineJoin='round';
@@ -225,7 +245,8 @@ function demo(){const w=1500,h=1120,c=mk(w,h),x=ctx(c);let s=7;const rnd=()=>(s=
  pen([[610,640],[604,712],[668,762],[748,768],[828,758],[884,708],[876,636]],34);x.save();x.translate(744,618);x.rotate(.78);x.fillRect(-21,-21,42,42);x.restore();
  for(let i=0;i<34;i++){x.beginPath();x.arc(60+rnd()*1380,60+rnd()*1000,1.5+rnd()*rnd()*6,0,7);x.fill()}
  const im=x.getImageData(0,0,w,h),d=im.data;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,L=(.97-.34*(i/w)*(.4+.6*j/h)-.16*Math.max(0,1-Math.hypot(i-1340,j-980)/620))*(1+(rnd()-.5)*.055);for(let q=0;q<3;q++)d[k+q]=Math.min(255,(d[k+q]*.93+8)*L*[1,.965,.885][q])}x.putImageData(im,0,0);return c}
-nums();orig=demo();use(orig);
+nums();msg='هذي رسمة مثال سويناها احنا. ارفع رسمتك وبتتبدّل.';orig=demo();use(orig);
+try{if(localStorage.getItem('nori-lang')==='en')setLang('en')}catch{}
 window.__v={load,get res(){return res},svgText,setMode};
 }
 </script>
