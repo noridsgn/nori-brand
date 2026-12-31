@@ -1,0 +1,45 @@
+4 أجواء لصورة وحدة | نوري | NORI | @nori.dsgn
+
+الطريقة:
+1) ارفع صورتك في جمناي أو أي أداة تعدل على الصور بالكلام.
+2) انسخ برومبت واحد من تحت وأرسله معاها.
+3) لكل جو، افتح محادثة يديدة وابدأ من الصورة الأصلية.
+4) قبل لا تسلّم، قرّب على الويوه والكلام واللوقو، لأن الأداة ممكن تغيرهم.
+
+--- 1. غبار ---
+Edit this photo. Keep the main subject, its size, position and the framing exactly the same. SCENE: a real desert dust storm, no lightning, no puffy smoke clouds. One smooth, thick curtain of orange dust has already arrived, dense at the horizon and fading softly upward. The background disappears into it. The sun is a small pale disc, barely visible. LIGHT: soft orange light on everything, the same haze on the subject and the ground, weak shadows. CAMERA: 35mm, f/5.6, 1/500s, ISO 400. LOOK: real documentary photograph, muted burnt orange and brown, fine grain, not exaggerated. No text, no logos.
+
+--- 2. مطر ---
+Edit this photo. Keep the main subject, its size, position and the framing exactly the same. SCENE: real heavy winter rain, no lightning. The sky is one flat, low, dark grey layer. Thousands of fine soft rain streaks in front of and behind the subject, the horizon almost gone in grey rain haze. SURFACES: everything is wet, the ground is dark and soaked with shallow puddles, drops splash on every surface. LIGHT: soft and grey, no hard shadows, any lamps reflect as long soft streaks on the ground. CAMERA: 50mm, f/2.8, 1/125s, ISO 1600. LOOK: real documentary photograph, slate grey and cold blue, low contrast, fine grain, not exaggerated. No text, no logos.
+
+--- 3. ضباب ---
+Edit this photo. Keep the main subject, its size, position and the framing exactly the same. SCENE: real winter dawn fog. The sky and the horizon melt into one soft pale layer, the background disappears completely after about twenty metres. A small natural-size sun sits low as a soft pale glow. SURFACES: fog drifts between the camera and the subject, everything is slightly damp. LIGHT: soft backlight, no hard shadows, the same haze on everything. CAMERA: 50mm, f/4, 1/125s, ISO 400. LOOK: real documentary photograph, cream, pale grey and a little warm gold, very low contrast, fine grain, not exaggerated. No text, no logos.
+
+--- 4. ليل ---
+Edit this photo. Keep the main subject, its size, position and the framing exactly the same. SCENE: real clear night far from the city. Dark blue sky with many small sharp stars and a faint natural Milky Way. No clouds, no meteor, no giant moon. SURFACES: the background is almost black, only a hint of the horizon. LIGHT: no daylight anywhere. The only light comes from lamps that are already in the photo, and it falls only where it would really reach. White surfaces are dim blue-grey, not bright. CAMERA: 24mm, f/1.8, ISO 6400, no star trails. LOOK: real night photograph, deep navy and black, visible fine grain, not exaggerated. No text, no logos.
+
+=== اذا ما ضبطت ===
+
+مبالغ فيها:
+Too exaggerated. Make it a real photograph of a real moment, softer and more natural. Keep the subject and framing exactly the same.
+
+العنصر يبين ملصوق:
+The subject looks pasted in. Relight it to match the scene: same light, same colour, same haze on everything.
+
+=== التكملة بالفوتوشوب ===
+صورنا ما طلعت جذي من البرومبت بروحه، لوّناها وكملنا عليها. سو نفس الشي:
+
+الضباب:
+1) حدد العنصر بـ Select Subject.
+2) لير يديد لونه رمادي فاتح #C8CFCB، واخفِ منه العنصر بالماسك.
+3) بنفس الماسك، سو تدرج: ثقيل عند الأفق، ويخف كل ما تنزل.
+4) لير ثاني بنفس اللون فوق الكل، شفافيته 30%، عشان العنصر ياخذ من نفس الهوا.
+
+المطر:
+1) لير أسود، وعليه Add Noise (Monochromatic).
+2) Motion Blur: الزاوية 80، والمسافة 60.
+3) غيّر وضع اللير إلى Screen، وزيد الفرق بـ Levels لين تبين الخيوط.
+4) برّد الصورة وغمّقها بـ Curves.
+
+الليل:
+شيك كل نور: من وين ياي، ووين المفروض يوصل. الغلط هني يفضح الصورة.
