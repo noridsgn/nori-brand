@@ -8,6 +8,7 @@ Read this, `README.md` and `BRAND.md` before designing anything.
 ## NORI's rule (20 Dec 2026): comment-keyword files go to Google Drive automatically — newest
 - Google Drive (nori.dsgn@gmail.com) is connected. For every comment keyword, Claude uploads the file itself: one folder per file inside «NORI · ملفات كلمات التعليق», named `<publish date> · <keyword> · <file name>`, folder shared «anyone with the link» (viewer).
 - Claude puts that folder link in the dashboard auto-reply rule (seed.json patches.dm_rules: `link_url` + `"active": true`) and switches it on. Everything is automatic; NORI no longer adds links or turns rules on (replaces the 14 Dec rule «NORI makes the PDF reply rule himself»).
+- **The private message never asks for a story mention or tag (NORI, 31 Dec 2026).** It holds a greeting, what the file is, what is inside, and the link. Nothing else.
 - Before switching on: open the folder link signed out and check the file is there.
 - Never delete anything from Drive.
 
