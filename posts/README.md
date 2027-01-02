@@ -28,3 +28,6 @@ Every carousel/reel, archived as soon as it is made: PNGs + the HTML each slide 
 - `2026-12-31/neon` – «لوقوك نيون؟» neon is a line not a fill, wide gaps, a backboard for daylight (Thu 31 Dec 18:30, real glass tubes) · fictional café «سَهَر» · keyword «نيون».
 - `2027-01-02/stiker` – «ستيكرك ينقص غلط؟» one white border joins the pieces, no spikes or notches, cut line on its own layer (Sat 2 Jan 18:30) · fictional coffee cart «مُرّ» · keyword «ستيكر».
 - `_generator/stage2-3d-w53/` – Blender + Playwright build of the 29 Dec – 2 Jan carousels (gold.py, neon.py, sticker.py renders; sl_*.py slides; finish.py archive + site + dashboard handoff).
+- `2027-01-04/alwan` – «لوحة ألوانك في الصورة» 3 palettes from 3 scenes + how to take a palette from any photo (Mon 4 Jan 18:30, cinematic style) · keyword «ألوان» · **layout draft, waiting for NORI's Gemini photos** (prompts.txt).
+- `2027-01-06/khamat` – «نفس اللوقو على 3 خامات» wood laser, embroidery, screen print + 3 questions before the workshop (Wed 6 Jan 18:30, cinematic style) · fictional mark · keyword «خامات» · **layout draft, waiting for photos**.
+- `2027-01-08/omq` – «خلّ الكلام يدخل بالصورة» word behind the subject, subject breaks the frame, photo inside the word (Fri 8 Jan 18:30, cinematic style) · keyword «عمق» · **layout draft, waiting for photos**.
